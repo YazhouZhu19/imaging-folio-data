@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "sourceRevision": "2a494409781ccb35023d3fbc5ff0c45732474145",
-  "runId": "49694193866",
+  "sourceRevision": "b23c4b27f7ac7e7b37c052781804eb23aab3738e",
+  "runId": "49770113564",
   "paperCount": 17428,
   "signalCount": 137703,
   "collectedAt": "2026-12-15T22:03:34.370Z",
@@ -9,9 +9,9 @@
   "compactPapersSha256": "db0923a70bbe8faf30f2317f0d8ac66637f49125fb54830a5f1957f1b73961ee",
   "paperOverviewSha256": "4132d79a1855fe961518432e813a20dd68196c749ac8587b3e3534481e594454",
   "signalsManifestSha256": "2972139d1daf3d32d2db142bd3f9819c518893f445c3d13e9ea9344955b9872a",
-  "analysisSnapshotSha256": "2ff2332d7ac972a060bf6e852db4c9901de88de57c4c0bc916b9b31229ebbc01",
-  "analysisManifestSha256": "573452adb1d91d1e8074826fed7a15a8832e205d1272558d461954315e2d8b70",
-  "analysisSnapshotV2Sha256": "7dfc42628679e907fc7a462dd5f0941808bdb9a931799dfcd6941f0ea21c8953",
-  "analysisManifestV2Sha256": "b4f42cb4fb369cc78214541b32837fb444540e65a6e9e2eba26f4bc87bea60a5",
-  "analysisContentSha256": "2bec4b84b18e094dfddd3cc7dcf2fcb959688ced74921d31f2a7aa88ff70ee33"
+  "analysisSnapshotSha256": "fb4dddf71026e0a46e6c85f757e82a6222f97f91f834d8428c0a557a77d0d890",
+  "analysisManifestSha256": "198a048d48c3e3a8ad48ec8c95d3512e3b9c686b182f070e25d76029cb2f5aa9",
+  "analysisSnapshotV2Sha256": "bacece61fbb1d6db99ccb81754c1cacb6a82faab67525d4569c49fab5bac042d",
+  "analysisManifestV2Sha256": "84ef713a6e144023d3489584190d48cd49f64789e3b6375b48fe1d15eabde396",
+  "analysisContentSha256": "22f5ab48d95f1a8f6b3ade9e0685a5f3725188a118f485ab608b168ecd00da77"
 }
