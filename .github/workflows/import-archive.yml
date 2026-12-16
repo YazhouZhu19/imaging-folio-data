@@ -1,0 +1,42 @@
+name: Verify and copy the pinned Imaging Folio archives
+on:
+  push:
+    branches: [codex/independent-archive]
+permissions:
+  contents: write
+jobs:
+  migrate:
+    if: github.repository == 'YazhouZhu19/oevryn-data' && github.ref == 'refs/heads/codex/independent-archive'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: destination
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: YazhouZhu19/YazhouZhu19.github.io
+          ref: ac774e3cd1ba2b14c8d4362b184d7af2e37aefbd
+          persist-credentials: false
+          path: original
+          sparse-checkout: |
+            tools/research-monitor/data
+            research-monitor/data
+      - name: Verify each source tree and copy only archive files to the migration branch
+        working-directory: destination
+        run: |
+          set -euo pipefail
+          test "$(git -C ../original rev-parse HEAD)" = "ac774e3cd1ba2b14c8d4362b184d7af2e37aefbd"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          test ! -e tools/research-monitor/data
+          test ! -e compatibility
+          mkdir -p tools/research-monitor compatibility/research-monitor
+          cp -R ../original/tools/research-monitor/data tools/research-monitor/
+          cp -R ../original/research-monitor/data compatibility/research-monitor/
+          git add -- tools/research-monitor/data compatibility/research-monitor/data
+          git commit -m 'archive: preserve the source and legacy data trees from ac774e3cd1ba'
+          test "$(git rev-parse HEAD:tools/research-monitor/data)" = 2f5857ef20ce329ac0bbe32d14dabb868b32cf0e
+          test "$(git rev-parse HEAD:compatibility/research-monitor/data)" = feba4a20cb7bda8fbd054e25a2ff11344e127e7d
+          git push origin HEAD:refs/heads/codex/independent-archive
