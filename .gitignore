@@ -1,2 +1,4 @@
 source/
 next/
+__pycache__/
+*.pyc

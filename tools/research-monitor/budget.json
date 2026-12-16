@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "measuredAt": "2026-10-20T16:26:16.388Z",
+    "sourceRevision": "1a2c0da37dd8a2d7a7a7e6abe8bd505c05a242f5",
+    "notes": [
+      "Task P0.1, measured 2026-10-21 Asia/Shanghai; gzip level 9, each resource independently.",
+      "2026-11-13 information screening adds optional UI (9343 raw / 4154 gzip), worker (99220 / 31913) and CSS (2222 / 712) bytes. Explicit new limits total 112640 / 38912 JS and 3072 / 1024 CSS; only optional totals grow by these allowances. Existing startup, data and asset ceilings are unchanged.",
+      "Papers collected 2026-10-20T14:35:21.416Z: 8326 records, v2 manifest plus 16 shards, 68812492 raw / 11215528 gzip bytes.",
+      "Signals generated 2026-10-20T14:35:32.144Z: 50790 records, 48640306 raw / 7847487 gzip bytes.",
+      "Initial JS 571063 raw / 176919 gzip; initial CSS 263903 raw / 43892 gzip bytes.",
+      "Limits allow 2% for code assets and 5% for naturally growing data, rounded up to 1 KiB; paper files retain the existing 4 MiB cap.",
+      "These are temporary regression ceilings, not performance targets. Tighten after each optimization; never auto-update limits during builds.",
+      "assets/lib.js is the optional WebLLM runtime; assets/ai-worker.js is the optional AI worker. Neither is loaded by the default page.",
+      "2026-11-16 integrated rule analysis replaces the direction page. Initial measured optional UI 11285/5005 raw/gzip, worker 23887/10510, CSS 2294/738. Explicit feature caps 14336/6144, 28672/12288 and 3072/1024; existing startup and aggregate limits remain unchanged. No model runtime is needed by this view.",
+      "2026-11-16 paper-code lexical retrieval adds lazy optional UI 6646/3087 raw/gzip, worker 18694/8303 and CSS 865/369 bytes. New caps are 8192/4096, 20480/9216 and 1024/512 respectively. Optional totals grow only by these new caps; all startup, dataset and existing per-asset limits stay unchanged. Niche status UI stays within its existing cap.",
+      "2026-11-17 native Analysis integrates the approved 14-work history snapshot in a lazy optional panel (initial measurement 48370/13070 raw/gzip JS, 8570/1640 CSS). Caps 50176/14336 JS and 9216/2048 CSS. Parent view gains snapshot filters, native theme tokens and separated live/snapshot sections; caps become 18432/7680 JS and 9216/2048 CSS. Optional totals grow only by these explicit feature allowances; all startup, data, worker and other asset ceilings remain unchanged. The newly shared chevron-down icon has a 512/512 raw/gzip per-asset cap within the same aggregate allowances.",
+      "2026-11-17 analysis loading optimization replaces approximately 121 MB / 302 full-data requests with a complete 1.43 MB published rule result and a 565-byte manifest. New lazy analysis-store measured 8250/3080 raw/gzip, bounded at 9216/3584; the in-browser analysis worker is no longer emitted. The shared workspace gains analysis metadata, a lazy-loader hook and on-demand detail/retrieval controls: measured main 165200 raw bytes, explicit cap 166912 (+3072). All aggregate startup/optional limits, CSS limits and existing dataset caps remain unchanged. The new optional analysis package is independently capped at 2 MiB raw / 512 KiB gzip and the manifest at 8 KiB / 2 KiB; no build changes these limits.",
+      "2026-11-17 second analysis startup optimization: ResearchDashboard and its shared chart/style helpers are now lazy. Main JS falls from 165200 to about 125964 raw bytes (new gzip 41098); main CSS from 119567/19961 to 84484/14954. Tightened per-asset main caps, added explicit caps for extracted chunks, and allowed analysis-store 14336/5120 for strict lossless dictionary decoding and semantic SHA verification. The compact analysis package gets a stricter 1.5 MiB/320 KiB cap; legacy v1 publication remains compatible. No algorithm or evidence is removed. CSS aggregate allowance is redistributed from startup to lazy assets while keeping the exact same combined 280768 raw / 53232 gzip ceiling. All JS aggregate ceilings remain unchanged; limits are never rewritten by builds.",
+      "2026-11-17 history-first startup: move Sonner to a notification host requested only by the first notice, stop forcing optional Select into vendor-ui, and combine history with its analysis route. The analysis/history per-asset caps are summed, new naturally shared Radix/Floating chunks receive explicit measured caps, and main.js is tightened. Initial JS measured 516256 raw /170983 gzip (versus 574100/185677); the 345-byte native notification fallback keeps chunk failure from replacing the workspace. Reallocate 75776 raw /19456 gzip from initial JS to optional JS: combined JS ceilings remain exactly 13450240 raw /4745728 gzip. Combined CSS and all data ceilings stay unchanged. History/CSS hints precede normal-priority bootstrap; low-priority data was rejected after a real-network A/B regression. Builds never rewrite these limits.",
+      "2026-11-17 security repair pins Vite 8.1.6, source-map-js 1.2.2 and Zod 4.6.6; npm audit reports zero vulnerabilities. Zod v4 retains existing validation/backup contracts but adds schema runtime bytes: initial JS 551716/183906 and optional JS 12870129/4565968 raw/gzip. The new schemas chunk and two schema-using workers receive measured 2% per-asset caps rounded to KiB. Reallocate startup headroom to optional JS: initial caps 576512/188416 and optional caps 12873728/4569600. Combined JS raw cap remains 13450240; combined gzip increases by 12288 bytes (0.26%). All CSS, startup-data, dataset, individual data-shard and publication caps remain unchanged; this is a reviewed security-library delta, not an automatic build adjustment."
+    ]
+  },
+  "initialData": [
+    {
+      "id": "folio-deployment",
+      "path": "deployment.json",
+      "kind": "file"
+    },
+    {
+      "id": "folio-edition",
+      "path": "folio-edition.json",
+      "kind": "file"
+    },
+    {
+      "id": "folio-review",
+      "path": "folio/review-2026-12-16.json",
+      "kind": "file"
+    },
+    {
+      "id": "folio-archive",
+      "path": "folio/history-2026-11-17.json",
+      "kind": "file"
+    }
+  ],
+  "limits": {
+    "assets": {
+      "assets/information-screening.js": {
+        "rawBytes": 10240,
+        "gzipBytes": 5120
+      },
+      "assets/information-screening-worker.js": {
+        "rawBytes": 139264,
+        "gzipBytes": 47104
+      },
+      "assets/information-screening.css": {
+        "rawBytes": 3072,
+        "gzipBytes": 1024
+      },
+      "assets/ai-research-panel.js": {
+        "rawBytes": 46080,
+        "gzipBytes": 18432
+      },
+      "assets/ai-worker.js": {
+        "rawBytes": 6247424,
+        "gzipBytes": 2203648
+      },
+      "assets/analysis.js": {
+        "rawBytes": 10240,
+        "gzipBytes": 5120
+      },
+      "assets/foresight-view.js": {
+        "rawBytes": 2048,
+        "gzipBytes": 1024
+      },
+      "assets/lib.js": {
+        "rawBytes": 6030336,
+        "gzipBytes": 2155520
+      },
+      "assets/main.css": {
+        "rawBytes": 86016,
+        "gzipBytes": 16384
+      },
+      "assets/main.js": {
+        "rawBytes": 114688,
+        "gzipBytes": 40960
+      },
+      "assets/monitor-views.js": {
+        "rawBytes": 16384,
+        "gzipBytes": 7168
+      },
+      "assets/paper-analysis.js": {
+        "rawBytes": 3072,
+        "gzipBytes": 2048
+      },
+      "assets/preliminary-analysis.js": {
+        "rawBytes": 14336,
+        "gzipBytes": 6144
+      },
+      "assets/research-signals-view.js": {
+        "rawBytes": 73728,
+        "gzipBytes": 25600
+      },
+      "assets/research-signals-view.css": {
+        "rawBytes": 32768,
+        "gzipBytes": 6144
+      },
+      "assets/team-foresight.js": {
+        "rawBytes": 28672,
+        "gzipBytes": 11264
+      },
+      "assets/team-foresight.css": {
+        "rawBytes": 14336,
+        "gzipBytes": 3072
+      },
+      "assets/research-signals.js": {
+        "rawBytes": 5120,
+        "gzipBytes": 2048
+      },
+      "assets/signals-snapshot.js": {
+        "rawBytes": 8192,
+        "gzipBytes": 4096
+      },
+      "assets/data-worker.js": {
+        "rawBytes": 120832,
+        "gzipBytes": 37888
+      },
+      "assets/paper-index.js": {
+        "rawBytes": 2048,
+        "gzipBytes": 1024
+      },
+      "assets/public-paper-loader.js": {
+        "rawBytes": 4096,
+        "gzipBytes": 2048
+      },
+      "assets/shard-cache.js": {
+        "rawBytes": 9216,
+        "gzipBytes": 4096
+      },
+      "assets/arrow-up-right.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/badge.js": {
+        "rawBytes": 2048,
+        "gzipBytes": 1024
+      },
+      "assets/classify.js": {
+        "rawBytes": 14336,
+        "gzipBytes": 7168
+      },
+      "assets/createLucideIcon.js": {
+        "rawBytes": 4096,
+        "gzipBytes": 2048
+      },
+      "assets/foresight.css": {
+        "rawBytes": 16384,
+        "gzipBytes": 4096
+      },
+      "assets/foresight.js": {
+        "rawBytes": 62464,
+        "gzipBytes": 25600
+      },
+      "assets/github-dashboard.js": {
+        "rawBytes": 20480,
+        "gzipBytes": 8192
+      },
+      "assets/github-dashboard.css": {
+        "rawBytes": 8192,
+        "gzipBytes": 2048
+      },
+      "assets/locale-provider.js": {
+        "rawBytes": 55296,
+        "gzipBytes": 21504
+      },
+      "assets/news-dashboard.js": {
+        "rawBytes": 16384,
+        "gzipBytes": 7168
+      },
+      "assets/news-dashboard.css": {
+        "rawBytes": 2048,
+        "gzipBytes": 1024
+      },
+      "assets/paper-analysis.css": {
+        "rawBytes": 4096,
+        "gzipBytes": 1024
+      },
+      "assets/paper-detail-sheet.js": {
+        "rawBytes": 7168,
+        "gzipBytes": 3072
+      },
+      "assets/paper-filters.js": {
+        "rawBytes": 4096,
+        "gzipBytes": 2048
+      },
+      "assets/paper-library.js": {
+        "rawBytes": 6144,
+        "gzipBytes": 3072
+      },
+      "assets/paper-picker.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/preliminary-analysis.css": {
+        "rawBytes": 24576,
+        "gzipBytes": 4096
+      },
+      "assets/rolldown-runtime.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/search.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/select.js": {
+        "rawBytes": 33792,
+        "gzipBytes": 11264
+      },
+      "assets/signal-dashboard.js": {
+        "rawBytes": 9216,
+        "gzipBytes": 4096
+      },
+      "assets/source-dashboard-charts.js": {
+        "rawBytes": 12288,
+        "gzipBytes": 5120
+      },
+      "assets/source-dashboard-charts.css": {
+        "rawBytes": 6144,
+        "gzipBytes": 2048
+      },
+      "assets/textarea.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/types.js": {
+        "rawBytes": 58368,
+        "gzipBytes": 14336
+      },
+      "assets/vendor-react.js": {
+        "rawBytes": 194560,
+        "gzipBytes": 61440
+      },
+      "assets/x.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/ai-research-panel.css": {
+        "rawBytes": 10240,
+        "gzipBytes": 3072
+      },
+      "assets/button.js": {
+        "rawBytes": 33792,
+        "gzipBytes": 11264
+      },
+      "assets/publication-date.js": {
+        "rawBytes": 2048,
+        "gzipBytes": 1024
+      },
+      "assets/trend-statistics.js": {
+        "rawBytes": 4096,
+        "gzipBytes": 2048
+      },
+      "assets/monitor-views.css": {
+        "rawBytes": 25600,
+        "gzipBytes": 5120
+      },
+      "assets/paper-library.css": {
+        "rawBytes": 12288,
+        "gzipBytes": 3072
+      },
+      "assets/check.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/paper-overview.js": {
+        "rawBytes": 4096,
+        "gzipBytes": 2048
+      },
+      "assets/snapshot-v3.js": {
+        "rawBytes": 4096,
+        "gzipBytes": 2048
+      },
+      "assets/integrated-analysis.js": {
+        "rawBytes": 68608,
+        "gzipBytes": 22016
+      },
+      "assets/integrated-analysis-worker.js": {
+        "rawBytes": 28672,
+        "gzipBytes": 12288
+      },
+      "assets/integrated-analysis.css": {
+        "rawBytes": 18432,
+        "gzipBytes": 4096
+      },
+      "assets/paper-code-links.js": {
+        "rawBytes": 8192,
+        "gzipBytes": 4096
+      },
+      "assets/paper-code-links-worker.js": {
+        "rawBytes": 20480,
+        "gzipBytes": 9216
+      },
+      "assets/paper-code-links.css": {
+        "rawBytes": 1024,
+        "gzipBytes": 512
+      },
+      "assets/chevron-down.js": {
+        "rawBytes": 512,
+        "gzipBytes": 512
+      },
+      "assets/analysis-store.js": {
+        "rawBytes": 14336,
+        "gzipBytes": 5120
+      },
+      "assets/research-dashboard.js": {
+        "rawBytes": 17408,
+        "gzipBytes": 6144
+      },
+      "assets/dashboard-common.js": {
+        "rawBytes": 3072,
+        "gzipBytes": 1536
+      },
+      "assets/dashboard-common.css": {
+        "rawBytes": 25600,
+        "gzipBytes": 4608
+      },
+      "assets/spatial-chart.js": {
+        "rawBytes": 13312,
+        "gzipBytes": 5120
+      },
+      "assets/trend-annotations.js": {
+        "rawBytes": 4608,
+        "gzipBytes": 2304
+      },
+      "assets/trend-annotations.css": {
+        "rawBytes": 11264,
+        "gzipBytes": 2816
+      },
+      "assets/table.js": {
+        "rawBytes": 1536,
+        "gzipBytes": 768
+      },
+      "assets/preload-helper.js": {
+        "rawBytes": 1536,
+        "gzipBytes": 1024
+      },
+      "assets/paper-works.js": {
+        "rawBytes": 4096,
+        "gzipBytes": 2048
+      },
+      "assets/dist.js": {
+        "rawBytes": 43008,
+        "gzipBytes": 15872
+      },
+      "assets/es2015.js": {
+        "rawBytes": 18432,
+        "gzipBytes": 7168
+      },
+      "assets/notification-host.js": {
+        "rawBytes": 35840,
+        "gzipBytes": 10240
+      },
+      "assets/schemas.js": {
+        "rawBytes": 94208,
+        "gzipBytes": 26624
+      },
+      "assets/advanced.js": {
+        "rawBytes": 61440,
+        "gzipBytes": 22528
+      },
+      "assets/advanced.css": {
+        "rawBytes": 84992,
+        "gzipBytes": 15360
+      },
+      "assets/analysis-comparison.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/dashboard-choice.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/dashboard.js": {
+        "rawBytes": 6144,
+        "gzipBytes": 3072
+      },
+      "assets/download.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/folio.css": {
+        "rawBytes": 32768,
+        "gzipBytes": 8192
+      },
+      "assets/folio.js": {
+        "rawBytes": 59392,
+        "gzipBytes": 22528
+      },
+      "assets/git-branch.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/input.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/layers.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/local-api.js": {
+        "rawBytes": 12288,
+        "gzipBytes": 5120
+      },
+      "assets/manifest-loader.js": {
+        "rawBytes": 2048,
+        "gzipBytes": 1024
+      },
+      "assets/manifest-polling.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/newspaper.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/notice-stack.css": {
+        "rawBytes": 2048,
+        "gzipBytes": 1024
+      },
+      "assets/notice-stack.js": {
+        "rawBytes": 5120,
+        "gzipBytes": 2048
+      },
+      "assets/notifications.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/public-data-schema.js": {
+        "rawBytes": 109568,
+        "gzipBytes": 33792
+      },
+      "assets/sheet.js": {
+        "rawBytes": 3072,
+        "gzipBytes": 2048
+      },
+      "assets/signals-context.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/state-views.css": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/state-views.js": {
+        "rawBytes": 3072,
+        "gzipBytes": 1024
+      },
+      "assets/tooltip.js": {
+        "rawBytes": 10240,
+        "gzipBytes": 4096
+      },
+      "assets/users.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      },
+      "assets/workspace-format.js": {
+        "rawBytes": 1024,
+        "gzipBytes": 1024
+      }
+    },
+    "totals": {
+      "initialJs": {
+        "rawBytes": 576512,
+        "gzipBytes": 188416
+      },
+      "initialCss": {
+        "rawBytes": 86016,
+        "gzipBytes": 15872
+      },
+      "optionalJs": {
+        "rawBytes": 13451264,
+        "gzipBytes": 4769792
+      },
+      "optionalCss": {
+        "rawBytes": 280768,
+        "gzipBytes": 53232
+      },
+      "initialData": {
+        "rawBytes": 14680064,
+        "gzipBytes": 4194304
+      },
+      "initialMeasuredResources": {
+        "rawBytes": 15496384,
+        "gzipBytes": 4436464
+      },
+      "folioStartup": {
+        "rawBytes": 1310720,
+        "gzipBytes": 307200
+      }
+    },
+    "datasets": {
+      "papers": {
+        "rawBytes": 75440128,
+        "gzipBytes": 12733440,
+        "fileRawBytes": 4194304,
+        "fileGzipBytes": 1048576
+      },
+      "signals": {
+        "rawBytes": 51073024,
+        "gzipBytes": 8240128,
+        "fileRawBytes": 51073024,
+        "fileGzipBytes": 8240128
+      },
+      "paper-overview": {
+        "rawBytes": 14680064,
+        "gzipBytes": 4194304,
+        "fileRawBytes": 67108864,
+        "fileGzipBytes": 16777216
+      },
+      "analysis-summary": {
+        "rawBytes": 1572864,
+        "gzipBytes": 327680,
+        "fileRawBytes": 1572864,
+        "fileGzipBytes": 327680
+      },
+      "analysis-manifest": {
+        "rawBytes": 8192,
+        "gzipBytes": 2048,
+        "fileRawBytes": 8192,
+        "fileGzipBytes": 2048
+      },
+      "folio-edition": {
+        "rawBytes": 393216,
+        "gzipBytes": 98304,
+        "fileRawBytes": 393216,
+        "fileGzipBytes": 98304
+      },
+      "folio-review": {
+        "rawBytes": 663552,
+        "gzipBytes": 143360,
+        "fileRawBytes": 663552,
+        "fileGzipBytes": 143360
+      },
+      "folio-archive": {
+        "rawBytes": 10240,
+        "gzipBytes": 5120,
+        "fileRawBytes": 10240,
+        "fileGzipBytes": 5120
+      },
+      "folio-deployment": {
+        "rawBytes": 2048,
+        "gzipBytes": 1024,
+        "fileRawBytes": 2048,
+        "fileGzipBytes": 1024
+      }
+    }
+  },
+  "initialAssetKeys": [],
+  "optimizationNotes": [
+    "P1.4 removes signals from startup; GitHub/news overview is a separately loaded 36,437-byte gzip manifest.",
+    "P1.5 explicitly includes the 71,944-byte raw / 18,289-byte gzip startup data Worker; fallback modules are optional. Worker isolation duplicates validation code, increasing initial JS by about 18 KB gzip until P2 splitting.",
+    "P1.2 switches startup measurement to v3: 50,501,670 raw / 10,649,085 gzip bytes for all 8,326 papers. Fewer, denser shards have larger per-shard gzip size; the unchanged 4 MiB raw cap still applies.",
+    "P2.1/P2.2: explicit React/Radix groups, lazy paper views, separate source dashboards and AI settings. Measured main is 131483 raw / 41129 gzip; a 110000-byte gzip cap enforces the plan target. Main-file reduction is not a claim that all startup JS fell by the same amount.",
+    "P2.2 integration includes P4 draft classification code in both Worker and validated fallback. Total startup JS is 655719 raw / 205184 gzip (all shared vendors and Worker counted), versus P1 643341 / 195386. New explicit chunk budgets plus a 210944-byte startup gzip ceiling expose this cost; no automatic rebasing occurs.",
+    "P2.1 removes unused vendor CSS (pre-token main 164624 raw / 30803 gzip). P3 moves view CSS into optional resources; optional CSS allowance reflects that relocation and does not waive the main CSS target still under work.",
+    "P3.3: tokens, lazy styles and removal of 20 obsolete notice/personal-gate selectors reduce main CSS to 119450 raw bytes in the browser fixture build. The final enforced cap is 120000 raw / 22000 gzip; later feature changes must continue to fit.",
+    "P3/P4 reviewed chunk changes: button and publication-date are shared extraction boundaries; monitor-views and paper-library CSS move existing styles out of main. Preliminary-analysis/source-chart CSS limits account for the same lazy relocation, not a relaxation of the 120000-byte main CSS cap.",
+    "P4 explicit feature allowances cover bilingual scope/version labels, question retrieval and model budgets, PI author-position/identity hints, source maturity/event views, and shared trend-statistics. Each named resource remains bounded; newly emitted unlisted keys still fail. Final startup and optional totals are independently measured and reviewed.",
+    "Final P3/P4 integration: main JS 152757 raw / 49300 gzip; total initial JS including Worker/shared vendors is 681436 / 215802, versus P0 571063 / 176919. The increase pays for scope/date validation, work grouping, comparative statistics and recovery UI and is explicitly reported. Reviewed total ceilings allow about 2% headroom. Optional CSS 137796 / 25858 reflects lazy style relocation; main CSS remains 119567 / 19966 under the unchanged 120000 raw cap. New check.js is a 163-byte extracted icon. No build automatically updates any limit.",
+    "Release CI 40205053101 (2026-10-25), merged live data revision 906cd809: 9025 papers versus the frozen 8326 (+699, +8.4%). Production v3 data measures 56152199 raw / 11649303 gzip; initial code and CSS remain exactly 687619/218063 and 119567/19966. Manually recalibrated only paper/data totals to this verified snapshot plus 5% (rounded to KiB); combined totals are data plus unchanged JS/CSS ceilings. All asset, per-file and publication caps remain unchanged. Builds never change these limits; future data growth still requires review.",
+    "First full production collection, run 40209656002 (2026-10-25 UTC): 9209 papers / 59667877 raw / 12127056 gzip. The saved 9025-record snapshot did not account for the subsequent 184 additions and enriched records: raw data exceeded the reviewed cap by 708005 bytes while gzip and all assets passed. Recalibrated data-only ceilings to the fully collected measurements plus 5%; kept all asset, per-file and publication caps. Signals collection successfully saved 70691 records under the 96 MiB bound.",
+    "Independent data publication: paper total allowances scale only with validated record count from the reviewed 9209-record baseline, capped at 30000 records. Per-file caps, code/CSS budgets and the 800 MB artifact ceiling remain fixed. No build rewrites budgets.",
+    "Dashboard projection replaces full paper startup. Complete v3 papers move to explicitly checked optionalData; per-file/full archive caps remain. Overview data uses the bounded paper-count envelope; browser accepts at most 64 MiB. The paper Worker is loaded only on demand and is no longer counted as a startup asset.",
+    "2026-11-11 repair for sync run 42899828413: 11361 verified papers used 77496667 raw bytes, exceeding the record-only envelope by 204619 bytes. Recalibrated only the complete-paper raw baseline to that observed density plus 5%, normalized to 9209 records and rounded up to KiB (65958912). Existing gzip baseline, overview/startup, code/CSS, per-file and publication caps remain unchanged. Source e9ea300 has 11294 papers and 151125 provenance entries (123226 normalized to 9209), with 12357383 encoded provenance bytes, about 82 bytes/entry. Additional provenance above that record-scaled density earns at most 128 raw / 32 gzip bytes per entry, with a separately reviewed maximum of 1000000 entries. Counts are measured from decoded checksum-verified records; builds never rewrite budgets. This allows new collection history for existing papers without treating the growing archive as an unbounded performance exemption.",
+    "2026-11-23 repair for sync runs 44966873190 through 45108255589: the latest verified build contains 13237 papers / 176125 provenance entries and uses 95180802 raw / 17666020 gzip bytes. Its old complete-paper raw envelope was 94809222, with no extra-history credit. Review the raw density at 8 KiB per paper (75440128 at the unchanged 9209-record reference); the failed snapshot now has a 108437504-byte bound, 13.93% headroom. Additional provenance above the existing reference density receives 256 raw bytes per entry: the real 6bf0167-to-ec27c17 increment has 1409 entries averaging 227.31 encoded bytes with a 240-byte maximum. Existing gzip allowances, startup/overview, assets, 4 MiB shards, 30000-record / 1000000-provenance maxima and 800 MB publication ceiling remain enforced. No data, fields, UI or analysis rules change; builds never rewrite budgets. The exact failed Actions budget report is retained as a regression fixture.",
+    "Imaging Folio separates the public entry from the on-demand advanced workspace. Measured public entry 63619/24468 JS and 31597/7734 CSS, with the independent edition and two dated reviews. The new folioStartup limit covers all of these resources together. The advanced workspace, its former initial dependencies and the original paper overview now count as optional. Existing archive limits and historical startup checks remain enforced. Newly split assets use 2% headroom rounded to KiB. Optional totals include the relocated workspace."
+  ],
+  "paperGrowth": {
+    "referenceRecords": 9209,
+    "maxRecords": 30000,
+    "provenance": {
+      "referenceEntries": 123226,
+      "maxEntries": 1000000,
+      "bytesPerEntry": {
+        "rawBytes": 256,
+        "gzipBytes": 32
+      }
+    }
+  },
+  "optionalData": [
+    {
+      "id": "papers",
+      "kind": "paper-snapshot",
+      "path": "data/public-papers-v3.json"
+    },
+    {
+      "id": "analysis-summary",
+      "kind": "file",
+      "path": "analysis-bootstrap-v2.json"
+    },
+    {
+      "id": "analysis-manifest",
+      "kind": "file",
+      "path": "data/analysis-manifest-v2.json"
+    },
+    {
+      "id": "paper-overview",
+      "kind": "file",
+      "path": "data/paper-overview.json"
+    }
+  ],
+  "initialDynamicEntries": [
+    "components/folio.js"
+  ]
+}

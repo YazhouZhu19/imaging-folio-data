@@ -1,9 +1,37 @@
-# OEVRYN public data
+# Imaging Folio Data
 
-Independent GitHub Pages publication of the complete modern paper and GitHub/news datasets for [OEVRYN Engine](https://yazhouzhu19.github.io/research-monitor/).
+[Imaging Folio](https://yazhouzhu19.github.io/research-monitor/) reads the [public data release](https://yazhouzhu19.github.io/imaging-folio-data/deployment.json) from this repository. The collection, archives, deterministic analysis and Pages release run here with the repository's own Actions token. No web checkout, personal access token or language model is needed.
 
-The hourly workflow reads verified public source archives from `YazhouZhu19/YazhouZhu19.github.io`, checks every field and shard before deployment, preserves the current and preceding generation, and verifies the public revision and manifest hashes. It uses only this repository's GitHub Actions token; no personal access token or cross-repository write permission is required.
+## Storage and provenance
 
-Source collection and web publication remain independent. Failed data builds do not replace the last successful Pages deployment. `deployment.json` records source revision, collection times and record counts. Legacy URLs on the web site remain a dated transition snapshot; this site supplies current data to the new client.
+- [Source archives](tools/research-monitor/data) contain paper and signal manifests, hash-addressed shards, provenance and historical research evidence. Their revisions remain in Git.
+- [Published data](published) contains the last verified public generation and the preceding shards required by existing readers. Pages receives only the assembled public files. The source data and build tools stay out of the Pages artifact.
+- The [immutable migration snapshot](https://github.com/YazhouZhu19/imaging-folio-data/tree/41ede585e2641db2b2667170f9e2be89478a1fa9) preserves the exact original source tree and the [legacy URL snapshot](https://github.com/YazhouZhu19/imaging-folio-data/tree/41ede585e2641db2b2667170f9e2be89478a1fa9/compatibility/research-monitor/data). The web build uses this frozen copy for old URLs. The active collector never writes to it.
+- The [migration record](migration.json) identifies the upstream commit and both Git trees. The first independent build matched all 17,589 papers, 135,058 GitHub records and 3,889 news records. The content hash covers the analysis independently of build timestamps.
 
-`data/paper-overview.json` is a validated, lightweight dashboard projection produced by newer source revisions. It preserves overview filters, work grouping and local watchlist matching. Full abstracts and collection evidence remain in the complete paper snapshots; do not treat the projection as complete AI evidence. The deployment verifies the overview hash when that format is present.
+## Operations
+
+The [production workflow](.github/workflows/publish-data.yml) is scheduled at minute 23 each hour, subject to GitHub scheduling delays. Each run refreshes the current main branch, validates the archive, rebuilds analysis, verifies checksums and budgets, and publishes the same revision. Concurrent runs are serialized. The deployment metadata identifies the input commit, which precedes the automated retention commit.
+
+To release without a new collection, dispatch **Collect and publish Imaging Folio data** on main with **Refresh the archives** unchecked. Use the checked option to collect and publish in one run. Check source status and diagnostic artifacts separately from deployment success. Partial feeds can preserve older records. Failed imports never substitute an empty archive.
+
+## Local verification
+
+Use Node 22.13 or newer and Python 3. From the repository root run
+
+```sh
+python3 -m unittest discover -s tests -p '*_test.py'
+export MONITOR_PREVIOUS_DATA_DIR="$PWD/published/data"
+export MONITOR_SOURCE_REVISION="$(git rev-parse HEAD)"
+cd tools/research-monitor
+npm ci
+npm run audit:security
+npm test
+npm run format:check
+python3 -m unittest discover -s tests -p '*_test.py'
+npm run build:data
+python3 ../../scripts/verify_publication.py --local dist
+node --import tsx scripts/eval-classifier.ts --output dist/eval.md
+```
+
+For recovery, restore a verified source tree on a review branch, verify all shards and compare IDs with the latest main before merging. Keep any later additions. Never force-push a historical snapshot over newer collections.

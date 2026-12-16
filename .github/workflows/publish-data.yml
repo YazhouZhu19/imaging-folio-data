@@ -1,65 +1,66 @@
-name: Publish OEVRYN data
+name: Collect and publish Imaging Folio data
+
 on:
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
-      source_ref:
-        description: Source branch or commit (normally main)
-        required: true
-        default: main
-  schedule:
-    - cron: '47 * * * *'
-permissions:
-  actions: read
-  contents: write
-  pages: write
-  id-token: write
+      collect:
+        description: Refresh the archives before publication
+        type: boolean
+        required: false
+        default: false
+
+# Serialize the whole operation, including the commit retaining the deployed
+# shards. Each queued run checks out the latest main, never a historical ref.
 concurrency:
-  group: oevryn-data-publication
+  group: imaging-folio-data
   cancel-in-progress: false
+
+permissions: {}
 jobs:
   publish:
+    if: github.repository == 'YazhouZhu19/imaging-folio-data' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: write
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check out latest main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: YazhouZhu19/YazhouZhu19.github.io
-          ref: ${{ inputs.source_ref || 'main' }}
-          path: source
+          ref: main
           fetch-depth: 1
-          persist-credentials: false
-      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: source/tools/research-monitor/package-lock.json
-      - name: Test artifact visibility gate
+          cache-dependency-path: tools/research-monitor/package-lock.json
+
+      - name: Test archive safeguards and publication scripts
         run: python3 -m unittest discover -s tests -p '*_test.py'
-      - name: Build and verify modern data against complete archives
-        working-directory: source/tools/research-monitor
-        run: |
-          export MONITOR_SOURCE_REVISION="$(git rev-parse HEAD)"
-          export MONITOR_PREVIOUS_DATA_DIR="$GITHUB_WORKSPACE/published/data"
-          mkdir -p "$MONITOR_PREVIOUS_DATA_DIR"
-          npm ci
-          npm run build
-          mkdir -p "$GITHUB_WORKSPACE/next"
-          cp -a dist/data "$GITHUB_WORKSPACE/next/data"
-          cp dist/deployment.json "$GITHUB_WORKSPACE/next/deployment.json"
-          cp "$GITHUB_WORKSPACE/index.html" "$GITHUB_WORKSPACE/next/index.html"
-          touch "$GITHUB_WORKSPACE/next/.nojekyll"
-          echo "Source revision: $MONITOR_SOURCE_REVISION" >> "$GITHUB_STEP_SUMMARY"
-          du -sb "$GITHUB_WORKSPACE/next" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Prepare verified archives and analysis
+        id: refresh
+        timeout-minutes: 45
+        env:
+          COLLECT: ${{ github.event_name == 'schedule' || inputs.collect == true }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/prepare-data.sh
+
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - id: upload
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: next
-          include-hidden-files: true # Keep the generated .nojekyll marker in the Pages archive.
+          include-hidden-files: true
       - name: Wait for uploaded Pages artifact visibility
         timeout-minutes: 3
         env:
@@ -68,27 +69,30 @@ jobs:
         run: python3 scripts/wait-pages-artifact.py
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-      - name: Verify published metadata and manifest hashes
-        run: |
-          python3 - <<'PY'
-          import hashlib, json, pathlib, time, urllib.request
-          expected=json.loads(pathlib.Path('next/deployment.json').read_text())
-          base='https://yazhouzhu19.github.io/oevryn-data/'
-          def read(path):
-              with urllib.request.urlopen(base+path+'?verify='+str(time.time_ns()), timeout=30) as r: return r.read()
-          for attempt in range(12):
-              try:
-                  assert json.loads(read('deployment.json')) == expected
-                  checks=[('data/public-papers-v3.json','compactPapersSha256'),('data/signals-v2/manifest.json','signalsManifestSha256')]
-                  if 'paperOverviewSha256' in expected:
-                      checks.append(('data/paper-overview.json','paperOverviewSha256'))
-                  for path,key in checks:
-                      assert hashlib.sha256(read(path)).hexdigest() == expected[key]
-                  print('Verified published data revision and manifest hashes'); break
-              except Exception:
-                  time.sleep(10)
-          else:
-              raise SystemExit('Published data verification failed')
-          PY
+      - name: Verify public revision, manifests, analysis and catalogs
+        timeout-minutes: 6
+        run: python3 scripts/verify_publication.py
       - name: Retain the successfully deployed generation for the next build
         run: bash scripts/retain-published.sh
+
+      - name: Report failed collectors separately from publication
+        if: always() && steps.refresh.outputs.collector_failed == 'true'
+        run: |
+          echo '::error::A collector reported complete source failure. Its validated snapshot preserved the records. Inspect source diagnostics and the separate publication result.'
+          exit 1
+
+      - name: Summarize sync diagnostics
+        if: always()
+        env:
+          REFRESH_OUTCOME: ${{ steps.refresh.outcome }}
+        run: python3 tools/research-monitor/scripts/sync_report.py
+      - name: Retain sync diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: research-sync-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/research-sync-diagnostics/summary.json
+            tools/research-monitor/dist/budget-report.json
+          if-no-files-found: warn
+          retention-days: 7

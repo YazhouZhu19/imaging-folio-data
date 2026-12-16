@@ -1,0 +1,47 @@
+name: Verify Imaging Folio archives
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: verify-archives-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/research-monitor/package-lock.json
+      - name: Check collection and deployment safeguards
+        run: |
+          python3 -m unittest discover -s tests -p '*_test.py'
+          bash -n scripts/prepare-data.sh
+          bash -n scripts/retain-published.sh
+          node tools/research-monitor/scripts/check-file-sizes.mjs
+      - name: Test independent engine
+        working-directory: tools/research-monitor
+        run: |
+          npm ci
+          npm run audit:security
+          npm test
+          npm run format:check
+          python3 -m unittest discover -s tests -p '*_test.py'
+      - name: Rebuild and verify every source record and analysis projection
+        env:
+          MONITOR_PREVIOUS_DATA_DIR: ${{ github.workspace }}/published/data
+          MONITOR_SOURCE_REVISION: ${{ github.sha }}
+        run: |
+          cd tools/research-monitor
+          npm run build:data
+          node --import tsx scripts/eval-classifier.ts --output dist/eval.md
+          python3 ../../scripts/verify_publication.py --local dist
+          git diff --exit-code -- data

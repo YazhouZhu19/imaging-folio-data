@@ -1,0 +1,29 @@
+{
+  "name": "imaging-folio-data",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "npm run build:data",
+    "build:data": "tsc --noEmit && tsx scripts/copy-data.ts && tsx scripts/measure-budget.ts && tsx scripts/check-analysis-publication.ts",
+    "measure": "tsx scripts/measure-budget.ts",
+    "collect": "tsx scripts/collect.ts",
+    "collect:signals": "tsx scripts/collect-signals.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "format:check": "prettier --check lib scripts tests",
+    "audit:security": "npm audit --audit-level=high"
+  },
+  "dependencies": {
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "prettier": "3.6.2",
+    "tsx": "4.20.5",
+    "typescript": "5.9.3"
+  },
+  "type": "module",
+  "description": "Independent collection, verification, archive, analysis and publication for Imaging Folio."
+}

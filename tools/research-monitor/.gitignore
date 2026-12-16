@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env*
+.dev.vars*
+
+.test-build/
+__pycache__/
+.e2e-dist/
+test-results/
+playwright-report/
+
+.site-publication/
