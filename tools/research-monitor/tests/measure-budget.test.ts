@@ -416,6 +416,28 @@ test("missing or invalid provenance measurements and limits cannot waive the bud
   }
 });
 
+test("the atlas has a separate fixed budget and never counts toward Folio startup", async (t) => {
+  const root = await fixture(t);
+  const production: BudgetConfig = JSON.parse(
+    await readFile(new URL("../budget.json", import.meta.url), "utf8"),
+  );
+  const id = "atlas-index";
+  const atlas = production.optionalData?.find((item) => item.id === id);
+  assert.ok(atlas && atlas.path === "data/atlas-index.json");
+  assert.ok(!production.initialData.some((item) => item.id === id));
+  const limits = production.limits.datasets[id];
+  assert.equal(limits.rawBytes, 8 * 1024 ** 2);
+  assert.equal(limits.gzipBytes, 2 * 1024 ** 2);
+  const isolated = { ...production, initialData: [], optionalData: [atlas], paperGrowth: undefined };
+  await assert.rejects(measureData(root, isolated), /atlas-index\.json/);
+  await writeFile(join(root, atlas.path), "{}");
+  const report = await measureData(root, isolated);
+  assert.equal(report.totals.initialData.rawBytes, 0);
+  assert.deepEqual(report.violations, []);
+  report.optionalData![0].gzipBytes = limits.gzipBytes + 1;
+  assert.match(checkBudget(report, isolated).join("\n"), /data:atlas-index: gzipBytes/);
+});
+
 test("the reviewed production envelope covers run 42899828413 while preserving fixed limits", async () => {
   const production: BudgetConfig = JSON.parse(
     await readFile(new URL("../budget.json", import.meta.url), "utf8"),

@@ -22,6 +22,52 @@ FILES = {
 CATALOGS = {'papers': 'folio-papers.json', 'repos': 'folio-github.json', 'news': 'folio-news.json'}
 
 
+def verify_atlas(atlas, edition, edition_digest, catalog):
+    if (atlas['folioEditionSha256'] != edition_digest
+            or atlas['asOf'] != edition['asOf'] or atlas['generatedAt'] != edition['generatedAt']
+            or atlas['total'] != edition['counts']['papers']):
+        raise ValueError('Atlas does not match this Folio edition')
+
+    def text(value):
+        return isinstance(value, str) and value.strip()
+
+    def coordinate(value, bound):
+        return type(value) in (int, float) and -bound <= value <= bound
+
+    def refers_to(index, records):
+        return type(index) is int and 0 <= index < len(records)
+
+    cities, institutions, papers = atlas['cities'], atlas['institutions'], atlas['papers']
+    if not all(isinstance(rows, list) and rows for rows in (cities, institutions, papers)):
+        raise ValueError('Empty or malformed Atlas index')
+    for city in cities:
+        if (not text(city['name']) or not text(city['country'])
+                or not coordinate(city['lat'], 90) or not coordinate(city['lon'], 180)):
+            raise ValueError('Invalid Atlas city')
+    for institution in institutions:
+        if not text(institution['name']) or not refers_to(institution['city'], cities):
+            raise ValueError('Invalid Atlas institution or city reference')
+
+    # A Folio work may combine several records. Its mapped bylines come from
+    # the contributing records, while the displayed metadata must match Folio.
+    remaining = {work['id']: work for work in catalog}
+    for paper in papers:
+        work = remaining.pop(paper['id'], None)
+        if not work or any(paper[k] != work[k] for k in ('title', 'url', 'date', 'source', 'directions')):
+            raise ValueError('Unknown, duplicate or stale Atlas paper')
+        if not isinstance(paper['groups'], list) or not paper['groups']:
+            raise ValueError('Missing Atlas paper groups')
+        seen = set()
+        for group in paper['groups']:
+            index, authors = group['institution'], group['authors']
+            if not refers_to(index, institutions) or index in seen:
+                raise ValueError('Invalid or duplicate Atlas group reference')
+            seen.add(index)
+            if (not isinstance(authors, list) or not authors or not all(map(text, authors))
+                    or len(set(authors)) != len(authors)):
+                raise ValueError('Invalid Atlas group authors')
+
+
 def verify(expected, read, *, local=False):
     if json.loads(read('deployment.json')) != expected:
         raise ValueError('Unexpected deployment revision or metadata')
@@ -52,6 +98,9 @@ def verify(expected, read, *, local=False):
         catalog = json.loads(checked(name, edition['hashes'][kind]))
         if len(catalog) != edition['counts'][kind] or catalog[:len(edition[kind])] != edition[kind]:
             raise ValueError(f'Invalid {kind} catalog or preview')
+        if kind == 'papers' and 'atlasSha256' in expected:
+            atlas = json.loads(checked('atlas-index.json', expected['atlasSha256']))
+            verify_atlas(atlas, edition, expected['folioEditionSha256'], catalog)
     # The data build already checks every paper and signal shard. Verify
     # each abstract bucket locally before upload to avoid 64 extra HTTP calls.
     if local:
@@ -73,6 +122,10 @@ def main():
     args = parser.parse_args()
     root = args.local or Path('next')
     expected = json.loads((root / 'deployment.json').read_bytes())
+    # Previous retained generations predate the atlas. Accept those locally,
+    # but never publish a new generation with an unbound index.
+    if 'atlasSha256' not in expected and (not args.local or (root / 'data/atlas-index.json').exists()):
+        raise SystemExit('Missing Atlas checksum in deployment metadata')
     if args.local:
         if expected['sourceRevision'] != os.environ['MONITOR_SOURCE_REVISION']:
             raise SystemExit('Build used a different source revision')

@@ -537,6 +537,12 @@
         "fileRawBytes": 393216,
         "fileGzipBytes": 98304
       },
+      "atlas-index": {
+        "rawBytes": 8388608,
+        "gzipBytes": 2097152,
+        "fileRawBytes": 8388608,
+        "fileGzipBytes": 2097152
+      },
       "folio-review": {
         "rawBytes": 663552,
         "gzipBytes": 143360,
@@ -590,6 +596,11 @@
     }
   },
   "optionalData": [
+    {
+      "id": "atlas-index",
+      "kind": "file",
+      "path": "data/atlas-index.json"
+    },
     {
       "id": "papers",
       "kind": "paper-snapshot",
