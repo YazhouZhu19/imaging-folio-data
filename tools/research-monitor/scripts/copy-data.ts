@@ -2,6 +2,7 @@ import { createAnalysisManifest, createAnalysisSnapshot } from "./analysis-snaps
 import { encodeAnalysisTransport } from "../lib/analysis-transport";
 import { createAnalysisManifestV2 } from "./analysis-transport";
 import { writeFolioEdition } from "./folio-edition";
+import { writeAtlas } from "./atlas-build";
 import { createPaperOverview } from "./paper-overview";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -67,7 +68,8 @@ await writeFile("dist/data/analysis-manifest-v2.json", analysisV2ManifestText);
 await writeFile("dist/analysis-bootstrap-v2.json", analysisV2Text);
 await writeFile("dist/analysis-bootstrap-manifest-v2.json", analysisV2ManifestText);
 const folioEditionSha256 = await writeFolioEdition("dist", analysis, data.papers, signals.records);
-const publication = await checkPublicationSize("dist");
+const atlasSha256 = await writeAtlas("dist", folioEditionSha256);
+assert.equal(atlasSha256, await hash("dist/data/atlas-index.json"), "Atlas index checksum mismatch");
 await writeFile(
   "dist/deployment.json",
   JSON.stringify(
@@ -81,6 +83,7 @@ await writeFile(
       signalsGeneratedAt: signals.generatedAt,
       compactPapersSha256,
       folioEditionSha256,
+      atlasSha256,
       paperOverviewSha256: await hash("dist/data/paper-overview.json"),
       signalsManifestSha256,
       analysisSnapshotSha256: analysisManifest.snapshotSha256,
@@ -93,6 +96,7 @@ await writeFile(
     2,
   ) + "\n",
 );
+const publication = await checkPublicationSize("dist");
 console.log(
   `Verified modern publication: ${compact.totalStored} papers and ${signals.records.length} signals; ${publication.bytes} bytes; retained ${retention.retained} shards`,
 );

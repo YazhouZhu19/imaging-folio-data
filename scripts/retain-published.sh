@@ -43,7 +43,9 @@ retain_published() (
     git fetch --depth=1 origin main
     git reset --hard origin/main
     mkdir -p published
-    rsync -a --delete "$protected/next/" published/
+    # The atlas and catalogs have stable filenames. A same-size edit within
+    # one timestamp tick must replace the old file along with deployment.json.
+    rsync -a --delete --checksum "$protected/next/" published/
     git add -- published/
     if git diff --cached --quiet; then
       echo "The verified generation is already retained on main."

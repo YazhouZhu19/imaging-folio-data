@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -51,7 +52,13 @@ class RetentionTests(unittest.TestCase):
         self.next = self.worker / 'next'
         (self.next / 'data').mkdir(parents=True)
         (self.next / 'data/new.json').write_text('{"complete":"verified data"}\n')
-        (self.next / 'deployment.json').write_text('{"runId":"verified","sourceRevision":"' + 'a' * 40 + '"}\n')
+        atlas = b'{"edition":"new"}\n'
+        (self.next / 'data/atlas-index.json').write_bytes(atlas)
+        (self.next / 'data/atlas-enrichment.json').write_text('{"entries":[]}\n')
+        (self.next / 'deployment.json').write_text(json.dumps({
+            'runId': 'verified', 'sourceRevision': 'a' * 40,
+            'atlasSha256': hashlib.sha256(atlas).hexdigest(),
+        }))
         self.expected_next = files(self.next)
         self.wrapper_directory = self.root / 'bin'
         self.wrapper_directory.mkdir()
@@ -150,6 +157,15 @@ os.execv(actual, [actual, *args])
         self.assertEqual(self.push_attempts(), 1)
         self.assert_only_publication_commit()
         self.assert_no_force_or_rebase()
+
+    def test_equal_size_and_timestamp_do_not_hide_a_stale_atlas(self):
+        old = self.worker / 'published/data/atlas-index.json'
+        old.write_bytes(b'{"edition":"old"}\n')
+        new = self.next / 'data/atlas-index.json'
+        os.utime(old, (new.stat().st_atime, new.stat().st_mtime))
+        result = self.run_retention()
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assert_published(self.expected_next)
 
     def test_main_advanced_before_retention_is_preserved(self):
         (self.concurrent / 'code.txt').write_text('merged code must survive\n')

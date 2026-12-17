@@ -113,14 +113,50 @@ class PublicationTests(unittest.TestCase):
                 'signals': {'manifestSha256': self.expected['signalsManifestSha256']},
             },
         })
+        paper = dict(id='paper:one', title='Example', url='https://example.org/paper',
+                     date='2026-12-15', source='Europe PMC', directions=['segmentation'])
+        catalogs = {'papers': [paper], 'repos': ['repos'], 'news': ['news']}
         self.expected['folioEditionSha256'] = put('folio-edition.json', {
+            'asOf': '2026-12-16', 'generatedAt': '2026-12-16T17:00:00Z',
             'archive': dict(papers=1, signals=2, collectedAt='now', signalsGeneratedAt='now'),
-            'hashes': {k: put(name, [k]) for k, name in CATALOGS.items()},
+            'hashes': {k: put(name, catalogs[k]) for k, name in CATALOGS.items()},
             'counts': {k: 1 for k in CATALOGS},
             'abstracts': {'folio-abstracts/aa.json': put('folio-abstracts/aa.json', {'key': 'abstract'})},
-            **{k: [k] for k in CATALOGS},
+            **catalogs,
         })
+        self.atlas = {
+            'asOf': '2026-12-16', 'generatedAt': '2026-12-16T17:00:00Z', 'total': 1,
+            'folioEditionSha256': self.expected['folioEditionSha256'],
+            'cities': [dict(name='London', country='United Kingdom', lat=51.51, lon=-0.13)],
+            'institutions': [dict(name='Example Hospital', city=0)],
+            'papers': [dict(paper, groups=[dict(institution=0, authors=['Alex Smith'])])],
+        }
+        self.expected['atlasSha256'] = put('atlas-index.json', self.atlas)
         self.files['deployment.json'] = json.dumps(self.expected).encode()
+
+    def test_prior_generation_before_atlas_is_readable(self):
+        del self.expected['atlasSha256']
+        del self.files['data/atlas-index.json']
+        self.files['deployment.json'] = json.dumps(self.expected).encode()
+        verify(self.expected, self.files.__getitem__, local=True)
+
+    def test_reject_mixed_edition_or_broken_atlas_even_with_fresh_checksum(self):
+        paper = self.atlas['papers'][0]
+        for changes in [
+            dict(folioEditionSha256='e' * 64), dict(asOf='2026-12-15'), dict(generatedAt='stale'),
+            dict(total=2), dict(cities=[dict(self.atlas['cities'][0], lon=181)]),
+            dict(institutions=[dict(name='Unknown', city=-1)]), dict(papers=[]),
+            dict(papers=[paper, paper]), dict(papers=[dict(paper, id='unknown')]),
+            dict(papers=[dict(paper, title='Wrong title')]), dict(papers=[dict(paper, groups=[])]),
+            dict(papers=[dict(paper, groups=[dict(institution=1, authors=['Alex Smith'])])]),
+            dict(papers=[dict(paper, groups=[dict(institution=0, authors=[])])]),
+        ]:
+            body = json.dumps(dict(self.atlas, **changes)).encode()
+            self.files['data/atlas-index.json'] = body
+            self.expected['atlasSha256'] = hashlib.sha256(body).hexdigest()
+            self.files['deployment.json'] = json.dumps(self.expected).encode()
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, 'Atlas'):
+                verify(self.expected, self.files.__getitem__)
 
     def test_release_requires_every_digest(self):
         verify(self.expected, self.files.__getitem__, local=True)

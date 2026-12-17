@@ -96,9 +96,10 @@ for attempt in 1 2 3; do
   fi
 
   MONITOR_SOURCE_REVISION="$(git rev-parse HEAD)"
-  stage 'Build and verify analysis, catalogs and resource budgets'
+  stage 'Build and verify analysis, catalogs, research atlas and resource budgets'
   (cd "$monitor" && npm run build:data)
   git diff --exit-code --quiet HEAD -- "$monitor/data"
+  test -s "$monitor/dist/data/atlas-index.json"
   python3 scripts/verify_publication.py --local "$monitor/dist"
   if [[ "$COLLECT" == false ]] || git push origin HEAD:main; then
     echo "collector_failed=$failed" >> "$GITHUB_OUTPUT"
