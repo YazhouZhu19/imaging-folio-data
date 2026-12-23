@@ -109341,5 +109341,473 @@
         "url": "https://github.com/zjiang0529/pydicom2nii/releases"
       }
     ]
+  },
+  {
+    "reviewSha": "111db877cbef86c2fe35d90cedbdb84f16f9f94379337352de230963708150de",
+    "id": "doi:10.1016/j.ijcrp.2026.200712",
+    "kind": "paper",
+    "date": "2026-12-23",
+    "title": "Cardiovascular magnetic resonance-derived left atrioventricular coupling index for predicting adverse cardiac outcomes in patients with ischemic cardiomyopathy.",
+    "reason": "high-risk",
+    "doi": "10.1016/j.ijcrp.2026.200712",
+    "pmid": "42825024",
+    "score": 0,
+    "fingerprint": "086f48bb2664ad1ec2865fc44b9d0cef6c8989ca5119c76cf9b271175a8bd000",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The reported 276-person cohort is incompatible with all 18 categorical percentages in the total column. Only 285 fits all 18, and 12 totals differ from their subgroup sums.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13628683/#tbl1"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The all-cause death test results cannot arise from any 276-person table at the printed precision. For heart-failure admission the published sensitivity of 49.1% requires 26/53, while the main outcome table gives 23/53.",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13628683.1/mmc1.docx"
+      }
+    ]
+  },
+  {
+    "sourceSha": "b372ce36fa4a0882e4ec2beaed31332d6d341fbafb99fc54a5da07de279b7ce9",
+    "id": "github:alinacrismaru/dicomtojpeg",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "alinacrismaru/DicomToJpeg",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "03b643cfadc86d5278912482445731345e1b992cadb8fb318d78519c52cf6359",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 5 files at defc2a73aa. Program.cs is four bytes of byte-order mark and whitespace. The .NET project declares no additional source or package. The remaining 361 DICOM assets were inventoried without opening clinical images. Independent Git tree verification and the full history (2 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/alinacrismaru/dicomtojpeg/blob/defc2a73aafaa94d282292b7cbc0d89eae57b83f/DicomToJpeg/Program.cs"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at defc2a73aafaa94d282292b7cbc0d89eae57b83f. Repository creation time matches. A separate GitHub check at 2026-12-23T21:13:31+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/alinacrismaru/dicomtojpeg/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "49b90dc619bf1e59a09765f41eb9e3407caa08cbf28f3bc5af1c48508500bd4b",
+    "id": "github:amangupta9/fundus",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "amangupta9/FUNDUS",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "e3422e576131279a75d38436869a3ee901dda7b2ac6119097e08dbc4fdcf81b5",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 4 files at a4fcb2c510. The only page is a blank blog template. Both referenced files, js/app.js and css/app.css, are empty. Earlier pages also lack application code. Independent Git tree verification and the full history (4 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. JavaScript syntax checked. No eligible standalone numeric function was run. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/amangupta9/fundus/blob/a4fcb2c5102f69467f84e8347a5350f41d9e163e/index.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at a4fcb2c5102f69467f84e8347a5350f41d9e163e. Repository creation time matches. A separate GitHub check at 2026-12-23T21:13:31+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/amangupta9/fundus/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "581632fc966732415560afab44ed91d137ac7aea23bf81690c786f68ee1b16a7",
+    "id": "github:anitha-mr/wireless_capsule_endoscopy",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ANITHA-MR/wireless_capsule_endoscopy",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "46065c391541f77b50ec0ab514ef8bd7c504ecc8bce73edcc16e34c92b82bcd1",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 10 files at f2b8b761d5. The ROS package declares an empty console_scripts list. Its package initializer is empty. Only packaging and lint tests are supplied, with no navigation node. The declared package had no PyPI listing. Independent Git tree verification and the full history (2 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. Python source or notebook cell compiled. No eligible isolated numeric call. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/anitha-mr/wireless_capsule_endoscopy/blob/f2b8b761d5dadb9b0f5b595c297aee30857682b7/src/endoscopic_capsule_pkg/setup.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at f2b8b761d5dadb9b0f5b595c297aee30857682b7. Repository creation time matches. A separate GitHub check at 2026-12-23T21:16:19+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/anitha-mr/wireless_capsule_endoscopy/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "a699798301ae4cbaff9be7e33880cd48c29e01e60a80b1947069f9272c9bd57e",
+    "id": "github:feliwir/dicomweb-cpp",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "feliwir/dicomweb-cpp",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "54a56f396578e675b2f3deee2ffd983d1ccbc99764bb6fb5d06a0f7457d12ab3",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 3 files at bb10a47969. The only loader parses ordinary JSON and prints key/value pairs. The destination DcmDataset is never populated. The build configuration supplies no further conversion logic. Independent Git tree verification and the full history (1 commit) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/feliwir/dicomweb-cpp/blob/bb10a4796926a89688a6372215b796521d60e929/src/dcmjson.cpp"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at bb10a4796926a89688a6372215b796521d60e929. Repository creation time matches. A separate GitHub check at 2026-12-23T21:20:59+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/feliwir/dicomweb-cpp/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "35f5356dd0fa9496bc83fa2fe786a91ecae6c1e5fe7be7a63be31c2d0e1c7133",
+    "id": "github:habootaleb92-beep/oct_onh_rnfl_analysis",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "habootaleb92-beep/OCT_ONH_RNFL_Analysis",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "9d630893e6624ff1b40a03b1c2820e2139d3722b881811048891919d1e957b79",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 10 files at 488a9b8e08. The sole Python module is a 277-byte description of future work with zero executable statements. The remaining text and illustrations document development. No optic nerve head detector is supplied. Independent Git tree verification and the full history (26 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. Python source or notebook cell compiled. No eligible isolated numeric call. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/habootaleb92-beep/oct_onh_rnfl_analysis/blob/488a9b8e08e4fbfa345d041a052a215d0cf5e560/src/detect_onh.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 488a9b8e08e4fbfa345d041a052a215d0cf5e560. Repository creation time matches. A separate GitHub check at 2026-12-23T21:16:19+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/habootaleb92-beep/oct_onh_rnfl_analysis/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "2b42b5d7cc20dae3b99b8d92f0f78fb92b8d6f08410cea599bc7b8654883cc45",
+    "id": "github:kaiwen-zuo98/med-poisonrag",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Kaiwen-Zuo98/Med-PoisonRAG",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "02e2fa7f9ee839075e1eafbcae8cb8f213b2d60dd697b07c541c2c6b94ef2cc6",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 11 files at 7ab8a05a5a. All seven Python files and the extensionless placeholder consist of one whitespace byte each. The dataset and requirements entries are also one byte. Only a short README remains. Independent Git tree verification and the full history (17 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/kaiwen-zuo98/med-poisonrag/blob/7ab8a05a5af399f334506ba5b6ed0cad2938caff/models/llm_model.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 7ab8a05a5af399f334506ba5b6ed0cad2938caff. Repository creation time matches. A separate GitHub check at 2026-12-23T21:13:31+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/kaiwen-zuo98/med-poisonrag/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "dfb5979b5f4d9affcccc7c5b217b23475543fea685d00c87e5bde8176bafa764",
+    "id": "github:kmvisscherlab/retinal_coregistration",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "KMVisscherLab/Retinal_Coregistration",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "e6289c2163674acc18c32b37b8f0073aa1e8f03956488ccdb6258b8cbf37b54b",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 3 files at 7a7ed1da78. The complete tree consists of a 35-byte title and filler, a 66-byte test file and a short rich-text placeholder. No registration code or executable instructions were present. Independent Git tree verification and the full history (3 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/kmvisscherlab/retinal_coregistration/blob/7a7ed1da78cf5bbbf7331d9f336166c3db2e2eec/testfile"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 7a7ed1da78cf5bbbf7331d9f336166c3db2e2eec. Repository creation time matches. A separate GitHub check at 2026-12-23T21:16:19+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/kmvisscherlab/retinal_coregistration/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "3c925c57efbe953f4a547e0b4ac784073725000634d77bf2b9b073c2ef8943bc",
+    "id": "github:kyle-crews/ultrasound_clot_detection",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "kyle-crews/ultrasound_clot_detection",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "fb0fa404a4d04572a7a2124f78f99dc9a25e35273754e9339dccac30b58e8701",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 2 files at 21fdeed89e. Both versions of the script call a generic detector on zebra.jpg. The other files are a short README, example JPEGs and directory metadata. No ultrasound-specific processing or clot classifier was found. Independent Git tree verification and the full history (3 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. Python source or notebook cell compiled. No eligible isolated numeric call. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/kyle-crews/ultrasound_clot_detection/blob/21fdeed89e4b71c1307c41635bdfa9bc105d7eac/python_detecto/detecto_demo_0.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 21fdeed89e4b71c1307c41635bdfa9bc105d7eac. Repository creation time matches. A separate GitHub check at 2026-12-23T21:20:59+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/kyle-crews/ultrasound_clot_detection/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "ed4ec0e94fa147195b039997820aefd3e51333cd31e4f06b028a5420e33af54c",
+    "id": "github:maxrohleder/simplect",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "maxrohleder/simplect",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "e9cbd8f720f22c21e62642730c1e4179b986a15fd45bc21e8f44fab8afe972ea",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 6 files at 1b6b7c6166. Both projector functions and the geometry class contain only pass. The initializer is empty. Packaging metadata and coordinate documentation supply no ray-tracing implementation. PyPI returned 404 for SimpleCT. Independent Git tree verification and the full history (3 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. Python source or notebook cell compiled. No eligible isolated numeric call. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/maxrohleder/simplect/blob/1b6b7c61668ab19160b81bc488c1ba7f9605e0ab/src/simplect/projector.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 1b6b7c61668ab19160b81bc488c1ba7f9605e0ab. Repository creation time matches. A separate GitHub check at 2026-12-23T21:13:31+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/maxrohleder/simplect/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "ece8a3f97f3c07b7b7cdf308a3d0a59c1195be7728258d60d56c2f423f4ae3bd",
+    "id": "github:mislavn/dicom-gui",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "mislavn/dicom-gui",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "2daca9ad3d54e4cdac365303491788924d3805df0a05e6505429a3366e6a62cd",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 4 files at ccfe2ae65c. The six entries define only a Nix development environment, version pins, license and ignore rules. The test checks the Git version. No DICOM viewer source or application package was found. Independent Git tree verification and the full history (2 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/mislavn/dicom-gui/blob/ccfe2ae65cfcd09f31b69d38bcc778d0cf825d22/devenv.nix"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at ccfe2ae65cfcd09f31b69d38bcc778d0cf825d22. Repository creation time matches. A separate GitHub check at 2026-12-23T21:16:19+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/mislavn/dicom-gui/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "985c70de6b76bacabbad3e98d34e8b65676d5fa3431220252a6d3c6046d66520",
+    "id": "github:najeebkhan123/skin-lesions-classification",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "NAJEEBKHAN123/skin-lesions-classification",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "d1992948305efd7ce56d8a68297584547c286e05958b9af1f6437647e3e3329a",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 23 files at b6498eef2b. The README describes a generic ML folder template and environment setup. Fourteen Python files are empty and the fifteenth is a six-byte comment. No skin lesion classifier is present. Independent Git tree verification and the full history (1 commit) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/najeebkhan123/skin-lesions-classification/blob/b6498eef2b34fd344b38dbf80a14c601eabc4299/src/model/train.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at b6498eef2b34fd344b38dbf80a14c601eabc4299. Repository creation time matches. A separate GitHub check at 2026-12-23T21:13:31+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/najeebkhan123/skin-lesions-classification/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "16a637e8e788a1b08c940d4a10c2d69e719e87c70283a5bac7e1cf80759ee102",
+    "id": "github:navidmaniasl/dicom-poc",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "NavidManiAsl/Dicom-PoC",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "8b331f26ebaef19945a8b57f3219628976c45d538358e9c7a532db376f42d305",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 7 files at b0196bf6a6. The Visual Studio project lists exactly two C++ files. main.cpp is empty and DicomConverter.cpp only prints Hello World. Including a DICOM header does not implement conversion. Independent Git tree verification and the full history (2 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/navidmaniasl/dicom-poc/blob/b0196bf6a60c348fd2c721e05900eaff9e93e11e/Dicom-MVP/DicomConverter.cpp"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at b0196bf6a60c348fd2c721e05900eaff9e93e11e. Repository creation time matches. A separate GitHub check at 2026-12-23T21:13:31+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/navidmaniasl/dicom-poc/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "58dab40c670e24437b4e4287691b83bbb33fc0e772391becb355f250d42e3cc4",
+    "id": "github:okkeskilinc/dicomimageviewercode",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "okkeskilinc/DicomImageViewerCode",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "018fa2ce8e2bcb33d0630154b0260e95ec100ecaeeb41fbf1cfd7b5bb7248691",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 1 file at 41600b938d. The only script belongs to a Visual Studio migration report. The solution and IDE settings provide no viewer source or buildable project. Neither revision supplied application code. Independent Git tree verification and the full history (2 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/okkeskilinc/dicomimageviewercode/blob/41600b938dd108226eb61114cd8d8c18583b7ca8/UpgradeLog.htm"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 41600b938dd108226eb61114cd8d8c18583b7ca8. Repository creation time matches. A separate GitHub check at 2026-12-23T21:20:59+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/okkeskilinc/dicomimageviewercode/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "4eb74e21ba862be2e7e1c34d1e1741e4fee96367d890779dae291e7a0ebfc3e0",
+    "id": "github:ranatasdemir/gliofrontier",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ranatasdemir/GlioFrontier",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "492d5bd561b4fa5fb37879f3f7aad8ebf6bceb65ff351241ce824321ff7437d5",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 21 files at ccfbe728db. The 444-byte notebook is Markdown. It reports 50 cases analyzed and CSV outputs generated but contains no code. The other two notebooks contain one whitespace byte each. Output folders contain plans and placeholders only. Independent Git tree verification and the full history (22 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/ranatasdemir/gliofrontier/blob/ccfbe728db8dba5760b3109ebb14e2216e8e3f0b/notebooks/01_brats_feature_extraction.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at ccfbe728db8dba5760b3109ebb14e2216e8e3f0b. Repository creation time matches. A separate GitHub check at 2026-12-23T21:25:19+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ranatasdemir/gliofrontier/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "065fe7c896f116efe02e496b296ccd802190006e6880b1330fad613db20416ff",
+    "id": "github:safaa-abdallah/medical-equipment-classification",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Safaa-Abdallah/medical-equipment-classification",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "4ccf8a45e0c1eb35c4f4565508cbe279e8bebfe0aaca169f76a7039735b068ef",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 9 files at 67607e5087. The README reports 72% accuracy and the results page reports 75%. Lines 58–75 explicitly simulate these metrics. The Keras draft fails parsing at line 13. The notebook is a heading. README usage examples load a missing model.h5. No training or evaluation code was found across 15 commits, with no other branch, tag or release. Excluded for missing implementation and unverifiable metrics. Intent is unknown. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/safaa-abdallah/medical-equipment-classification/blob/67607e5087af7fab92f9efba2264a94fdc6e9eb6/src/medical_equipment_classifier.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 67607e5087af7fab92f9efba2264a94fdc6e9eb6. Repository creation time matches. A separate GitHub check at 2026-12-23T21:19:42+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/safaa-abdallah/medical-equipment-classification/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "5953fd4c492c272f849ed50b72c0c7ca655cc9bd4f47c363fd9eef1fc02d6cb5",
+    "id": "github:tanisha2712/disease-prediction",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "tanisha2712/disease-prediction",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "9c2595e763d367abab678f54a5b24795813c5ddce1a152ab10854ac9bddd5ed8",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 3 files at 6890519b04. The two Python files are comments of 44 and 22 bytes. Neither defines preprocessing or model training. The other entries are a README and a CSV. The advertised multimodal pipeline is absent. Independent Git tree verification and the full history (4 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/tanisha2712/disease-prediction/blob/6890519b043d1d4dc4e1736d0c1c508d3fc3d392/src/data_preprocessing.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 6890519b043d1d4dc4e1736d0c1c508d3fc3d392. Repository creation time matches. A separate GitHub check at 2026-12-23T21:13:31+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/tanisha2712/disease-prediction/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "731b0438e25fbbefd25e3cb6f4025d175a6f26c050b442503b470504ffd4bc32",
+    "id": "github:yeshekway/xamarin_dicomviewer",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "YesheKway/Xamarin_DicomViewer",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "8de656533066e39e37bfc7cab968423a7f8057da84ba4c2b03a2a7b72bf234e3",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Reviewed 4 files at d68418fb15. MainActivity only loads a layout. Earlier versions load the same view or increment a click counter. The generated resource bindings and Xamarin templates provide no DICOM logic. Independent Git tree verification and the full history (12 commits) found no alternative implementation. One branch, no tags or releases. Excluded for missing implementation. No eligible isolated function was run on the inspected sources. A separate GitHub lookup confirmed one branch, no tags and no releases. Excluded for missing public implementation.",
+        "url": "https://github.com/yeshekway/xamarin_dicomviewer/blob/d68418fb15621d80f3d292f910959a9dbfd055eb/DICOM/MainActivity.cs"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at d68418fb15621d80f3d292f910959a9dbfd055eb. Repository creation time matches. A separate GitHub check at 2026-12-23T21:20:59+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/yeshekway/xamarin_dicomviewer/releases"
+      }
+    ]
   }
 ]
