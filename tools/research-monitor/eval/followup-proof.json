@@ -1,0 +1,2601 @@
+{
+  "checked": "2026-12-23T18:13:18Z",
+  "scope": "Publication and repository status observations, independent arithmetic checks, and selected public source hashes. No third-party code executed. Local checks do not reproduce model training.",
+  "common": {
+    "EuropePMC": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28DOI%3A%2210.1186%2Fs13014-026-02918-6%22+OR+DOI%3A%2210.1371%2Fjournal.pone.0350720%22+OR+DOI%3A%2210.1371%2Fjournal.pone.0353628%22+OR+DOI%3A%2210.1371%2Fjournal.pone.0362862%22+OR+DOI%3A%2210.3389%2Ffonc.2026.1843939%22+OR+DOI%3A%2210.3389%2Ffsurg.2026.1840300%22+OR+DOI%3A%2210.3390%2Fbioengineering13080850%22+OR+DOI%3A%2210.1002%2Fars2.70124%22+OR+DOI%3A%2210.1016%2Fj.ijcrp.2026.200712%22+OR+DOI%3A%2210.3389%2Ffneur.2026.1848551%22+OR+DOI%3A%2210.1136%2Fjitc-2026-015224%22+OR+DOI%3A%2210.1109%2Ftmi.2026.3735241%22%29&format=json&pageSize=40&resultType=core",
+      "sha256": "a05a4f86555a6560ee0d1c497a4495f29977a090e10870b978bfe3736cfbf324",
+      "bytes": 85933
+    },
+    "correctionSearch": {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%2210.1186%2Fs13014-026-02918-6%22+OR+%2210.1371%2Fjournal.pone.0350720%22+OR+%2210.1371%2Fjournal.pone.0353628%22+OR+%2210.1371%2Fjournal.pone.0362862%22+OR+%2210.3389%2Ffonc.2026.1843939%22+OR+%2210.3389%2Ffsurg.2026.1840300%22+OR+%2210.3390%2Fbioengineering13080850%22+OR+%2210.1002%2Fars2.70124%22+OR+%2210.1016%2Fj.ijcrp.2026.200712%22+OR+%2210.3389%2Ffneur.2026.1848551%22+OR+%2210.1136%2Fjitc-2026-015224%22+OR+%2210.1109%2Ftmi.2026.3735241%22%29+AND+%28PUB_TYPE%3A%22Retraction+of+Publication%22+OR+PUB_TYPE%3A%22Published+Erratum%22+OR+PUB_TYPE%3A%22Expression+of+Concern%22%29&format=json&pageSize=40&resultType=core",
+      "sha256": "4f660aa042d46d3323e0171fd4e6088cc7dfaa2ddc468a9f7d8a1b51e5fb84f5",
+      "bytes": 684
+    },
+    "correctionHits": 0,
+    "RetractionWatch": {
+      "url": "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv",
+      "sha256": "6e54809a30653c8a16e8317614ae3255c5aa3016aa41474ef87b1965e61b56b0",
+      "snapshotDate": "2026-12-23"
+    },
+    "github": {
+      "url": "https://api.github.com/graphql",
+      "sha256": "0c89ca69d906e61914946814870ce32e33efc8b8b917c1be03747b211dad53f2",
+      "lookupCount": 7,
+      "requests": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "doi:10.1186/s13014-026-02918-6",
+      "checks": {
+        "chart": [
+          "system",
+          "protocol",
+          "observed y",
+          "HU population variance",
+          "Table A5 R2",
+          "estimated R2"
+        ],
+        "formula": "RMSE=20−16(y−49.5)/(835−49.5), R2=1−RMSE²/var(HU). Approximate y positions on PMC WebP.",
+        "checks": [
+          [
+            "Philips Brilliance Big Bore CT",
+            "Head",
+            126,
+            262981.40247933887,
+            0.9987,
+            0.9987067587584458
+          ],
+          [
+            "Philips Brilliance Big Bore CT",
+            "Chest",
+            534,
+            287587.85884297517,
+            0.9996,
+            0.9996431013185502
+          ],
+          [
+            "Philips Brilliance Big Bore CT",
+            "Abdomen",
+            457,
+            276339.5505785124,
+            0.9995,
+            0.9995046688994318
+          ],
+          [
+            "Philips Brilliance Big Bore CT",
+            "Pelvis",
+            435,
+            276154.8641322314,
+            0.9995,
+            0.999465640237077
+          ],
+          [
+            "Halcyon 2.0 CBCT",
+            "Head",
+            370,
+            299904.0636363636,
+            0.9994,
+            0.9993948531384813
+          ],
+          [
+            "Halcyon 2.0 CBCT",
+            "Thorax",
+            424,
+            286686.6604958678,
+            0.9995,
+            0.9994661073709975
+          ],
+          [
+            "Halcyon 2.0 CBCT",
+            "Breast",
+            507,
+            291164.88049586775,
+            0.9996,
+            0.9996081746298755
+          ],
+          [
+            "Halcyon 2.0 CBCT",
+            "Pelvis",
+            397,
+            282850.772892562,
+            0.9994,
+            0.9994096870156295
+          ],
+          [
+            "Halcyon 2.0 CBCT",
+            "Pelvis Large",
+            326,
+            284634.63289256196,
+            0.9993,
+            0.9992747295696508
+          ],
+          [
+            "506c-FBCTp",
+            "Heada",
+            227,
+            259265.44330578513,
+            0.999,
+            0.9989645715822247
+          ],
+          [
+            "506c-FBCTp",
+            "Chesta",
+            389,
+            274149.2705785124,
+            0.9994,
+            0.9993754923635993
+          ],
+          [
+            "506c-FBCTp",
+            "Abdomena",
+            442,
+            273905.95685950416,
+            0.9995,
+            0.999473825824259
+          ],
+          [
+            "506c-FBCTp",
+            "Pelvisa",
+            432,
+            273752.23338842974,
+            0.9995,
+            0.9994555134395214
+          ],
+          [
+            "506c-IGRT",
+            "Head",
+            449,
+            276701.1347107438,
+            0.9995,
+            0.9994914401230401
+          ],
+          [
+            "506c-IGRT",
+            "Head LowDose",
+            424,
+            276999.087768595,
+            0.9994,
+            0.9994474353828922
+          ],
+          [
+            "506c-IGRT",
+            "Chest",
+            473,
+            275003.90611570247,
+            0.9995,
+            0.9995296072115494
+          ],
+          [
+            "506c-IGRT",
+            "Chest LowDose",
+            451,
+            275056.233553719,
+            0.9995,
+            0.9994919066765229
+          ],
+          [
+            "506c-IGRT",
+            "Chest SlowScan",
+            437,
+            274292.1196694215,
+            0.9995,
+            0.9994656136891262
+          ],
+          [
+            "506c-IGRT",
+            "Abdomen",
+            427,
+            274047.04429752065,
+            0.9994,
+            0.9994469868645476
+          ],
+          [
+            "506c-IGRT",
+            "Abdomen LowDose",
+            461,
+            275162.71107438015,
+            0.9995,
+            0.9995094548678864
+          ],
+          [
+            "506c-IGRT",
+            "Abdomen SlowScan",
+            436,
+            273682.0723966942,
+            0.9995,
+            0.9994626188531901
+          ],
+          [
+            "506c-IGRT",
+            "Pelvis",
+            430,
+            274821.89289256197,
+            0.9995,
+            0.9994540070942789
+          ],
+          [
+            "506c-IGRT",
+            "Pelvis LowDose",
+            482,
+            274323.40958677686,
+            0.9995,
+            0.9995435192147738
+          ]
+        ]
+      },
+      "sources": {
+        "crossref-0.json": {
+          "url": "https://api.crossref.org/works/10.1186/s13014-026-02918-6",
+          "sha256": "a5aeccdd447c6b081490f4c107e88b3ca71aa375770757f3ee84f049981ef515",
+          "bytes": 26368
+        },
+        "0.xml": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13835745.1/PMC13835745.1.xml",
+          "sha256": "e6a1051d22cf936a706ec8c726ffcd4647353801d75d8b0875a55fde4ef22033",
+          "bytes": 169965
+        },
+        "13014_2026_2918_Fig5_HTML.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13835745.1/13014_2026_2918_Fig5_HTML.webp",
+          "sha256": "89c7f7b48bf2544713e08be25ac0cd777801064aacaff6ebc895958ff7cd70c4",
+          "bytes": 81882
+        },
+        "13014_2026_2918_Fig6_HTML.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13835745.1/13014_2026_2918_Fig6_HTML.webp",
+          "sha256": "e2ede9147f0217c63c6616f78ff469baaf60b750852f2c382615a51bec9281c5",
+          "bytes": 44214
+        },
+        "13014_2026_2918_Fig7_HTML.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13835745.1/13014_2026_2918_Fig7_HTML.webp",
+          "sha256": "e2ede9147f0217c63c6616f78ff469baaf60b750852f2c382615a51bec9281c5",
+          "bytes": 44214
+        },
+        "13014_2026_2918_Fig8_HTML.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13835745.1/13014_2026_2918_Fig8_HTML.webp",
+          "sha256": "38944a40c39e1c5088d29297475120d2fdd2b416af3913ea092b71076213120e",
+          "bytes": 36950
+        },
+        "13014_2026_2918_MOESM1_ESM.docx": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13835745.1/13014_2026_2918_MOESM1_ESM.docx",
+          "sha256": "7c85717d178c98f7a73f80b380dce4d4869627e35a386af41826daea83e90dbc",
+          "bytes": 27020
+        },
+        "13014_2026_2918_MOESM2_ESM.docx": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13835745.1/13014_2026_2918_MOESM2_ESM.docx",
+          "sha256": "8601e48c366b5565aca1a6befbdaf484479a29be1146011bb1381fa858599bf1",
+          "bytes": 24890
+        },
+        "ct6.png": {
+          "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13014-026-02918-6/MediaObjects/13014_2026_2918_Fig6_HTML.png",
+          "sha256": "aa7908a76e7a53cf8968e87e4980a1ab39a6e5297d49748681143ef6ee902dcb",
+          "bytes": 198662
+        },
+        "ct7.png": {
+          "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13014-026-02918-6/MediaObjects/13014_2026_2918_Fig7_HTML.png",
+          "sha256": "aa7908a76e7a53cf8968e87e4980a1ab39a6e5297d49748681143ef6ee902dcb",
+          "bytes": 198662
+        }
+      },
+      "status": {
+        "doi": "10.1186/s13014-026-02918-6",
+        "pmid": "43133515",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "research-article",
+          "Journal Article"
+        ],
+        "crossrefUpdates": []
+      }
+    },
+    {
+      "id": "doi:10.1371/journal.pone.0350720",
+      "checks": {
+        "panels": [
+          {
+            "matrix": [
+              [
+                2439,
+                152,
+                90
+              ],
+              [
+                385,
+                480,
+                70
+              ],
+              [
+                32,
+                27,
+                139
+              ]
+            ],
+            "n": 3814,
+            "correct": 3058,
+            "accuracy": 0.8017829050865234,
+            "macroF1": 0.6808656958562733,
+            "classSensSpecNpvPpv": [
+              [
+                0.9097351734427452,
+                0.6319505736981466,
+                0.7473903966597077,
+                0.8539915966386554
+              ],
+              [
+                0.5133689839572193,
+                0.93782563390066,
+                0.8557844690966719,
+                0.7283763277693475
+              ],
+              [
+                0.702020202020202,
+                0.9557522123893806,
+                0.9832147937411095,
+                0.46488294314381273
+              ]
+            ]
+          },
+          {
+            "matrix": [
+              [
+                2525,
+                154,
+                2
+              ],
+              [
+                349,
+                577,
+                9
+              ],
+              [
+                35,
+                23,
+                140
+              ]
+            ],
+            "n": 3814,
+            "correct": 3242,
+            "accuracy": 0.8500262191924489,
+            "macroF1": 0.7963119045505583,
+            "classSensSpecNpvPpv": [
+              [
+                0.9418127564341664,
+                0.6610767872903796,
+                0.8276243093922652,
+                0.8679958748710898
+              ],
+              [
+                0.6171122994652406,
+                0.9385203195554012,
+                0.8830065359477124,
+                0.7652519893899205
+              ],
+              [
+                0.7070707070707071,
+                0.9969579646017699,
+                0.9841659841659842,
+                0.9271523178807947
+              ]
+            ]
+          },
+          {
+            "matrix": [
+              [
+                2515,
+                157,
+                9
+              ],
+              [
+                366,
+                541,
+                28
+              ],
+              [
+                34,
+                17,
+                147
+              ]
+            ],
+            "n": 3814,
+            "correct": 3203,
+            "accuracy": 0.8398007341373885,
+            "macroF1": 0.7747491365193613,
+            "classSensSpecNpvPpv": [
+              [
+                0.938082804923536,
+                0.646954986760812,
+                0.8153503893214683,
+                0.8627787307032591
+              ],
+              [
+                0.5786096256684492,
+                0.939562348037513,
+                0.8728622136172959,
+                0.7566433566433567
+              ],
+              [
+                0.7424242424242424,
+                0.9897676991150443,
+                0.9859504132231405,
+                0.7989130434782609
+              ]
+            ]
+          }
+        ],
+        "assumedOrder": [
+          "LENS-T",
+          "LENS-B",
+          "LENS-S"
+        ],
+        "comparedCells": 36,
+        "indicesZeroBased": true,
+        "deviations": [
+          [
+            "LENS-B",
+            1,
+            1,
+            93.85203195554011,
+            93.8
+          ]
+        ]
+      },
+      "sources": {
+        "crossref-1.json": {
+          "url": "https://api.crossref.org/works/10.1371/journal.pone.0350720",
+          "sha256": "7dba4f06ae1661b3ca791cae4bc9d976bfbef4ac1966018eca3b8f14e8691059",
+          "bytes": 22825
+        },
+        "1.xml": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13533427.1/PMC13533427.1.xml",
+          "sha256": "92d4229c63ee327f1558c0c54d4118ed829fe3be1f6792af5a7f65956e334c6b",
+          "bytes": 215058
+        },
+        "pone.0350720.g005.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13533427.1/pone.0350720.g005.webp",
+          "sha256": "23a11055f4324054d9e7bc85656c759bb46b48ac1a04fddad974e4b70387146a",
+          "bytes": 56934
+        }
+      },
+      "status": {
+        "doi": "10.1371/journal.pone.0350720",
+        "pmid": "42678997",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "research-article",
+          "Journal Article"
+        ],
+        "crossrefUpdates": []
+      },
+      "github": {
+        "nameWithOwner": "hoangducquy93/LENS",
+        "isEmpty": false,
+        "pushedAt": "2026-10-26T06:04:57Z",
+        "defaultBranchRef": {
+          "target": {
+            "oid": "341654eac3b08edf109661ce533194ed34cb2408",
+            "tree": {
+              "oid": "5994094e64d7262e2ee8f428954251a4ef770616",
+              "entries": [
+                {
+                  "name": "LICENSE",
+                  "type": "blob"
+                },
+                {
+                  "name": "README.md",
+                  "type": "blob"
+                },
+                {
+                  "name": "requirements.txt",
+                  "type": "blob"
+                }
+              ]
+            }
+          }
+        },
+        "branches": {
+          "totalCount": 1
+        },
+        "tags": {
+          "totalCount": 0
+        },
+        "releases": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "doi:10.1371/journal.pone.0353628",
+      "checks": {
+        "archiveRead": "Range bytes=-512000, ZIP central directory entries only",
+        "inventory": {
+          "benignImage": 437,
+          "benignMask": 454,
+          "malignantImage": 210,
+          "malignantMask": 211,
+          "normalImage": 133,
+          "normalMask": 133
+        },
+        "figure8": {
+          "matrix": [
+            [
+              129,
+              1,
+              3
+            ],
+            [
+              10,
+              428,
+              16
+            ],
+            [
+              4,
+              5,
+              202
+            ]
+          ],
+          "n": 798,
+          "correct": 759,
+          "accuracy": 0.9511278195488722,
+          "macroF1": 0.9446439192816005,
+          "classSensSpecNpvPpv": [
+            [
+              0.9699248120300752,
+              0.9789473684210527,
+              0.9938931297709923,
+              0.9020979020979021
+            ],
+            [
+              0.9427312775330396,
+              0.9825581395348837,
+              0.9285714285714286,
+              0.9861751152073732
+            ],
+            [
+              0.957345971563981,
+              0.9676320272572402,
+              0.9844020797227037,
+              0.9140271493212669
+            ]
+          ]
+        }
+      },
+      "sources": {
+        "crossref-2.json": {
+          "url": "https://api.crossref.org/works/10.1371/journal.pone.0353628",
+          "sha256": "0f04efe2df1a6bfd362368d4af37811600ea5e9a9d2c83e5cfe45398c7266bb0",
+          "bytes": 17985
+        },
+        "2.xml": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13585275.1/PMC13585275.1.xml",
+          "sha256": "94814b61444bb1b2abf51a6aae2b7413aeb866f5a885d7d271579f8fb78dbded",
+          "bytes": 149419
+        },
+        "pone.0353628.g011.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13585275.1/pone.0353628.g011.webp",
+          "sha256": "d513efa35381151f2209d96624258df09e8b8a83683f8f2669233f1e063d682c",
+          "bytes": 142326
+        },
+        "kaggle.zip.tail": {
+          "url": "https://api.kaggle.com/v1/datasets/download/aryashah2k/breast-ultrasound-images-dataset",
+          "sha256": "58ea32880a6b017e996efdebb91383fe7646baf73879a8c38c74e5e944a61046",
+          "bytes": 512000
+        },
+        "busifig8.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13585275.1/pone.0353628.g008.webp",
+          "sha256": "ae4c63d6407ffabf9a43f61806d020ef26418aae3d4729aeba23b17f9cbffc56",
+          "bytes": 60920
+        }
+      },
+      "status": {
+        "doi": "10.1371/journal.pone.0353628",
+        "pmid": "42752677",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "research-article",
+          "Journal Article"
+        ],
+        "crossrefUpdates": []
+      }
+    },
+    {
+      "id": "doi:10.1371/journal.pone.0362862",
+      "checks": {
+        "panels": [
+          {
+            "matrix": [
+              [
+                200,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                173,
+                9,
+                17
+              ],
+              [
+                3,
+                26,
+                148,
+                23
+              ],
+              [
+                3,
+                12,
+                15,
+                170
+              ]
+            ],
+            "n": 800,
+            "correct": 691,
+            "accuracy": 0.86375,
+            "macroF1": 0.8624043371583959,
+            "classSensSpecNpvPpv": [
+              [
+                1.0,
+                0.9883333333333333,
+                1.0,
+                0.966183574879227
+              ],
+              [
+                0.865,
+                0.9366666666666666,
+                0.9541595925297114,
+                0.8199052132701422
+              ],
+              [
+                0.74,
+                0.96,
+                0.9171974522292994,
+                0.8604651162790697
+              ],
+              [
+                0.85,
+                0.9333333333333333,
+                0.9491525423728814,
+                0.8095238095238095
+              ]
+            ]
+          },
+          {
+            "matrix": [
+              [
+                200,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                157,
+                24,
+                19
+              ],
+              [
+                0,
+                7,
+                179,
+                14
+              ],
+              [
+                0,
+                1,
+                15,
+                184
+              ]
+            ],
+            "n": 800,
+            "correct": 720,
+            "accuracy": 0.9,
+            "macroF1": 0.8998068268856109,
+            "classSensSpecNpvPpv": [
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              [
+                0.785,
+                0.9866666666666667,
+                0.9322834645669291,
+                0.9515151515151515
+              ],
+              [
+                0.895,
+                0.935,
+                0.9639175257731959,
+                0.8211009174311926
+              ],
+              [
+                0.92,
+                0.945,
+                0.9725557461406518,
+                0.847926267281106
+              ]
+            ]
+          },
+          {
+            "matrix": [
+              [
+                183,
+                10,
+                7,
+                0
+              ],
+              [
+                21,
+                145,
+                16,
+                18
+              ],
+              [
+                18,
+                10,
+                165,
+                7
+              ],
+              [
+                12,
+                16,
+                20,
+                152
+              ]
+            ],
+            "n": 800,
+            "correct": 645,
+            "accuracy": 0.80625,
+            "macroF1": 0.8049156012875995,
+            "classSensSpecNpvPpv": [
+              [
+                0.915,
+                0.915,
+                0.9699646643109541,
+                0.782051282051282
+              ],
+              [
+                0.725,
+                0.94,
+                0.9111470113085622,
+                0.8011049723756906
+              ],
+              [
+                0.825,
+                0.9283333333333333,
+                0.9408783783783784,
+                0.7932692307692307
+              ],
+              [
+                0.76,
+                0.9583333333333334,
+                0.9229534510433387,
+                0.8587570621468926
+              ]
+            ]
+          },
+          {
+            "matrix": [
+              [
+                188,
+                6,
+                4,
+                2
+              ],
+              [
+                20,
+                138,
+                19,
+                23
+              ],
+              [
+                4,
+                3,
+                184,
+                9
+              ],
+              [
+                7,
+                2,
+                8,
+                183
+              ]
+            ],
+            "n": 800,
+            "correct": 693,
+            "accuracy": 0.86625,
+            "macroF1": 0.8631626192269524,
+            "classSensSpecNpvPpv": [
+              [
+                0.94,
+                0.9483333333333334,
+                0.9793459552495697,
+                0.8584474885844748
+              ],
+              [
+                0.69,
+                0.9816666666666667,
+                0.9047619047619048,
+                0.9261744966442953
+              ],
+              [
+                0.92,
+                0.9483333333333334,
+                0.9726495726495726,
+                0.8558139534883721
+              ],
+              [
+                0.915,
+                0.9433333333333334,
+                0.9708404802744426,
+                0.8433179723502304
+              ]
+            ]
+          }
+        ],
+        "order": [
+          "3D MRI",
+          "3D with records",
+          "2D MRI",
+          "2D with records"
+        ],
+        "reportedAccuracyPct": [
+          86.87,
+          90,
+          81.5,
+          87
+        ],
+        "gainsPct": [
+          3.6250000000000004,
+          5.999999999999995
+        ],
+        "classN": [
+          178,
+          265,
+          176,
+          161
+        ],
+        "splitUnit": "Images"
+      },
+      "sources": {
+        "crossref-3.json": {
+          "url": "https://api.crossref.org/works/10.1371/journal.pone.0362862",
+          "sha256": "f13da5a449e759585d5c7377113473a746e713eadfefb1b1c81c8cc281d5085b",
+          "bytes": 20863
+        },
+        "3.xml": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13777087.1/PMC13777087.1.xml",
+          "sha256": "fa54731fc1a62892da72c18183f15123711101dd0f5290f15bc807ebcc175b98",
+          "bytes": 164014
+        },
+        "pone.0362862.g008.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13777087.1/pone.0362862.g008.webp",
+          "sha256": "8502fbd595d2d085a1af1dc7d8cd2b7eb1400b9f1b978dc900e90a47d515a8ef",
+          "bytes": 34050
+        },
+        "pone.0362862.g009.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13777087.1/pone.0362862.g009.webp",
+          "sha256": "eec0928ebe7ba0ca530e2215a40a0182d4247db127ca5519d0d142d7082dd44c",
+          "bytes": 34874
+        }
+      },
+      "status": {
+        "doi": "10.1371/journal.pone.0362862",
+        "pmid": "43043943",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "Research Support, U.S. Gov't, P.H.S.",
+          "research-article",
+          "Journal Article",
+          "Research Support, N.I.H., Extramural"
+        ],
+        "crossrefUpdates": []
+      }
+    },
+    {
+      "id": "doi:10.3389/fonc.2026.1843939",
+      "checks": {
+        "method": "Pearson r for grayscale 256x256 bicubic samples, 3A, 4C and a comparison patch in 4B. Boxes in pixels [left,top,right,bottom], excluding right and bottom.",
+        "boxes": [
+          [
+            66,
+            45,
+            984,
+            960
+          ],
+          [
+            75,
+            2374,
+            1229,
+            3529
+          ],
+          [
+            75,
+            1171,
+            1228,
+            2200
+          ]
+        ],
+        "r3A4C": 0.9979205241781811,
+        "r3A4B": 0.17837006634955072
+      },
+      "sources": {
+        "crossref-4.json": {
+          "url": "https://api.crossref.org/works/10.3389/fonc.2026.1843939",
+          "sha256": "f0116231f206a42f2f864f7ac0c6f6f57c57b790a4d715ae1effae5d04757ef6",
+          "bytes": 8793
+        },
+        "4.xml": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13627052.1/PMC13627052.1.xml",
+          "sha256": "c48164dd28a2ec0e841cf11db8fe63b4d095da474b1761361b1187220c265c99",
+          "bytes": 61487
+        },
+        "fonc-16-1843939-g003.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13627052.1/fonc-16-1843939-g003.webp",
+          "sha256": "d3ec1d8583203ab2ac9269602c2e94dac5f181b484d62da1c99f86429a201fa9",
+          "bytes": 146672
+        },
+        "fonc-16-1843939-g004.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13627052.1/fonc-16-1843939-g004.webp",
+          "sha256": "751d95d462de3424e169a993c8c15e1f75b3c12cd13b7b1fe176d32f07e8a9a5",
+          "bytes": 269044
+        }
+      },
+      "status": {
+        "doi": "10.3389/fonc.2026.1843939",
+        "pmid": "42824185",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "Journal Article",
+          "Case Reports",
+          "case-report"
+        ],
+        "crossrefUpdates": []
+      }
+    },
+    {
+      "id": "doi:10.3389/fsurg.2026.1840300",
+      "checks": {
+        "table1": [
+          {
+            "name": "sex",
+            "counts": [
+              [
+                98,
+                54,
+                45
+              ],
+              [
+                52,
+                26,
+                25
+              ]
+            ],
+            "printedP": 0.891,
+            "df": 2,
+            "Pearson": {
+              "chiSq": 0.1858670628075782,
+              "p": 0.9112540680618866
+            },
+            "likelihoodRatio": {
+              "chiSq": 0.1865453127382095,
+              "p": 0.9109450914514637
+            }
+          },
+          {
+            "name": "alcohol",
+            "counts": [
+              [
+                72,
+                37,
+                35
+              ],
+              [
+                78,
+                43,
+                35
+              ]
+            ],
+            "printedP": 0.885,
+            "df": 2,
+            "Pearson": {
+              "chiSq": 0.21033653846153802,
+              "p": 0.9001730384168273
+            },
+            "likelihoodRatio": {
+              "chiSq": 0.21035878609401237,
+              "p": 0.9001630251130595
+            }
+          },
+          {
+            "name": "location",
+            "counts": [
+              [
+                89,
+                48,
+                40
+              ],
+              [
+                42,
+                21,
+                21
+              ],
+              [
+                8,
+                5,
+                3
+              ],
+              [
+                7,
+                4,
+                4
+              ],
+              [
+                4,
+                2,
+                2
+              ]
+            ],
+            "printedP": 0.756,
+            "df": 8,
+            "Pearson": {
+              "chiSq": 0.6375126109765934,
+              "p": 0.9996662081133845
+            },
+            "likelihoodRatio": {
+              "chiSq": 0.6388253962058881,
+              "p": 0.999663624941829
+            }
+          },
+          {
+            "name": "stage",
+            "counts": [
+              [
+                45,
+                23,
+                22
+              ],
+              [
+                56,
+                31,
+                24
+              ],
+              [
+                32,
+                17,
+                16
+              ],
+              [
+                17,
+                9,
+                8
+              ]
+            ],
+            "printedP": 0.812,
+            "df": 6,
+            "Pearson": {
+              "chiSq": 0.3603292044468512,
+              "p": 0.99914799774149
+            },
+            "likelihoodRatio": {
+              "chiSq": 0.3619522215551471,
+              "p": 0.9991369535027302
+            }
+          },
+          {
+            "name": "leukoplakia",
+            "counts": [
+              [
+                43,
+                24,
+                19
+              ],
+              [
+                107,
+                56,
+                51
+              ]
+            ],
+            "printedP": 0.915,
+            "df": 2,
+            "Pearson": {
+              "chiSq": 0.14903592386748243,
+              "p": 0.9281908018075696
+            },
+            "likelihoodRatio": {
+              "chiSq": 0.14928123489519596,
+              "p": 0.9280769610695566
+            }
+          },
+          {
+            "name": "diagnosis",
+            "counts": [
+              [
+                85,
+                45,
+                40
+              ],
+              [
+                65,
+                35,
+                30
+              ]
+            ],
+            "printedP": 0.823,
+            "df": 2,
+            "Pearson": {
+              "chiSq": 0.012120232708468098,
+              "p": 0.9939582091140358
+            },
+            "likelihoodRatio": {
+              "chiSq": 0.012121716790739367,
+              "p": 0.9939574715564311
+            }
+          }
+        ],
+        "table1method": "Expected E=row total × center size / 300. Pearson chi-square and likelihood ratio G² are compared with chi-square survival at 2(k−1) df. The sparse location cells do not drive the result.",
+        "table4": [
+          "ConvNeXt 87.6−85.7=1.9 (S3 LASSO/ViT)",
+          "Fusion 93.8−91.4=2.4 (S6 LASSO/ViT)"
+        ],
+        "roundingGapIntervals": [
+          [
+            1.8,
+            2
+          ],
+          [
+            2.3,
+            2.5
+          ]
+        ],
+        "tableS6": {
+          "method": "Conditional check for positive predictive value P with the same fixed cases per run. P(TP+FP)=TP, hence |mean(P)mean(TP+FP)−mean(TP)| ≤ sd(P)(sd(TP)+sd(FP)). For N positives and M negatives, favorable bounds with half-unit rounding give .9075(.9005N+.0745M)−.9005N ≤ .0245(.0285N+.0255M). Different runs, resampled cohorts or macro weighting would change the interpretation.",
+          "sensitivityMeanSd": [
+            0.9,
+            0.028
+          ],
+          "specificityMeanSd": [
+            0.925,
+            0.025
+          ],
+          "precisionMeanSd": [
+            0.908,
+            0.024
+          ],
+          "results": [
+            {
+              "pos": 30,
+              "neg": 40,
+              "requiredAbsoluteCovariance": 0.20546249999999944,
+              "upperBound": 0.0459375
+            },
+            {
+              "pos": 760,
+              "neg": 1040,
+              "requiredAbsoluteCovariance": 7.007950000000051,
+              "upperBound": 1.18041
+            }
+          ]
+        },
+        "figure9": [
+          27,
+          37,
+          3,
+          3
+        ]
+      },
+      "sources": {
+        "crossref-5.json": {
+          "url": "https://api.crossref.org/works/10.3389/fsurg.2026.1840300",
+          "sha256": "77d4ccd3aeb4dee0b7f3b702cea64c548736bb0084628e681796f9425bf276f8",
+          "bytes": 13028
+        },
+        "5.xml": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13582240.1/PMC13582240.1.xml",
+          "sha256": "24d5bc87cf6852ac9955c8ba89d1ebc12cb8f66d6c62e8b264b84452db734103",
+          "bytes": 172212
+        },
+        "Table1.docx": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13582240.1/Table1.docx",
+          "sha256": "057fbf743dddcce24348319bb259180fe57e33b2e82834d94798e1f2271db4ae",
+          "bytes": 619367
+        },
+        "fsurg-13-1840300-g004.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13582240.1/fsurg-13-1840300-g004.webp",
+          "sha256": "c20de60009733f61d01a6106fce09d3fa106814fd5443ad967767501ab52dd01",
+          "bytes": 74184
+        },
+        "fsurg-13-1840300-g005.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13582240.1/fsurg-13-1840300-g005.webp",
+          "sha256": "96db8165123dfcf9f81a7cca6347aa1ae1b88aa0bd093d18aed59c600cbf021a",
+          "bytes": 74162
+        },
+        "frontiers.html": {
+          "url": "https://www.frontiersin.org/journals/surgery/articles/10.3389/fsurg.2026.1840300/full",
+          "sha256": "136d7a51a972525c1e54489cb5c24a2d992f7ada13efee538df08debbe421174",
+          "bytes": 1032740
+        },
+        "larfig9.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13582240.1/fsurg-13-1840300-g009.webp",
+          "sha256": "085fa885d600b18499679387495d1ca20d6cf37eca92fa7b574da286b251e993",
+          "bytes": 50842
+        }
+      },
+      "status": {
+        "doi": "10.3389/fsurg.2026.1840300",
+        "pmid": "42756136",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "research-article",
+          "Journal Article"
+        ],
+        "crossrefUpdates": []
+      }
+    },
+    {
+      "id": "doi:10.3390/bioengineering13080850",
+      "checks": {
+        "table2": {
+          "development": [
+            37,
+            23
+          ],
+          "validationEachFold": [
+            3,
+            3
+          ],
+          "folds": 10,
+          "impliedIfDisjoint": [
+            30,
+            30
+          ]
+        },
+        "table5and12": {
+          "counts": [
+            [
+              392,
+              512,
+              88,
+              208
+            ],
+            [
+              408,
+              528,
+              72,
+              192
+            ],
+            [
+              512,
+              392,
+              208,
+              88
+            ],
+            [
+              560,
+              300,
+              300,
+              40
+            ],
+            [
+              468,
+              520,
+              80,
+              132
+            ],
+            [
+              516,
+              456,
+              144,
+              84
+            ],
+            [
+              452,
+              532,
+              68,
+              148
+            ],
+            [
+              404,
+              576,
+              24,
+              196
+            ],
+            [
+              356,
+              568,
+              32,
+              244
+            ],
+            [
+              324,
+              556,
+              44,
+              276
+            ],
+            [
+              576,
+              356,
+              244,
+              24
+            ],
+            [
+              484,
+              524,
+              76,
+              116
+            ],
+            [
+              564,
+              452,
+              148,
+              36
+            ],
+            [
+              392,
+              560,
+              40,
+              208
+            ],
+            [
+              568,
+              440,
+              160,
+              32
+            ],
+            [
+              396,
+              560,
+              40,
+              204
+            ],
+            [
+              448,
+              516,
+              84,
+              152
+            ],
+            [
+              420,
+              576,
+              24,
+              180
+            ],
+            [
+              436,
+              580,
+              20,
+              164
+            ],
+            [
+              464,
+              588,
+              12,
+              136
+            ],
+            [
+              472,
+              504,
+              96,
+              128
+            ],
+            [
+              564,
+              440,
+              160,
+              36
+            ],
+            [
+              444,
+              592,
+              8,
+              156
+            ],
+            [
+              524,
+              560,
+              40,
+              76
+            ],
+            [
+              476,
+              572,
+              28,
+              124
+            ],
+            [
+              492,
+              568,
+              32,
+              108
+            ],
+            [
+              492,
+              592,
+              8,
+              108
+            ],
+            [
+              476,
+              588,
+              12,
+              124
+            ],
+            [
+              496,
+              576,
+              24,
+              104
+            ],
+            [
+              488,
+              568,
+              32,
+              112
+            ],
+            [
+              512,
+              508,
+              92,
+              88
+            ],
+            [
+              488,
+              560,
+              40,
+              112
+            ],
+            [
+              576,
+              480,
+              120,
+              24
+            ],
+            [
+              520,
+              536,
+              64,
+              80
+            ],
+            [
+              480,
+              552,
+              48,
+              120
+            ],
+            [
+              528,
+              536,
+              64,
+              72
+            ],
+            [
+              536,
+              516,
+              84,
+              64
+            ],
+            [
+              592,
+              448,
+              152,
+              8
+            ],
+            [
+              476,
+              588,
+              12,
+              124
+            ],
+            [
+              496,
+              532,
+              68,
+              104
+            ]
+          ],
+          "printed": [
+            0.726,
+            0.756,
+            0.776,
+            0.767,
+            0.815,
+            0.819,
+            0.807,
+            0.786,
+            0.721,
+            0.669,
+            0.811,
+            0.834,
+            0.86,
+            0.76,
+            0.855,
+            0.764,
+            0.792,
+            0.805,
+            0.826,
+            0.86,
+            0.808,
+            0.852,
+            0.844,
+            0.9,
+            0.862,
+            0.875,
+            0.895,
+            0.875,
+            0.886,
+            0.871,
+            0.85,
+            0.865,
+            0.889,
+            0.878,
+            0.851,
+            0.886,
+            0.879,
+            0.881,
+            0.875,
+            0.852
+          ],
+          "raw": [
+            {
+              "i": 1,
+              "j": 0,
+              "plus": 47.0,
+              "minus": 8.0,
+              "p": 0.048828125,
+              "holm": 0.09765625
+            },
+            {
+              "i": 2,
+              "j": 0,
+              "plus": 55.0,
+              "minus": 0.0,
+              "p": 0.001953125,
+              "holm": 0.01171875
+            },
+            {
+              "i": 2,
+              "j": 1,
+              "plus": 50.0,
+              "minus": 5.0,
+              "p": 0.01953125,
+              "holm": 0.05859375
+            },
+            {
+              "i": 3,
+              "j": 0,
+              "plus": 55.0,
+              "minus": 0.0,
+              "p": 0.001953125,
+              "holm": 0.01171875
+            },
+            {
+              "i": 3,
+              "j": 1,
+              "plus": 52.0,
+              "minus": 3.0,
+              "p": 0.009765625,
+              "holm": 0.0390625
+            },
+            {
+              "i": 3,
+              "j": 2,
+              "plus": 27.0,
+              "minus": 28.0,
+              "p": 1.0,
+              "holm": 1
+            }
+          ],
+          "rounded": [
+            {
+              "i": 1,
+              "j": 0,
+              "plus": 47.0,
+              "minus": 8.0,
+              "p": 0.048828125,
+              "holm": 0.09765625
+            },
+            {
+              "i": 2,
+              "j": 0,
+              "plus": 55.0,
+              "minus": 0.0,
+              "p": 0.001953125,
+              "holm": 0.01171875
+            },
+            {
+              "i": 2,
+              "j": 1,
+              "plus": 50.0,
+              "minus": 5.0,
+              "p": 0.01953125,
+              "holm": 0.05859375
+            },
+            {
+              "i": 3,
+              "j": 0,
+              "plus": 55.0,
+              "minus": 0.0,
+              "p": 0.001953125,
+              "holm": 0.01171875
+            },
+            {
+              "i": 3,
+              "j": 1,
+              "plus": 52.0,
+              "minus": 3.0,
+              "p": 0.009765625,
+              "holm": 0.0390625
+            },
+            {
+              "i": 3,
+              "j": 2,
+              "plus": 28.0,
+              "minus": 27.0,
+              "p": 1.0,
+              "holm": 1
+            }
+          ]
+        },
+        "test": "Rows in model order ResNet50, Res-BLANet, Res-SLANet, Res-LLANet. Each count row is [TP,TN,FP,FN]. Within each pair use F1=2TP/(2TP+FP+FN). Rank absolute within-fold differences with midranks for ties. Enumerate all 2^10 assignments of signs. Count assignments with the smaller rank sum at most observed. Apply Holm step-down to 6 raw p values. Recompute using the printed 3-decimal F1 scores.",
+        "reportedHolm": [
+          0.009766,
+          0.011719,
+          0.005859,
+          0.011719,
+          0.039062,
+          0.005391
+        ],
+        "patientProbabilities": [
+          0.56381,
+          0.4649,
+          0.9553
+        ],
+        "predicted": [
+          1,
+          0,
+          0
+        ],
+        "threshold": 0.5,
+        "figure16": "All 16 cells match Table 6 after transposing and reversing both axes. The released counts do reproduce held-out slice accuracy 247/300."
+      },
+      "sources": {
+        "crossref-6.json": {
+          "url": "https://api.crossref.org/works/10.3390/bioengineering13080850",
+          "sha256": "7fb50ad594b9d6b546cacc4c9f4bdd45005a2d0d15aaed2ee202e1b8c20df0ca",
+          "bytes": 22698
+        },
+        "6.xml": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13509628.1/PMC13509628.1.xml",
+          "sha256": "61b9468d1600608bea0c32517e625dd9dc6c787fbbfd5250adae7b4c1e738e05",
+          "bytes": 315822
+        },
+        "bioengineering-13-00850-g016.webp": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13509628.1/bioengineering-13-00850-g016.webp",
+          "sha256": "7a39961c155a68ae630614067375e82da2de7c88bbfdfba8f69b8208901b0b01",
+          "bytes": 51966
+        },
+        "mdpi.html": {
+          "url": "https://www.mdpi.com/2306-5354/13/8/850",
+          "sha256": "234b9092e2dc9c24dc7097d54d9a13a9c5597d06b191a2d62a88d890e205998a",
+          "bytes": 1118900
+        }
+      },
+      "status": {
+        "doi": "10.3390/bioengineering13080850",
+        "pmid": "42649740",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "research-article",
+          "Journal Article"
+        ],
+        "crossrefUpdates": []
+      }
+    },
+    {
+      "id": "github:shreyanshshakya/brain-tumor-segmentation-using-3d-u-net-architectures",
+      "checks": {
+        "order": [
+          "baseline",
+          "EfficientNet",
+          "attention"
+        ],
+        "charts": {
+          "dice": {
+            "anchors": [
+              0.825,
+              0.65,
+              185,
+              1596
+            ],
+            "peaks": [
+              [
+                2176,
+                341.0,
+                0.8056520198440822
+              ],
+              [
+                1275,
+                260.0,
+                0.8156980864635011
+              ],
+              [
+                1603,
+                181.0,
+                0.8254961020552799
+              ]
+            ]
+          },
+          "iou": {
+            "anchors": [
+              0.75,
+              0.575,
+              218,
+              1577
+            ],
+            "peaks": [
+              [
+                2176,
+                335.0,
+                0.7349337748344371
+              ],
+              [
+                1275,
+                260.0,
+                0.7445916114790287
+              ],
+              [
+                1603,
+                181.0,
+                0.7547645327446652
+              ]
+            ]
+          }
+        },
+        "method": "Original 3000×1800 PNG. Markers in epochs 23, 12, 16. Values use linear interpolation between anchors [top_value,bottom_value,top_y,bottom_y]. Each point [x,y,value] is approximate. Notebook logs extracted as text only [epoch, loss, Dice, IoU].",
+        "csv": [
+          [
+            "Model",
+            "Dice",
+            "IoU"
+          ],
+          [
+            "Baseline 3D U-Net",
+            "0.8057",
+            "0.7349"
+          ],
+          [
+            "EfficientNet U-Net",
+            "0.8157",
+            "0.7427"
+          ],
+          [
+            "EfficientNet + Attention U-Net",
+            "0.8256",
+            "0.7575"
+          ]
+        ],
+        "savedLogs": [
+          {
+            "name": "AttentionEfficientNet.ipynb",
+            "n": 0,
+            "argmaxDice": null
+          },
+          {
+            "name": "EfficientNet.ipynb",
+            "n": 11,
+            "argmaxDice": [
+              3.0,
+              0.3907,
+              0.7991,
+              0.7158
+            ]
+          },
+          {
+            "name": "baseline.ipynb",
+            "n": 31,
+            "argmaxDice": [
+              23.0,
+              0.3139,
+              0.8057,
+              0.7349
+            ]
+          }
+        ]
+      },
+      "sources": {
+        "Notebooks/AttentionEfficientNet.ipynb": {
+          "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/Notebooks/AttentionEfficientNet.ipynb",
+          "sha256": "7671ba4aff8812ae201bfd3d767f770d8796f75e85bdc5feb96b1be0863c1028"
+        },
+        "Notebooks/EfficientNet.ipynb": {
+          "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/Notebooks/EfficientNet.ipynb",
+          "sha256": "1b00995bfa840932f3b70c82d8bed6cef0dd7526d086b0234cb80d0815011aa3"
+        },
+        "Notebooks/baseline.ipynb": {
+          "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/Notebooks/baseline.ipynb",
+          "sha256": "49878cc73100255fe60dbb114286722af8ecff3d245b8efda0a717e929cbe143"
+        },
+        "results/Models Comparision.csv": {
+          "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/Models%20Comparision.csv",
+          "sha256": "5ba24bd5d881df1003e2968a98101bf0dfa4d2bc9e0975d202a1fb1e9c93f5dd"
+        },
+        "results/model_comparison.png": {
+          "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/model_comparison.png",
+          "sha256": "2d8d072d1fbb8531b4fc2c12cb97e135eca02ccec780e40faf96a2fbcfa13b51"
+        },
+        "results/patient1_results.png": {
+          "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/patient1_results.png",
+          "sha256": "f4d0e6ace411d2c054e87436e21826b3344aeef7538c4a4d63d0597737fc63c9"
+        },
+        "results/patient2_results.png": {
+          "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/patient2_results.png",
+          "sha256": "6f27e966ac21d76146df77408573ca1d1176f61f09d768c8c94a3acd0499df30"
+        },
+        "results/training_curves/dice_comparison.png": {
+          "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/training_curves/dice_comparison.png",
+          "sha256": "6b80cd94cb2a1b0135ed9fef6924675a95ab3555d56539c7b7914bf424b4b09b"
+        },
+        "results/training_curves/iou_comparison.png": {
+          "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/training_curves/iou_comparison.png",
+          "sha256": "94d7b88a9299bf3ca8948d0852f6595fc28c3ffe3e4429336e920482181ac229"
+        },
+        "results/training_curves/loss_comparison.png": {
+          "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/training_curves/loss_comparison.png",
+          "sha256": "6fbe8f7d00d50d998e94ccce69e707aa62981a8ece47caab11dec7cff00dd450"
+        }
+      },
+      "github": {
+        "nameWithOwner": "ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures",
+        "isEmpty": false,
+        "pushedAt": "2026-11-01T15:56:20Z",
+        "defaultBranchRef": {
+          "target": {
+            "oid": "f78ff6c8257f2fbc08ea78906a34786bde6eb8c0",
+            "tree": {
+              "oid": "38a7463312f362e138d963795f0098717460c0be",
+              "entries": [
+                {
+                  "name": "LICENSE",
+                  "type": "blob"
+                },
+                {
+                  "name": "Notebooks",
+                  "type": "tree"
+                },
+                {
+                  "name": "README.md",
+                  "type": "blob"
+                },
+                {
+                  "name": "results",
+                  "type": "tree"
+                }
+              ]
+            }
+          }
+        },
+        "branches": {
+          "totalCount": 1
+        },
+        "tags": {
+          "totalCount": 0
+        },
+        "releases": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "doi:10.1002/ars2.70124",
+      "checks": {
+        "figure4": [
+          [
+            50,
+            6
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "overall": 0.8695652173913043,
+        "balancedByRows": 0.8310439560439561,
+        "balancedByColumns": 0.7841981132075472,
+        "lafosseComparison": {
+          "totalIandII": [
+            201,
+            41
+          ],
+          "summedByOutcome": [
+            201,
+            41
+          ],
+          "reportedAnyInvolvement": [
+            242,
+            200,
+            42
+          ],
+          "checkAnyInvolvement": [
+            242,
+            200,
+            42
+          ]
+        },
+        "hamadaTotals": [
+          119,
+          160,
+          69
+        ],
+        "hamadaSuccess": [
+          97,
+          126,
+          58
+        ],
+        "hamadaFailure": [
+          22,
+          31,
+          10
+        ]
+      },
+      "sources": {
+        "crossref-9.json": {
+          "url": "https://api.crossref.org/works/10.1002/ars2.70124",
+          "sha256": "370376a895e8954517e48ee2ee34dbe68b4dec48ec00bb8715f77b7967323712",
+          "bytes": 16548
+        },
+        "9.xml": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13684103.1/PMC13684103.1.xml",
+          "sha256": "17aebcb310291abdccd252ad7f170193335912e3d077fc550d249682d560f074",
+          "bytes": 131886
+        }
+      },
+      "status": {
+        "doi": "10.1002/ars2.70124",
+        "pmid": "42909187",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "research-article",
+          "Journal Article"
+        ],
+        "crossrefUpdates": []
+      }
+    },
+    {
+      "id": "doi:10.1016/j.ijcrp.2026.200712",
+      "checks": {
+        "table2": {
+          "primary": [
+            [
+              66,
+              211
+            ],
+            [
+              34,
+              65
+            ]
+          ],
+          "sensitivity": 0.34,
+          "specificity": 0.8238636363636364,
+          "mortality": [
+            [
+              29,
+              213
+            ],
+            [
+              10,
+              63
+            ]
+          ],
+          "reportedDeaths": 31
+        },
+        "table3": {
+          "adjustedHR": 1.83,
+          "CI": [
+            1.06,
+            3.16
+          ],
+          "approximateLogWaldP": 0.03010262883545326,
+          "note": "Checks printed CI and p-value for consistency, not survival model fitting."
+        }
+      },
+      "sources": {
+        "crossref-11.json": {
+          "url": "https://api.crossref.org/works/10.1016/j.ijcrp.2026.200712",
+          "sha256": "d7aee53e5124f0cdd95b5a201730b9dd6165b634196b1abacff16ae0df5b5773",
+          "bytes": 15080
+        },
+        "11.xml": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13628683.1/PMC13628683.1.xml",
+          "sha256": "c9cbc91b1520640f08194b4ed45bfcda101b50dcfc0fa0fd41a83efe1141098d",
+          "bytes": 93941
+        }
+      },
+      "status": {
+        "doi": "10.1016/j.ijcrp.2026.200712",
+        "pmid": "42825024",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "research-article",
+          "Journal Article"
+        ],
+        "crossrefUpdates": []
+      }
+    },
+    {
+      "id": "doi:10.3389/fneur.2026.1848551",
+      "checks": {
+        "table2": {
+          "migraineSubtypes": [
+            2070,
+            1854,
+            702,
+            512,
+            22,
+            12
+          ],
+          "migraineTotal": 5172,
+          "other": 5851
+        },
+        "table3": {
+          "categories": [
+            "preventive only",
+            "acute only",
+            "both",
+            "unclassifiable"
+          ],
+          "migraine": [
+            1154,
+            1877,
+            2140,
+            1
+          ],
+          "other": [
+            2774,
+            1851,
+            1217,
+            9
+          ],
+          "preventiveRateMigraine": 0.6368909512761021,
+          "preventiveRateAll": 0.6608908645559285,
+          "ergot": [
+            198,
+            155,
+            349
+          ],
+          "neuroleptics": [
+            40,
+            8,
+            12
+          ]
+        }
+      },
+      "sources": {
+        "crossref-12.json": {
+          "url": "https://api.crossref.org/works/10.3389/fneur.2026.1848551",
+          "sha256": "8b9e7e908de04fe242e50fbfec0e1f154ede99c720abb79ec04ab04f678f6bb5",
+          "bytes": 17405
+        },
+        "12.xml": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13526660.1/PMC13526660.1.xml",
+          "sha256": "d33c95f73946d18e6b5e1bdd1cc49a22c0612a8b282dc5f50e1f4a4357f2c529",
+          "bytes": 133939
+        }
+      },
+      "status": {
+        "doi": "10.3389/fneur.2026.1848551",
+        "pmid": "42676519",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "research-article",
+          "Journal Article",
+          "Observational Study"
+        ],
+        "crossrefUpdates": []
+      }
+    },
+    {
+      "id": "doi:10.1136/jitc-2026-015224",
+      "checks": {
+        "tableS3": {
+          "method": "AUC from the same scores must lie between TP×TN/(P×N) and 1−FP×FN/(P×N). Allow 0.0005 for rounding. This bound need not apply to averages of AUC across separately scored splits. Excel 1-based row = 4 + 32×feature index + 6×classifier index + cohort index.",
+          "cohortsNegPos": [
+            [
+              129,
+              52
+            ],
+            [
+              104,
+              33
+            ],
+            [
+              418,
+              321
+            ],
+            [
+              214,
+              89
+            ],
+            [
+              668,
+              316
+            ],
+            [
+              18,
+              42
+            ]
+          ],
+          "testedRows": 270,
+          "incompatible": [
+            {
+              "excelRow": 15,
+              "auc": 0.353,
+              "tp": 19,
+              "tn": 16,
+              "pos": 42,
+              "neg": 18,
+              "minAuc": 0.4021164021164021
+            }
+          ],
+          "selectedXGBoostRows": [
+            260,
+            261,
+            262,
+            263,
+            264,
+            265
+          ],
+          "TL1TL2matches": 144
+        }
+      },
+      "sources": {
+        "crossref-13.json": {
+          "url": "https://api.crossref.org/works/10.1136/jitc-2026-015224",
+          "sha256": "4697640bdc717ed92225cc8d6d4fb456a0e5bf636855570040e934e249a87abd",
+          "bytes": 23557
+        },
+        "13.xml": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13548247.1/PMC13548247.1.xml",
+          "sha256": "75b8218aabf3676957fad64ab1d8a424e34ab358e4adc6c100e5553ef1841141",
+          "bytes": 200754
+        },
+        "jitc.xlsx": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13548247.1/jitc-14-9-s006.xlsx",
+          "sha256": "482713e2cac0a803976fd59e1e24be383f915a4907f63fc678611a7377971cc9",
+          "bytes": 27702
+        },
+        "gse194040.csv": {
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194040&targ=self&form=text&view=brief",
+          "sha256": "427279309c1e332ea52cdc2b7bf7be63a35d7585469a1de1eb4cfaa4d0dcc88f",
+          "bytes": 37264
+        }
+      },
+      "status": {
+        "doi": "10.1136/jitc-2026-015224",
+        "pmid": "42692536",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "research-article",
+          "Journal Article"
+        ],
+        "crossrefUpdates": []
+      }
+    },
+    {
+      "id": "arxiv:2609.23026",
+      "checks": {
+        "table1": {
+          "prompts": [
+            "none",
+            "box",
+            "box+1",
+            "box+6",
+            "points1",
+            "points6"
+          ],
+          "FLAIR": [
+            [
+              53.6,
+              57.3,
+              60.7,
+              68.5,
+              56.2,
+              67.5
+            ],
+            [
+              64.7,
+              66.2,
+              68.1,
+              72.8,
+              66.3,
+              72.5
+            ]
+          ],
+          "FLAIR_T1": [
+            [
+              55.0,
+              59.1,
+              62.0,
+              69.6,
+              57.3,
+              68.2
+            ],
+            [
+              66.1,
+              66.9,
+              68.7,
+              73.3,
+              67.2,
+              72.9
+            ]
+          ],
+          "topFiveBoxes": [
+            [
+              65.0,
+              66.9,
+              71.9
+            ],
+            [
+              69.8,
+              71.3,
+              75.2
+            ]
+          ]
+        }
+      },
+      "sources": {
+        "pdf": {
+          "url": "https://arxiv.org/pdf/2609.23026v1",
+          "sha256": "1391ea2671937edd351f8eab9c2bd217232bc30854cae7a41014d1afaa64c045",
+          "bytes": 2871189
+        },
+        "14.html": {
+          "url": "https://arxiv.org/abs/2609.23026",
+          "sha256": "cd5b4378d428bbe18dfeb6b6ea5dc802d00f80338c755e1022db0cb3a2d4fdb3",
+          "bytes": 43055
+        }
+      },
+      "status": {
+        "arxivVersions": [
+          "v1"
+        ],
+        "journalRefPresent": false
+      },
+      "github": {
+        "nameWithOwner": "WenTXuL/BrainIAC",
+        "isEmpty": true,
+        "pushedAt": "2026-09-19T08:36:30Z",
+        "defaultBranchRef": null,
+        "branches": {
+          "totalCount": 0
+        },
+        "tags": {
+          "totalCount": 0
+        },
+        "releases": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "arxiv:2611.37515",
+      "checks": {
+        "tables3and4": {
+          "budgets": [
+            "one",
+            "1%",
+            "10%",
+            "all"
+          ],
+          "GALA_B": [
+            [
+              45.2,
+              32.2,
+              36,
+              32.9,
+              8.7,
+              36.5,
+              51.5
+            ],
+            [
+              58.4,
+              42.7,
+              40.5,
+              49.7,
+              48.7
+            ],
+            [
+              75.7,
+              56.2,
+              56.8,
+              66.8,
+              35.4,
+              64,
+              67.7
+            ],
+            [
+              83.8,
+              64.1,
+              66.4,
+              73.1,
+              50.9,
+              73.1,
+              74
+            ]
+          ],
+          "meanOfReportedCells": [
+            34.714285714285715,
+            48.0,
+            60.371428571428574,
+            69.34285714285714
+          ],
+          "Hi_End_MAE": [
+            [
+              42.4,
+              29.8,
+              33.5,
+              30.4,
+              6.3,
+              37.7,
+              47.1
+            ],
+            [
+              52.6,
+              39.2,
+              39.1,
+              45.6,
+              47.9
+            ],
+            [
+              74.1,
+              55.3,
+              54.3,
+              62.9,
+              27.3,
+              63.5,
+              64.7
+            ],
+            [
+              82.9,
+              62.3,
+              63.6,
+              71.8,
+              42.4,
+              72.9,
+              71.5
+            ]
+          ],
+          "winsOrTiesWithinPointOne": 25
+        }
+      },
+      "sources": {
+        "pdf": {
+          "url": "https://arxiv.org/pdf/2611.37515v1",
+          "sha256": "3c7b3019fa395b0e4f7d4e9793688f845e3eb2913226ec7deb0d058bab94c0db",
+          "bytes": 3821487
+        },
+        "15.html": {
+          "url": "https://arxiv.org/abs/2611.37515",
+          "sha256": "e5d092c840b0a918b1d25328bc49a927a566f4ec66b0e3f06474ac33d501aaad",
+          "bytes": 42745
+        }
+      },
+      "status": {
+        "arxivVersions": [
+          "v1"
+        ],
+        "journalRefPresent": false
+      },
+      "github": {
+        "nameWithOwner": "aloyspx/GALA-3D",
+        "isEmpty": true,
+        "pushedAt": "2026-10-27T15:56:31Z",
+        "defaultBranchRef": null,
+        "branches": {
+          "totalCount": 0
+        },
+        "tags": {
+          "totalCount": 0
+        },
+        "releases": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.24295",
+      "checks": {
+        "table1": {
+          "MosMed": [
+            75.95,
+            63.35,
+            81.74,
+            69.12
+          ],
+          "QaTa": [
+            84.8,
+            76.69,
+            91.63,
+            84.55
+          ],
+          "QaTa_RecLMIS_mDice": 84.9,
+          "impliedGlobalDiceFromIoU": [
+            0.8174077578051088,
+            0.9162828501761041
+          ]
+        },
+        "table2": {
+          "mDice": [
+            72.78,
+            74.01,
+            75.05,
+            75.31,
+            75.95
+          ]
+        }
+      },
+      "sources": {
+        "pdf": {
+          "url": "https://arxiv.org/pdf/2612.24295v1",
+          "sha256": "63c332a094be71c5b6064e36d6bf06a886db019061de84e409d9e28148ba7b73",
+          "bytes": 7751394
+        },
+        "16.html": {
+          "url": "https://arxiv.org/abs/2612.24295",
+          "sha256": "a73ab5674fe043097e07277c8ac41ee99a02cd03d3384f8d91f6e4b6c1b54126",
+          "bytes": 43136
+        }
+      },
+      "status": {
+        "arxivVersions": [
+          "v1"
+        ],
+        "journalRefPresent": false
+      },
+      "github": {
+        "nameWithOwner": "anaanaa/DHA-Net",
+        "isEmpty": true,
+        "pushedAt": "2026-12-14T11:39:23Z",
+        "defaultBranchRef": null,
+        "branches": {
+          "totalCount": 0
+        },
+        "tags": {
+          "totalCount": 0
+        },
+        "releases": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.35162",
+      "checks": {
+        "table1": {
+          "teacherSmallRecall": 0.581,
+          "studentsSmallRecall": [
+            0.535,
+            0.497,
+            0.538,
+            0.306,
+            0.359,
+            0.583
+          ],
+          "reportedDelta": [
+            -0.045,
+            -0.084,
+            -0.043,
+            -0.275,
+            -0.221,
+            0.002
+          ],
+          "tolerance": 0.0015,
+          "randomInheritedVsScratch": {
+            "dice": [
+              0.642,
+              0.511
+            ],
+            "f1": [
+              0.595,
+              0.405
+            ],
+            "falsePositiveMl": [
+              8.7,
+              38.1
+            ]
+          }
+        }
+      },
+      "sources": {
+        "pdf": {
+          "url": "https://arxiv.org/pdf/2612.35162v1",
+          "sha256": "2b36deb8a4c662eca50fd67c6e775bdd0cab8097c474d3d107570d29274d8f7f",
+          "bytes": 382014
+        },
+        "17.html": {
+          "url": "https://arxiv.org/abs/2612.35162",
+          "sha256": "c9d16aae4613196a78fb105883b15986fb30f89b6e3ca79c66f214159c84ee33",
+          "bytes": 42619
+        }
+      },
+      "status": {
+        "arxivVersions": [
+          "v1"
+        ],
+        "journalRefPresent": false
+      },
+      "github": {
+        "nameWithOwner": "mtliba/beyond-dice-petct",
+        "isEmpty": true,
+        "pushedAt": "2026-11-03T04:18:49Z",
+        "defaultBranchRef": null,
+        "branches": {
+          "totalCount": 0
+        },
+        "tags": {
+          "totalCount": 0
+        },
+        "releases": {
+          "totalCount": 0
+        }
+      }
+    },
+    {
+      "id": "doi:10.1109/tmi.2026.3735241",
+      "checks": {
+        "ieeeAbstract": {
+          "bleu4": 0.136,
+          "clinicalF1": 0.515
+        },
+        "access": {
+          "is_oa": false,
+          "oa_status": "closed",
+          "oa_url": null,
+          "any_repository_has_fulltext": false
+        },
+        "notAvailable": [
+          "model implementation",
+          "reference reports",
+          "held-out predictions",
+          "scoring configuration"
+        ]
+      },
+      "sources": {
+        "crossref-18.json": {
+          "url": "https://api.crossref.org/works/10.1109/tmi.2026.3735241",
+          "sha256": "87a68869543f5bb58888902ec4ef287eba23b504a5ec4b46e472826c34587ddf",
+          "bytes": 4874
+        },
+        "hycorg.json": {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1109/TMI.2026.3735241",
+          "sha256": "92288465c7462d47847c7969bd2257a23603a43726a91278e080e68abc783da0",
+          "bytes": 20797
+        }
+      },
+      "status": {
+        "doi": "10.1109/tmi.2026.3735241",
+        "pmid": "42758951",
+        "retractionWatchMatches": [],
+        "pubmedTypes": [
+          "Journal Article"
+        ],
+        "crossrefUpdates": []
+      },
+      "github": {
+        "nameWithOwner": "hongzezhu/HyCoRG",
+        "isEmpty": true,
+        "pushedAt": "2026-09-11T07:07:22Z",
+        "defaultBranchRef": null,
+        "branches": {
+          "totalCount": 0
+        },
+        "tags": {
+          "totalCount": 0
+        },
+        "releases": {
+          "totalCount": 0
+        }
+      }
+    }
+  ]
+}

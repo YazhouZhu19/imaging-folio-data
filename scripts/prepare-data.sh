@@ -168,6 +168,8 @@ screen_archives() (
   elif [[ "$status" != 0 ]]; then exit "$status"; fi
   wait "$tables_pid"
   wait "$code_pid"
+  stage 'Check pinned recursive trees and public source contents for new projects and paper links'
+  GH_TOKEN="$token" timeout 960 python3 scripts/integrity_implementation_intake.py --data data --priority "$priority" --xml "$cache/articles"
   stage 'Independently verify empty Git histories, releases and repository identity'
   status=0
   confirm=(scripts/integrity_repository_checks.py confirm --data data --previous "$audit/codechecks.json"
@@ -201,8 +203,8 @@ for attempt in 1 2 3; do
     ' > "$diagnostics/signal-limits.json"
   )
   failed=false
-  if [[ ( "$COLLECT" == true || "${DEEP:-false}" == true ) && -f "$monitor/data/integrity/repository-pass.json" ]] &&
-    ! grep -q '"integrity/repository-pass.json"' "$monitor/data/integrity/admission.json"; then
+  if [[ ( "$COLLECT" == true || "${DEEP:-false}" == true ) && -f "$monitor/data/integrity/implementation-pass.json" ]] &&
+    ! grep -q '"integrity/implementation-pass.json"' "$monitor/data/integrity/admission.json"; then
     stage 'Install the verified repository cohort before collecting a new generation'
     (cd "$monitor" && node --import tsx scripts/integrity-gate.ts --apply-reviewed)
   fi
@@ -224,7 +226,7 @@ for attempt in 1 2 3; do
     # On first deployment a complete precomputed scan can be admitted only
     # when every source digest matches this checkout.
     stage 'Recompute results and reject ineligible records before admission'
-    (cd "$monitor" && npm run integrity:apply)
+    (cd "$monitor" && MONITOR_SOURCE_PRIORITY="$RUNNER_TEMP/integrity-priority.json" npm run integrity:apply)
   fi
   if [[ -f "$monitor/data/integrity/admission.json" ]]; then
     # Create a local source revision first so deployment.json describes the

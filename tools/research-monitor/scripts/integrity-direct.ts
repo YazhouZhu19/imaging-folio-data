@@ -171,6 +171,13 @@ export async function adjudicate(
   day: string,
 ) {
   const priorities = prioritySchema.parse(await read("priority-reviews.json"));
+  const followups = prioritySchema.parse(await read("followup-reviews.json"));
+  assert.deepEqual(
+    new Set(followups.map((r) => r.id)),
+    new Set(priorities.filter((r) => r.outcome === "review").map((r) => r.id)),
+    "Follow-up coverage mismatch",
+  );
+  const later = new Map(followups.map((r) => [r.id, r]));
   const confirmed = z.record(z.string(), emptyProof).parse(await read("confirmed-empty.json"));
   const observations: Observations = (await read("codechecks.json")).repositories;
   const active = new Map<string, Paper | GitHubSignal>();
@@ -179,6 +186,7 @@ export async function adjudicate(
   const registry = new Map(evidence.ledger.map((v) => [v.id, v]));
   const previous = new Map(old.map((v) => [v.id, v]));
   const priority = new Map<string, PriorityNote>();
+  const followup = new Map<string, PriorityNote>();
   function remove(record: Exclusion) {
     if (evidence.removed.some((r) => r.id === record.id)) return;
     evidence.removed.push(record);
@@ -219,7 +227,17 @@ export async function adjudicate(
       evidence.reviews.set(saved.id, { ...previousReview, identityChanged: true });
     }
   }
-  for (const r of priorities) {
+  for (const r of [...priorities, ...followups]) {
+    const subsequent = later.get(r.id);
+    if (subsequent && r !== subsequent) {
+      assert.ok(
+        subsequent.fingerprint === r.fingerprint && subsequent.reviewed >= r.reviewed,
+        "Mismatched follow-up version",
+      );
+      const { id, fingerprint: _, grounds: __, ...initial } = r;
+      priority.set(id, initial);
+      continue;
+    }
     const { id, fingerprint: expected, grounds, outcome, ...info } = r;
     assert.ok(r.reviewed <= day, "Priority evidence from the future");
     const row = active.get(id);
@@ -250,13 +268,18 @@ export async function adjudicate(
       });
     }
     const status = registry.has(id) ? "removed" : same ? outcome : "changed";
-    priority.set(id, { ...info, outcome: status });
+    (subsequent ? followup : priority).set(id, { ...info, outcome: status });
     if (evidence.deep.has(id)) evidence.outcomes.set(id, status);
   }
   for (const r of registry.values())
-    if (r.reviewSha) assert.equal(priority.get(r.id)?.outcome, "removed", "Unlinked manual exclusion");
+    if (r.reviewSha)
+      assert.equal(
+        (followup.get(r.id) ?? priority.get(r.id))?.outcome,
+        "removed",
+        "Unlinked manual exclusion",
+      );
   evidence.ledger = ledgerSchema.parse([...registry.values()]);
-  return priority;
+  return { priority, followup };
 }
 
 export async function repositoryPublication(

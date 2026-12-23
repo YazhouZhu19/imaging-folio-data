@@ -9,6 +9,7 @@ import type { verifiedGate } from "./integrity-gate";
 type Kind = "paper" | "github";
 type Finding = { family: string; detail: string; detailZh?: string; url?: string; points?: number };
 type Decision = {
+  followup?: PriorityNote;
   priority?: PriorityNote;
   id: string;
   kind: Kind;
@@ -53,7 +54,7 @@ export function createIntegrityReport(
 ) {
   const { checked, scanned } = admission;
   const records: Decision[] = gate.ledger.map(
-    ({ fingerprint: _, emptyProof: _proof, reviewSha: _sha, ...r }) => ({
+    ({ fingerprint: _, emptyProof: _proof, reviewSha: _sha, sourceSha: _sourceSha, ...r }) => ({
       ...r,
       title: r.title || r.doi || r.id,
       state: "removed",
@@ -87,6 +88,7 @@ export function createIntegrityReport(
     if (!evidence.length && !gate.deep.has(p.id) && !gate.priority.has(p.id)) continue;
     const { originalDoi, originalPmid } = publicationIdentity(p);
     const review =
+      entry?.identityChanged ||
       !!extra?.length ||
       cues.state === "review" ||
       entry?.evidence.some((f) => f.points || f.family === "publication");
@@ -130,9 +132,10 @@ export function createIntegrityReport(
     const priority = gate.priority.get(item.id);
     if (!priority) continue;
     item.priority = priority;
+    const current = gate.followup.get(item.id) ?? priority;
+    if (current !== priority) item.followup = current;
     if (item.state !== "removed")
-      item.state =
-        priority.outcome === "retained" && !gate.expanded.flags.has(item.id) ? "context" : "review";
+      item.state = current.outcome === "retained" && !gate.expanded.flags.has(item.id) ? "context" : "review";
   }
   const order = { removed: 0, review: 1, context: 2 };
   records.sort((a, b) => order[a.state] - order[b.state] || b.score - a.score || a.id.localeCompare(b.id));

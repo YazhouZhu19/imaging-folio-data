@@ -108,6 +108,23 @@ def verify(expected, read, *, local=False):
                     or sum(r[2]=='unavailable' for r in rows)!=stats['unavailable']
                     or sum(r[8]=='removed' for r in rows)!=stats['removed']):
                 raise ValueError('Incomplete or inconsistent repository audit')
+        if 'implementationAudit' in report:
+            stats=report['implementationAudit']
+            raw=checked('implementation-audit.json',stats['sha256'])
+            rows=json.loads(raw)
+            if (len(raw)!=stats['bytes'] or len(rows)!=stats['total']
+                    or any(len(r)!=16 for r in rows)
+                    or len({r[0] for r in rows})!=len(rows) or stats['checked']!=len(rows)
+                    or sum(r[5] is True for r in rows)!=stats['complete']
+                    or sum(r[8] for r in rows)!=stats['files']
+                    or sum(r[2]=='implementation' for r in rows)!=stats['verified']
+                    or sum(r[2]=='unavailable' for r in rows)!=stats['unavailable']
+                    or sum(r[14]=='review' for r in rows)!=stats['review']
+                    or sum(r[14]=='removed' for r in rows)!=stats['removed']
+                    or any(r[9]>r[8] or (r[2]=='implementation' and not (r[9] and r[10] and r[11]))
+                           or (r[2]=='no-implementation' and (r[14]!='removed' or not r[5] or r[9]))
+                           for r in rows)):
+                raise ValueError('Incomplete or inconsistent implementation audit')
         for row in report['checks']:
             if sum(row[field] for field in ('checked', 'failed', 'pending', 'missing')) != row['total']:
                 raise ValueError('Inconsistent integrity check coverage')

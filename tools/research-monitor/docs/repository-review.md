@@ -4,6 +4,8 @@
 
 ## Scope on 23 December 2026 UTC
 
+The [recursive follow-up](implementation-review.md) records source contents, access rechecks and the decisions on the remaining 17 priority records.
+
 The starting archive had 139,788 active projects. The first pass had GitHub responses for 38,269. The second pass covered the remaining 101,519 names. Each name occurs once in the new [source manifest](../data/integrity/repository-pass.json) and its hashed parts. The cohort is fixed. Follow-up publication counts and decisions reflect the current catalog.
 
 The scanner asks GitHub for the default branch commit, its Git tree, and names and types of root entries. For a renamed project, the browser links to the resolved name and retains the submitted name. A code filename demonstrates an artifact with a recognized extension. Nested code, execution, model quality, provenance and reproducibility require separate work. Records with documentation or an unclear layout stay distinct from empty histories. No submitted repository code runs during this check.

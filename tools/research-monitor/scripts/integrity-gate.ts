@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { adjudicate } from "./integrity-direct";
+import { applySources, mergeImplementationFlags } from "./integrity-sources";
 import assert from "node:assert/strict";
 import { readFile, writeFile, rename } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -32,7 +33,12 @@ const optional = async (name: string) => {
     if (e.code !== "ENOENT") throw e;
   }
 };
-export async function evaluate(papers: Paper[], signals: ResearchSignalsData) {
+export async function evaluate(
+  papers: Paper[],
+  signals: ResearchSignalsData,
+  first = false,
+  collect = false,
+) {
   const publication: PublicationIndex = {
     ...(await read("data/publication-updates.json")),
     reviews: await read("data/integrity-reviews.json"),
@@ -55,12 +61,21 @@ export async function evaluate(papers: Paper[], signals: ResearchSignalsData) {
     new Date().toISOString().slice(0, 10),
     caseList.parse((await optional(root + "deep-reviews.json")) ?? []),
   );
-  const priority = await adjudicate(
+  const { priority, followup } = await adjudicate(
     papers,
     signals.records.filter((r) => r.kind === "github"),
     result,
     ledger,
     new Date().toISOString().slice(0, 10),
+  );
+  const implementations = await applySources(
+    papers,
+    signals.records.filter((r) => r.kind === "github"),
+    result,
+    new Date().toISOString().slice(0, 10),
+    first,
+    collect,
+    ledger,
   );
   const expanded = await expandedAudits(
     new Set([
@@ -70,10 +85,11 @@ export async function evaluate(papers: Paper[], signals: ResearchSignalsData) {
     new Set(result.ledger.map((r) => r.id)),
     new Date().toISOString().slice(0, 10),
   );
+  mergeImplementationFlags(implementations, expanded.flags, result.ledger);
   for (const id of expanded.flags.keys()) {
     if (result.outcomes.get(id) === "retained") result.outcomes.set(id, "changed");
   }
-  return { publication, raw, evidence, expanded, priority, ...result };
+  return { publication, raw, evidence, expanded, priority, followup, implementations, ...result };
 }
 
 export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData) {
@@ -104,7 +120,10 @@ export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData
         kind: f.family,
         detail: f.detail,
         url: f.url,
-        review: f.family === "publication" || (gate.outcomes.get(id) !== "retained" && f.points > 0),
+        review:
+          !!r.identityChanged ||
+          f.family === "publication" ||
+          (gate.outcomes.get(id) !== "retained" && f.points > 0),
       })),
     ]),
   );
@@ -135,7 +154,7 @@ export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData
         list.push({ kind, detail: f.detail, url: f.url, review: true });
     }
   }
-  for (const [id, r] of gate.priority) {
+  for (const [id, r] of new Map([...gate.priority, ...gate.followup])) {
     if (r.outcome === "removed") continue;
     const detail = r.outcome === "changed" ? "The source has changed since the priority review." : r.summary;
     (findings[id] ??= []).push({
@@ -188,7 +207,7 @@ async function main() {
   if (mode === "--apply") {
     const saved = await optional(root + "admission.json");
     assert.ok(
-      !saved || saved.binding.hashes["integrity/repository-pass.json"],
+      !saved || saved.binding.hashes["integrity/implementation-pass.json"],
       "Apply the reviewed repository cohort before updating the archive.",
     );
   }
@@ -197,12 +216,13 @@ async function main() {
   if (previous?.firstDirectory) {
     execFileSync("python3", ["scripts/integrity_directory.py", "install"], { stdio: "inherit" });
   }
-  const gate = await evaluate(data.papers, signals);
+  const gate = await evaluate(data.papers, signals, !!previous?.firstImplementation, mode === "--apply");
   console.log(
     JSON.stringify(
       {
         mode,
-        removed: gate.removed.filter((r) => r.reason !== "empty-repository"),
+        removed: gate.removed.filter((r) => !["empty-repository", "no-implementation"].includes(r.reason)),
+        implementationRemoved: gate.removed.filter((r) => r.reason === "no-implementation").length,
         emptyRemoved: gate.removed.filter((r) => r.reason === "empty-repository").length,
         reviews: gate.reviews.size,
         tracked: gate.ledger.length,
@@ -222,7 +242,8 @@ async function main() {
       gate.removed.every(
         (r) =>
           gate.deep.get(r.id)?.outcome === "removed" ||
-          (previous.firstDirectory && (r.reason === "empty-repository" || !!r.reviewSha)),
+          (previous.firstDirectory && (r.reason === "empty-repository" || !!r.reviewSha)) ||
+          (previous.firstImplementation && (r.reason === "no-implementation" || !!r.reviewSha)),
       ),
       "New exclusions require a fresh screening",
     );
@@ -255,13 +276,19 @@ async function main() {
   assert.equal(data.papers.length - papers.length + signals.records.length - records.length, ids.size);
   assert.ok(papers.length && records.length, "Archive would be empty");
   assert.ok(
-    gate.removed.filter((r) => r.reason !== "empty-repository").length <=
+    gate.removed.filter((r) => !["empty-repository", "no-implementation"].includes(r.reason)).length <=
       Math.max(20, Math.floor((signals.records.length + data.papers.length) * 0.001)),
     "Unexpected volume of exclusions. Check the upstream evidence before publishing.",
   );
   // Empty histories have their own source- and identity-bound evidence. A
   // provider-wide failure must not be able to remove a catalog in bulk.
   const empty = gate.removed.filter((r) => r.reason === "empty-repository");
+  const noSource = gate.removed.filter((r) => r.reason === "no-implementation");
+  assert.ok(
+    noSource.every((r) => !!r.sourceSha) &&
+      noSource.length <= Math.max(20, Math.floor(scanned.github * 0.01)),
+    "Unexpected missing implementation volume",
+  );
   const frozen = previous?.firstDirectory ? (await read(root + "repository-pass.json")).confirmed : 0;
   assert.ok(
     empty.every((r) => !!r.emptyProof) &&

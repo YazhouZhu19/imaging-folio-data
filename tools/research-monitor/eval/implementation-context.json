@@ -1,0 +1,685 @@
+{
+  "checked": "2026-12-23T18:57:06+00:00",
+  "snapshotChecked": "2026-12-23T18:54:27+00:00",
+  "uniqueBlobs": 555,
+  "projectRecords": 199,
+  "paths": 681,
+  "rngFiles": 15,
+  "sharedEvaluation": {
+    "projects": [
+      "dhanalakshmij/retinal-vessel-segmentation-diabetic-retinopathy",
+      "kikik02/fetal-brain-ultrasound-segmentation"
+    ],
+    "truePositive": 2,
+    "trueNegative": 3,
+    "falsePositive": 0,
+    "falseNegative": 1,
+    "accuracy": 0.8333333333333334,
+    "f1": 0.8
+  },
+  "scope": "Independent static checks of the ambiguous-project reviewer’s pinned public text files only. Includes both random-number and fixed-output indicators. None of the listed cases establishes hidden substitution. Missing files, unobserved branches and runtime behavior are outside this test. No third-party code, notebooks or data were executed.",
+  "cases": [
+    {
+      "name": "dhanalakshmij/retinal-vessel-segmentation-diabetic-retinopathy",
+      "canonical": "dhanalakshmij/retinal-vessel-segmentation-diabetic-retinopathy",
+      "head": "b085ae25a78fff0c4ca5c70a82fdc79f85f3a947",
+      "tree": "46edc72f5bf16dd35cd299c110b1c4bfc73ea0e4",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": true,
+      "finding": "The retinal evaluation uses six fixed labels and predictions identical to those in kikik02’s fetal ultrasound starter. They yield 5/6 accuracy and F1 of 0.80. The ablation script prints a preset full-model score of 0.94. The README discloses synthetic examples. Treat these numbers as illustrations and request evaluation on actual images.",
+      "verifiedObjects": [
+        {
+          "path": "src/06_evaluation.py",
+          "oid": "c22dca8d1f8cb4674c75e17b644eddfc8583db98",
+          "sha256": "2b55b402ce44579d451b21b933aba31f8c1ce5e36016ba295a05ee7a7a35f7b2",
+          "lines": [
+            "L1-L3"
+          ],
+          "links": [
+            "https://github.com/dhanalakshmij/retinal-vessel-segmentation-diabetic-retinopathy/blob/b085ae25a78fff0c4ca5c70a82fdc79f85f3a947/src/06_evaluation.py#L1-L3"
+          ],
+          "bytes": 142
+        },
+        {
+          "path": "src/07_ablation.py",
+          "oid": "d6b5dbe6a21375f9db065b94110a06e1dd8609b9",
+          "sha256": "a04a08ce1606359f82c55b84db1996d53b7d883174e3ea6244219169b9f80d82",
+          "lines": [
+            "L1"
+          ],
+          "links": [
+            "https://github.com/dhanalakshmij/retinal-vessel-segmentation-diabetic-retinopathy/blob/b085ae25a78fff0c4ca5c70a82fdc79f85f3a947/src/07_ablation.py#L1"
+          ],
+          "bytes": 101
+        },
+        {
+          "path": "README.md",
+          "oid": "663657060b6a4df78e42050c6c4b18a0574be46a",
+          "sha256": "dbdb6384f673060a17a146f013de9e37c9825e6ac60e9336d267a33feee21200",
+          "lines": [
+            "L3-L9"
+          ],
+          "links": [
+            "https://github.com/dhanalakshmij/retinal-vessel-segmentation-diabetic-retinopathy/blob/b085ae25a78fff0c4ca5c70a82fdc79f85f3a947/README.md#L3-L9"
+          ],
+          "bytes": 513
+        },
+        {
+          "path": "src/01_vessel_enhancement.py",
+          "oid": "1a7d9572a242a468b33c21946f70c438093eefe7",
+          "sha256": "500029e98cd52cb1be25ffccb4e7f27bcbc4e9589ea213be667d7a813c5e77a5",
+          "lines": [
+            "L3"
+          ],
+          "links": [
+            "https://github.com/dhanalakshmij/retinal-vessel-segmentation-diabetic-retinopathy/blob/b085ae25a78fff0c4ca5c70a82fdc79f85f3a947/src/01_vessel_enhancement.py#L3"
+          ],
+          "bytes": 198
+        },
+        {
+          "path": "src/02_vessel_segmentation.py",
+          "oid": "45de25f229152ec695704556ce88af2c1fa0d62e",
+          "sha256": "576b23325b05f958cd08ebc59403c6488fdd4bcfe3850593b43f11c71f63f45a",
+          "lines": [
+            "L2"
+          ],
+          "links": [
+            "https://github.com/dhanalakshmij/retinal-vessel-segmentation-diabetic-retinopathy/blob/b085ae25a78fff0c4ca5c70a82fdc79f85f3a947/src/02_vessel_segmentation.py#L2"
+          ],
+          "bytes": 131
+        }
+      ]
+    },
+    {
+      "name": "kikik02/fetal-brain-ultrasound-segmentation",
+      "canonical": "kikik02/fetal-brain-ultrasound-segmentation",
+      "head": "c078e01094a3b79be4d697ee1d9ea5d7fd15aeb9",
+      "tree": "3c168c36edff405b7ea66ad8fb19cc1b13f7504e",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": true,
+      "finding": "The fetal ultrasound baseline fits and scores a model on the same random matrix. Its evaluation uses the same six fixed labels and predictions as dhanalakshmij’s retinal starter, yielding 5/6 accuracy and F1 of 0.80. The ablation script prints a preset full-model score of 0.94. The README presents a research starter. These examples cannot establish fetal ultrasound performance.",
+      "verifiedObjects": [
+        {
+          "path": "Fetal-Brain-Ultrasound-Segmentation/src/04_evaluation.py",
+          "oid": "04789503e7a5cf66b49694eb34c672b838dbda58",
+          "sha256": "fe63be7c4818168557ac939b4eceb568afe34c459176f1e37230c45f6b74a842",
+          "lines": [
+            "L1-L2"
+          ],
+          "links": [
+            "https://github.com/kikik02/fetal-brain-ultrasound-segmentation/blob/c078e01094a3b79be4d697ee1d9ea5d7fd15aeb9/Fetal-Brain-Ultrasound-Segmentation/src/04_evaluation.py#L1-L2"
+          ],
+          "bytes": 143
+        },
+        {
+          "path": "Fetal-Brain-Ultrasound-Segmentation/src/06_ablation.py",
+          "oid": "3f9a09d66c16284a970b6981072f5e0d7a2a27dd",
+          "sha256": "633bef760e5f473b0a8688291c03de6ba77bbbc584e3898132b2c00cc9f06b12",
+          "lines": [
+            "L1"
+          ],
+          "links": [
+            "https://github.com/kikik02/fetal-brain-ultrasound-segmentation/blob/c078e01094a3b79be4d697ee1d9ea5d7fd15aeb9/Fetal-Brain-Ultrasound-Segmentation/src/06_ablation.py#L1"
+          ],
+          "bytes": 88
+        },
+        {
+          "path": "Fetal-Brain-Ultrasound-Segmentation/src/02_baseline.py",
+          "oid": "81442982dc9848e714cc5bf52b120260bf1c08f2",
+          "sha256": "61e74c0fb76d430dab22621ccf6f7c3365ddc4277d50f1563d6612a8aead0851",
+          "lines": [
+            "L3"
+          ],
+          "links": [
+            "https://github.com/kikik02/fetal-brain-ultrasound-segmentation/blob/c078e01094a3b79be4d697ee1d9ea5d7fd15aeb9/Fetal-Brain-Ultrasound-Segmentation/src/02_baseline.py#L3"
+          ],
+          "bytes": 214
+        },
+        {
+          "path": "Fetal-Brain-Ultrasound-Segmentation/README.md",
+          "oid": "6fbc0965e75c1e64bf530c23fecec69cc5c51dda",
+          "sha256": "969bcda1b5392b3b7b904cd13012f08d63e8c6d028be65316a7246834f2c6533",
+          "lines": [
+            "L3-L7"
+          ],
+          "links": [
+            "https://github.com/kikik02/fetal-brain-ultrasound-segmentation/blob/c078e01094a3b79be4d697ee1d9ea5d7fd15aeb9/Fetal-Brain-Ultrasound-Segmentation/README.md#L3-L7"
+          ],
+          "bytes": 471
+        },
+        {
+          "path": "Fetal-Brain-Ultrasound-Segmentation/src/01_preprocessing.py",
+          "oid": "65172fa5f932b7c24598e6f853c8246471ac87f5",
+          "sha256": "de2a1fc2e9ffdf6619b2b74fa2ece86ade87c0f70012ba7525fb1b97cad09583",
+          "lines": [
+            "L2"
+          ],
+          "links": [
+            "https://github.com/kikik02/fetal-brain-ultrasound-segmentation/blob/c078e01094a3b79be4d697ee1d9ea5d7fd15aeb9/Fetal-Brain-Ultrasound-Segmentation/src/01_preprocessing.py#L2"
+          ],
+          "bytes": 95
+        }
+      ]
+    },
+    {
+      "name": "tuoll/skin-lesion-classifier",
+      "canonical": "tuoll/skin-lesion-classifier",
+      "head": "05bb40fb7f34e08d707c9d023736a4ba22944b87",
+      "tree": "300322e416bf60190fa1cf00c498e2661fb3c2e5",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": true,
+      "finding": "The page advertises deep learning. Its displayed source instead identifies an ABCD rule classifier that scores pixel features. The code replaces the initial 84.3% badge with a computed probability. The script is escaped as text in the checked file. Verify the model claim and running version. There is no evidence here of a constant or random diagnosis.",
+      "verifiedObjects": [
+        {
+          "path": "index.html",
+          "oid": "c1ed6258c794489eb7ebe1a21b82ab58c007bb2d",
+          "sha256": "e913c0019cc1bdcfbd5d163f5b49203ce4c42a6f3b50075affe033304102ccdc",
+          "lines": [
+            "L839",
+            "L896",
+            "L970",
+            "L1241-L1301",
+            "L1330-L1331",
+            "L1365",
+            "L1399"
+          ],
+          "links": [
+            "https://github.com/tuoll/skin-lesion-classifier/blob/05bb40fb7f34e08d707c9d023736a4ba22944b87/index.html#L839",
+            "https://github.com/tuoll/skin-lesion-classifier/blob/05bb40fb7f34e08d707c9d023736a4ba22944b87/index.html#L896",
+            "https://github.com/tuoll/skin-lesion-classifier/blob/05bb40fb7f34e08d707c9d023736a4ba22944b87/index.html#L970",
+            "https://github.com/tuoll/skin-lesion-classifier/blob/05bb40fb7f34e08d707c9d023736a4ba22944b87/index.html#L1241-L1301",
+            "https://github.com/tuoll/skin-lesion-classifier/blob/05bb40fb7f34e08d707c9d023736a4ba22944b87/index.html#L1330-L1331",
+            "https://github.com/tuoll/skin-lesion-classifier/blob/05bb40fb7f34e08d707c9d023736a4ba22944b87/index.html#L1365",
+            "https://github.com/tuoll/skin-lesion-classifier/blob/05bb40fb7f34e08d707c9d023736a4ba22944b87/index.html#L1399"
+          ],
+          "bytes": 128440
+        }
+      ]
+    },
+    {
+      "name": "saritha191/ai-embedded-tumor-detection-framework",
+      "canonical": "saritha191/ai-embedded-tumor-detection-framework",
+      "head": "7fc640bc997f29af9b1d4bc2add3d503217b66f2",
+      "tree": "b3ef53480da48a64457d5679ce7e866320a5a7f3",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "The fixed 85% risk occurs in a disclosed simulation. The upload screen and results view expressly label the scan as simulated or mocked. The output is not evidence of validated inference.",
+      "verifiedObjects": [
+        {
+          "path": "upload_image.html",
+          "oid": "bf97f5335c6173ba569302ab5bd83d43e844731b",
+          "sha256": "1d8e745ba76d04880506f726637151bb5d758590b0426f85bed5d2cc81878e85",
+          "lines": [
+            "L70"
+          ],
+          "links": [
+            "https://github.com/saritha191/ai-embedded-tumor-detection-framework/blob/7fc640bc997f29af9b1d4bc2add3d503217b66f2/upload_image.html#L70"
+          ],
+          "bytes": 3876
+        },
+        {
+          "path": "prediction_view.html",
+          "oid": "40bd6402acc794ea84b988f7603b39b44a9b7096",
+          "sha256": "8abab5a999a98f274cc5c89ae604a4eaf35f8ffbcbfc65cefa812970981025b4",
+          "lines": [
+            "L101-L121"
+          ],
+          "links": [
+            "https://github.com/saritha191/ai-embedded-tumor-detection-framework/blob/7fc640bc997f29af9b1d4bc2add3d503217b66f2/prediction_view.html#L101-L121"
+          ],
+          "bytes": 5708
+        }
+      ]
+    },
+    {
+      "name": "janani225/multimodal-transformer-network-for-early-liver-tumor-detection-using-ct-ultrasound-fusion-imaging-",
+      "canonical": "janani225/multimodal-transformer-network-for-early-liver-tumor-detection-using-ct-ultrasound-fusion-imaging-",
+      "head": "bed163925f6647220b81aa98cdfecdb6707327d1",
+      "tree": "0d634049494fe7173864c7f4ec6445c0d5b36328",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "The displayed 96.7% accuracy is immediately followed by an instruction to customize metrics after evaluation. The code directory contains a placeholder page. The reported number cannot be verified as measured performance. No inference pipeline was present to test.",
+      "verifiedObjects": [
+        {
+          "path": "README.md",
+          "oid": "5424c3cccfffea1ff351551f8a04bf60233977da",
+          "sha256": "b13c5296b323b22d4ba207034280494f1dd6cc55b6b120e451437f3e6974e881",
+          "lines": [
+            "L40-L49"
+          ],
+          "links": [
+            "https://github.com/janani225/multimodal-transformer-network-for-early-liver-tumor-detection-using-ct-ultrasound-fusion-imaging-/blob/bed163925f6647220b81aa98cdfecdb6707327d1/README.md#L40-L49"
+          ],
+          "bytes": 4904
+        },
+        {
+          "path": "code/index.html",
+          "oid": "89ae3d738e8acb23c60a9a38c20c4f9676722bfd",
+          "sha256": "6c1e089445387884b813d1972fe8387d5de46e12b84a5132efec3737d1d9979a",
+          "lines": [
+            "L1-L10"
+          ],
+          "links": [
+            "https://github.com/janani225/multimodal-transformer-network-for-early-liver-tumor-detection-using-ct-ultrasound-fusion-imaging-/blob/bed163925f6647220b81aa98cdfecdb6707327d1/code/index.html#L1-L10"
+          ],
+          "bytes": 121
+        },
+        {
+          "path": "img/images.txt",
+          "oid": "ff7d587b80976cb67f98badef640533e9115d097",
+          "sha256": "7501db09ca25a3e1c2843b1178a4746bfbf02c8646c83f59888935ed9265ad01",
+          "lines": [
+            "L1"
+          ],
+          "links": [
+            "https://github.com/janani225/multimodal-transformer-network-for-early-liver-tumor-detection-using-ct-ultrasound-fusion-imaging-/blob/bed163925f6647220b81aa98cdfecdb6707327d1/img/images.txt#L1"
+          ],
+          "bytes": 16
+        }
+      ]
+    },
+    {
+      "name": "himanshiphogat/healthcare-multimodal-assistant",
+      "canonical": "himanshiphogat/healthcare-multimodal-assistant",
+      "head": "fe29a90cbe5518b7ba757c6287b815466c8b47b9",
+      "tree": "1a43675edf9f5f4c46389df46d6149bb889d642a",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "The displayed score 0.93 is labeled as an example response. The README discloses synthetic text and leaves the image model result unfilled. The source archive does not establish measured image performance.",
+      "verifiedObjects": [
+        {
+          "path": "README.md",
+          "oid": "82fe232adb7ffb3615de87d8d3c2b65e55efdf36",
+          "sha256": "acdaaa8dfc0b1ecc5a07513f1764b7ced45c144e1fb6f80a71b78eb4df70e15c",
+          "lines": [
+            "L56",
+            "L83-L95",
+            "L110-L117"
+          ],
+          "links": [
+            "https://github.com/himanshiphogat/healthcare-multimodal-assistant/blob/fe29a90cbe5518b7ba757c6287b815466c8b47b9/README.md#L56",
+            "https://github.com/himanshiphogat/healthcare-multimodal-assistant/blob/fe29a90cbe5518b7ba757c6287b815466c8b47b9/README.md#L83-L95",
+            "https://github.com/himanshiphogat/healthcare-multimodal-assistant/blob/fe29a90cbe5518b7ba757c6287b815466c8b47b9/README.md#L110-L117"
+          ],
+          "bytes": 6005
+        }
+      ]
+    },
+    {
+      "name": "brunoaskol/oncoscan-portable",
+      "canonical": "brunoaskol/oncoscan-portable",
+      "head": "5c5de11e7baaa9dd2d6944a2675dc5c51bc1c0a6",
+      "tree": "ebe0c5780b402dd5bcc7dabc9ed2cba9c727ee75",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "Probabilities in the API documentation describe a response schema. The grant pitch discloses a deterministic ensemble and discusses a future open-model backend. No executable response handler delivering those constants was established.",
+      "verifiedObjects": [
+        {
+          "path": "API.md",
+          "oid": "177c8b9cb15c7a0290891bd3a2a2e7ed092a36c0",
+          "sha256": "466a2a2f48b3547b7055e34e811bbd6c1b2575ee3905c7f7a18efe6c9c1b8cde",
+          "lines": [
+            "L47-L72"
+          ],
+          "links": [
+            "https://github.com/brunoaskol/oncoscan-portable/blob/5c5de11e7baaa9dd2d6944a2675dc5c51bc1c0a6/API.md#L47-L72"
+          ],
+          "bytes": 2984
+        },
+        {
+          "path": "GRANT_PITCH.md",
+          "oid": "063cff7eb3ce246f64163e6927a51e8e46d5102c",
+          "sha256": "fdcfb098213e4d7a5fa047f5033c135df2c11a740ae8443e7b2daeda923fa677",
+          "lines": [
+            "L64-L70",
+            "L88"
+          ],
+          "links": [
+            "https://github.com/brunoaskol/oncoscan-portable/blob/5c5de11e7baaa9dd2d6944a2675dc5c51bc1c0a6/GRANT_PITCH.md#L64-L70",
+            "https://github.com/brunoaskol/oncoscan-portable/blob/5c5de11e7baaa9dd2d6944a2675dc5c51bc1c0a6/GRANT_PITCH.md#L88"
+          ],
+          "bytes": 4678
+        }
+      ]
+    },
+    {
+      "name": "parkjh38/surgical-sg-annotator",
+      "canonical": "parkjh38/surgical-sg-annotator",
+      "head": "6c91db44c6831d1fad76f4fac9fc0a3e48f2fa9f",
+      "tree": "71f2ec7768617bc38d4ccebde521f96b78b34f91",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "Random draws supply identifier fallbacks. Constant polygons are marked MOCK on screen and exported with a warning against using them as segmentation truth. This is a disclosed interface fixture.",
+      "verifiedObjects": [
+        {
+          "path": "dist/app.js",
+          "oid": "4b4853bd920c0c56e7b1eb9936896ebe04d3cb83",
+          "sha256": "900c72264d63d4c9135285a426d2c99e432ce6c66d74bfcfa50316a9ff6ad02f",
+          "lines": [
+            "L54",
+            "L94-L113",
+            "L357",
+            "L942",
+            "L1060-L1063"
+          ],
+          "links": [
+            "https://github.com/parkjh38/surgical-sg-annotator/blob/6c91db44c6831d1fad76f4fac9fc0a3e48f2fa9f/dist/app.js#L54",
+            "https://github.com/parkjh38/surgical-sg-annotator/blob/6c91db44c6831d1fad76f4fac9fc0a3e48f2fa9f/dist/app.js#L94-L113",
+            "https://github.com/parkjh38/surgical-sg-annotator/blob/6c91db44c6831d1fad76f4fac9fc0a3e48f2fa9f/dist/app.js#L357",
+            "https://github.com/parkjh38/surgical-sg-annotator/blob/6c91db44c6831d1fad76f4fac9fc0a3e48f2fa9f/dist/app.js#L942",
+            "https://github.com/parkjh38/surgical-sg-annotator/blob/6c91db44c6831d1fad76f4fac9fc0a3e48f2fa9f/dist/app.js#L1060-L1063"
+          ],
+          "bytes": 65096
+        }
+      ]
+    },
+    {
+      "name": "mohamad-m2/historl",
+      "canonical": "mohamad-m2/historl",
+      "head": "ac2ac2a073cbaa201feefd833b5c06fd2b9824d6",
+      "tree": "ca39056fc6d3061e17ee4f065d72a5df22cc154b",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "Random draws select seeds, image tiles and starting coordinates in a reinforcement learning environment. These are input choices. No substitution of randomized diagnosis scores was identified.",
+      "verifiedObjects": [
+        {
+          "path": "ENV/BASE_Env.py",
+          "oid": "a1d0975f30edf9b65807985f408808b84a645146",
+          "sha256": "5ca69188faa9c383cab8c0d58561620c4be43c449000735f038b568d3ea019ff",
+          "lines": [
+            "L85",
+            "L252",
+            "L456-L467",
+            "L488-L495"
+          ],
+          "links": [
+            "https://github.com/mohamad-m2/historl/blob/ac2ac2a073cbaa201feefd833b5c06fd2b9824d6/ENV/BASE_Env.py#L85",
+            "https://github.com/mohamad-m2/historl/blob/ac2ac2a073cbaa201feefd833b5c06fd2b9824d6/ENV/BASE_Env.py#L252",
+            "https://github.com/mohamad-m2/historl/blob/ac2ac2a073cbaa201feefd833b5c06fd2b9824d6/ENV/BASE_Env.py#L456-L467",
+            "https://github.com/mohamad-m2/historl/blob/ac2ac2a073cbaa201feefd833b5c06fd2b9824d6/ENV/BASE_Env.py#L488-L495"
+          ],
+          "bytes": 22248
+        }
+      ]
+    },
+    {
+      "name": "barc-commits/bayesian-evidence-synthesis-model-retinal-microplastics_human-retinal-disease.-",
+      "canonical": "barc-commits/bayesian-evidence-synthesis-model-retinal-microplastics_human-retinal-disease.-",
+      "head": "a3c10c6284f2ca6aa0cde62fc46890287b4e7dc3",
+      "tree": "151f535edd3bc09a5a1ed71ea834695b8e4ae89b",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "The README openly describes Monte Carlo uncertainty propagation. The random seed and beta-distribution sampling support the simulation.",
+      "verifiedObjects": [
+        {
+          "path": "README.md",
+          "oid": "93fa6bbe3e3fe8d9ced3139b67b4d0adc0ffc490",
+          "sha256": "1c4d5ad7a628f54e89b5edc284bf14483877243be5ebd18ae7976233c26288f6",
+          "lines": [
+            "L36"
+          ],
+          "links": [
+            "https://github.com/barc-commits/bayesian-evidence-synthesis-model-retinal-microplastics_human-retinal-disease.-/blob/a3c10c6284f2ca6aa0cde62fc46890287b4e7dc3/README.md#L36"
+          ],
+          "bytes": 3972
+        },
+        {
+          "path": "Code",
+          "oid": "2f8966943cab3dd3fd345f0346abbe3fe45c8597",
+          "sha256": "46daee93b0efdba1db443e8e56e5b35d054e71d0daf36b1220c8932767fa004c",
+          "lines": [
+            "L280-L296"
+          ],
+          "links": [
+            "https://github.com/barc-commits/bayesian-evidence-synthesis-model-retinal-microplastics_human-retinal-disease.-/blob/a3c10c6284f2ca6aa0cde62fc46890287b4e7dc3/Code#L280-L296"
+          ],
+          "bytes": 26587
+        }
+      ]
+    },
+    {
+      "name": "chopra-yuvraj/thoracic-pathology-detector",
+      "canonical": "chopra-yuvraj/thoracic-pathology-detector",
+      "head": "f72a138e84453021ded5eed3ede7ddfe054ec023",
+      "tree": "fd032a8abd34c7df5214f70434bc29a20e8a9419",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "Seeding and random flips occur during data augmentation or test-time augmentation. No output replacement established.",
+      "verifiedObjects": [
+        {
+          "path": "24f2002642_code.md",
+          "oid": "307d9ca76008b66ecd7a0fbe476d6dbe5303deed",
+          "sha256": "2cf5e0631709e456e692589230534877cfdcb81b2d1c9f9769b27c992667ae9f",
+          "lines": [
+            "L54-L55",
+            "L159-L160",
+            "L174"
+          ],
+          "links": [
+            "https://github.com/chopra-yuvraj/thoracic-pathology-detector/blob/f72a138e84453021ded5eed3ede7ddfe054ec023/24f2002642_code.md#L54-L55",
+            "https://github.com/chopra-yuvraj/thoracic-pathology-detector/blob/f72a138e84453021ded5eed3ede7ddfe054ec023/24f2002642_code.md#L159-L160",
+            "https://github.com/chopra-yuvraj/thoracic-pathology-detector/blob/f72a138e84453021ded5eed3ede7ddfe054ec023/24f2002642_code.md#L174"
+          ],
+          "bytes": 19295
+        }
+      ]
+    },
+    {
+      "name": "nick199826/fmri-neurimaging_script",
+      "canonical": "nick199826/fmri-neurimaging_script",
+      "head": "09c84e7e65b73d27bc48111a96d85c5682635ab0",
+      "tree": "19fd5ee25645fd73c6ac4ac8097f3c928f08fdd8",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "Independent count enumeration found all seven displayed five-fold accuracy means and standard deviations feasible at n=86. Leave-one-out accuracies match possible subject counts and all reported permutation p-values fit the default 1000 permutations. No rerun or validation of subject data.",
+      "verifiedObjects": [
+        {
+          "path": "Results",
+          "oid": "57bda8831c448a49f3c7a5ae3381434f349837c3",
+          "sha256": "bd666f8159330ea3c54736cd4913404243e1fa676c1b310df8e1cedbaba378da",
+          "lines": [
+            "L7",
+            "L24-L83"
+          ],
+          "links": [
+            "https://github.com/nick199826/fmri-neurimaging_script/blob/09c84e7e65b73d27bc48111a96d85c5682635ab0/Results#L7",
+            "https://github.com/nick199826/fmri-neurimaging_script/blob/09c84e7e65b73d27bc48111a96d85c5682635ab0/Results#L24-L83"
+          ],
+          "bytes": 3318
+        },
+        {
+          "path": "script_for_SVM",
+          "oid": "106efd9e88b48c4c022b3561fc6e3b7efe1db2d6",
+          "sha256": "7d2068ab973a673ee6665d67d07115b647216da41529999fe12c5f1a269e1135",
+          "lines": [
+            "L252-L308",
+            "L566-L568"
+          ],
+          "links": [
+            "https://github.com/nick199826/fmri-neurimaging_script/blob/09c84e7e65b73d27bc48111a96d85c5682635ab0/script_for_SVM#L252-L308",
+            "https://github.com/nick199826/fmri-neurimaging_script/blob/09c84e7e65b73d27bc48111a96d85c5682635ab0/script_for_SVM#L566-L568"
+          ],
+          "bytes": 25865
+        }
+      ]
+    },
+    {
+      "name": "omarmaged890/lung_segmentation",
+      "canonical": "omarmaged890/lung_segmentation",
+      "head": "a5f437844a4ed6a61964439479efe26b1e7d4044",
+      "tree": "6c768550b3d65ef501ad13f0ebda3c3f5c7317f1",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "The notebook requests a generic segmentation checkpoint. The title-only README and three notebook cells do not document a lung inference run, outputs or training. Missing evidence cannot establish fabrication.",
+      "verifiedObjects": [
+        {
+          "path": "README.md",
+          "oid": "1050d1fc482b34644dd480efbc1896b2b4104f9d",
+          "sha256": "6d00141910928b613881ed4ed5e677dd9f36f0c1add97270b7de1acb7c7baa1d",
+          "lines": [
+            "L1"
+          ],
+          "links": [
+            "https://github.com/omarmaged890/lung_segmentation/blob/a5f437844a4ed6a61964439479efe26b1e7d4044/README.md#L1"
+          ],
+          "bytes": 19
+        },
+        {
+          "path": "huggingface/loadmodel.ipynb",
+          "oid": "40b9a9effa760b2a53eeac0bd9e49f2e3c596401",
+          "sha256": "25c42273b96f465c18f4440957be5fc8222cf32df292bad2eddde2763d492b8f",
+          "lines": [
+            ""
+          ],
+          "links": [
+            "https://github.com/omarmaged890/lung_segmentation/blob/a5f437844a4ed6a61964439479efe26b1e7d4044/huggingface/loadmodel.ipynb"
+          ],
+          "bytes": 309472
+        }
+      ]
+    },
+    {
+      "name": "sy20151/rectal-radiomics-for-larc",
+      "canonical": "sy20151/rectal-radiomics-for-larc",
+      "head": "9ac1ed5e66321e25462b1d6122652702cbcb119b",
+      "tree": "3b4de85612c74229860223f3fb228f1f204bd8a2",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "The random draws resample positive and negative cases for bootstrap stability selection. The prediction column is computed separately from the fitted model.",
+      "verifiedObjects": [
+        {
+          "path": "2.T2+ADC_model",
+          "oid": "c099d2fec0574957d30c476e37a192cbc946c9b7",
+          "sha256": "83992349ee60111351ef84abae3e313cd6892efafcf08fb1ad6d27d72951ee6c",
+          "lines": [
+            "L339",
+            "L363-L388"
+          ],
+          "links": [
+            "https://github.com/sy20151/rectal-radiomics-for-larc/blob/9ac1ed5e66321e25462b1d6122652702cbcb119b/2.T2%2BADC_model#L339",
+            "https://github.com/sy20151/rectal-radiomics-for-larc/blob/9ac1ed5e66321e25462b1d6122652702cbcb119b/2.T2%2BADC_model#L363-L388"
+          ],
+          "bytes": 27710
+        }
+      ]
+    },
+    {
+      "name": "juwita-sj/mmpunet",
+      "canonical": "juwita-sj/mmpunet",
+      "head": "7a79e59a1a6512aa30c4c24bbe9e072c2f8a9cbd",
+      "tree": "afe3c5cedbbfda1696840b4d865e0b2622ac16a5",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "The apparent random-number indicators set reproducible NumPy and TensorFlow seeds in two source files. Seeding does not establish artificial output.",
+      "verifiedObjects": [
+        {
+          "path": "Codes/MMPUNet",
+          "oid": "6386b68b32a49bcf42abc971a9f8e9107eb57c36",
+          "sha256": "08787c201fbb81a4d524a888cdf225840b58c8a61eed6fd6c1bacde1d81230d7",
+          "lines": [
+            "L30-L31"
+          ],
+          "links": [
+            "https://github.com/juwita-sj/mmpunet/blob/7a79e59a1a6512aa30c4c24bbe9e072c2f8a9cbd/Codes/MMPUNet#L30-L31"
+          ],
+          "bytes": 4064
+        },
+        {
+          "path": "Codes/MPointNet",
+          "oid": "e1fd2ae4ab77ac45540192925b89295b7998d8d5",
+          "sha256": "aa6daa1545b4bbc5c5d332eb0391ca898d9b24930e95703700030e366ddac66d",
+          "lines": [
+            "L25-L26"
+          ],
+          "links": [
+            "https://github.com/juwita-sj/mmpunet/blob/7a79e59a1a6512aa30c4c24bbe9e072c2f8a9cbd/Codes/MPointNet#L25-L26"
+          ],
+          "bytes": 4039
+        }
+      ]
+    },
+    {
+      "name": "rickhh/ista-pet",
+      "canonical": "rickhh/ista-pet",
+      "head": "81a76d983db7faa8ef6103056b68d71319b76daa",
+      "tree": "c95c7951a93e095d55c0b2854d303846d5f19c6f",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "The source uses random initialization and shuffles examples for training. The reconstruction step requests model predictions for an input image.",
+      "verifiedObjects": [
+        {
+          "path": "ista-train",
+          "oid": "e5ebd4cf509c56916d53fc5332d8c63fe85f7ffa",
+          "sha256": "83eb041630e98d77ec13666b3766488b4d519b25239ef096935891eaab32ee64",
+          "lines": [
+            "L67",
+            "L193-L195"
+          ],
+          "links": [
+            "https://github.com/rickhh/ista-pet/blob/81a76d983db7faa8ef6103056b68d71319b76daa/ista-train#L67",
+            "https://github.com/rickhh/ista-pet/blob/81a76d983db7faa8ef6103056b68d71319b76daa/ista-train#L193-L195"
+          ],
+          "bytes": 7726
+        },
+        {
+          "path": "ista-recons",
+          "oid": "e8bef445e3fa2d441088a85db59d4570236bcb50",
+          "sha256": "eba795a2c9154707c2ed4adcea63ae01f109f8333676635e28f493026c624854",
+          "lines": [
+            "L193"
+          ],
+          "links": [
+            "https://github.com/rickhh/ista-pet/blob/81a76d983db7faa8ef6103056b68d71319b76daa/ista-recons#L193"
+          ],
+          "bytes": 6842
+        }
+      ]
+    },
+    {
+      "name": "kirilenkov/nback-fmri-test",
+      "canonical": "kirilenkov/nback-fmri-test",
+      "head": "c07ec15d25977d40c537c689d657f9d250ebcab5",
+      "tree": "3d3230f025f8e2a5c947340b5087fe960fa0410a",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "Random draws select letters for an N-back stimulus task. They do not replace a measured brain response.",
+      "verifiedObjects": [
+        {
+          "path": "NBack_fMRI_testing.sce",
+          "oid": "2cf677a7044b409e59874204e5a58b9651695f56",
+          "sha256": "e2c7046e4b933dc86fe47bade3f336b864e9fe2a947d5b163fde9ef4706fbfc7",
+          "lines": [
+            "L68-L78"
+          ],
+          "links": [
+            "https://github.com/kirilenkov/nback-fmri-test/blob/c07ec15d25977d40c537c689d657f9d250ebcab5/NBack_fMRI_testing.sce#L68-L78"
+          ],
+          "bytes": 3752
+        }
+      ]
+    },
+    {
+      "name": "valeriaregalado28/fmri_viewer",
+      "canonical": "valeriaregalado28/fmri_viewer",
+      "head": "721587b5968d00212ed5299e3018646ba6449bb4",
+      "tree": "f596260b744963a3e68d9c8200ad9e6f50b92937",
+      "checked": "2026-12-23T18:57:06+00:00",
+      "concern": false,
+      "finding": "The random-number indicator is part of the bundled jQuery library’s internal identifier generation. It does not supply a result to the fMRI viewer.",
+      "verifiedObjects": [
+        {
+          "path": "fmri_rest.html",
+          "oid": "8577ce69691b6b2b76358159a9a715c27392f0db",
+          "sha256": "93b66428d31d0d9b1fd87fda6040c549b675fdee8e8ae5d2586a2a9f8134c7ad",
+          "lines": [
+            "L37"
+          ],
+          "links": [
+            "https://github.com/valeriaregalado28/fmri_viewer/blob/721587b5968d00212ed5299e3018646ba6449bb4/fmri_rest.html#L37"
+          ],
+          "bytes": 321458
+        }
+      ]
+    }
+  ]
+}

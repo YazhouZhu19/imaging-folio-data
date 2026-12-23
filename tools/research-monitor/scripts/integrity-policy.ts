@@ -13,7 +13,13 @@ const day = z.iso.date();
 const pmid = z.string().regex(/^[1-9]\d*$/);
 const doi = z.string().regex(/^10\.\d{4,9}\/[^\s]+$/);
 const panel = z.object({ id, label: id, source: z.string() });
-const reason = z.enum(["retracted", "withdrawn-duplicate", "high-risk", "empty-repository"]);
+const reason = z.enum([
+  "retracted",
+  "withdrawn-duplicate",
+  "high-risk",
+  "empty-repository",
+  "no-implementation",
+]);
 const slug = z
   .string()
   .regex(/^[a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.-]{1,100}$/)
@@ -67,6 +73,10 @@ function reviewedImages(flags: z.infer<typeof flag>[]) {
   );
 }
 const exclusion = z.object({
+  sourceSha: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
   emptyProof: emptyProof.optional(),
   reviewSha: z
     .string()
@@ -90,40 +100,57 @@ const exclusion = z.object({
 export const ledgerSchema = z.array(
   exclusion.refine(
     (d) =>
-      d.reason === "empty-repository"
-        ? !!d.emptyProof &&
+      d.reason === "no-implementation" || d.sourceSha
+        ? d.reason === "no-implementation" &&
+          !!d.sourceSha &&
+          d.kind === "github" &&
+          d.id.startsWith("github:") &&
+          !d.emptyProof &&
           !d.reviewSha &&
           !d.panelConflict &&
-          d.id === "github:" + d.emptyProof.name &&
-          d.kind === "github" &&
           !!d.fingerprint &&
           !d.doi &&
           !d.pmid &&
           d.score === 0 &&
-          d.evidence.length === 1 &&
-          d.evidence[0].family === "repro" &&
-          d.evidence[0].points === 0 &&
-          d.evidence[0].url === "https://github.com/" + d.emptyProof.canonical &&
-          d.date === d.emptyProof.stamp.slice(0, 10)
-        : d.emptyProof
-          ? false
-          : d.reviewSha
-            ? d.reason === "high-risk" &&
-              !!d.fingerprint &&
-              !d.panelConflict &&
-              d.score === 0 &&
-              d.evidence.length === 2 &&
-              d.evidence[0].url !== d.evidence[1].url &&
-              d.evidence.every((f) => f.points === 0 && f.family !== "publication" && !!link(f.url))
-            : d.reason === "high-risk"
-              ? !!d.fingerprint &&
-                (d.panelConflict
-                  ? d.kind === "paper" && !!d.doi && d.score === 0 && reviewedImages(d.evidence)
-                  : d.score === combine(d.evidence).score && combine(d.evidence).remove)
-              : d.kind === "paper" &&
-                !!(d.doi || d.pmid) &&
+          d.evidence.length === 2 &&
+          d.evidence[0].url !== d.evidence[1].url &&
+          d.evidence.every(
+            (f) => f.family === "repro" && f.points === 0 && f.url.startsWith("https://github.com/"),
+          )
+        : d.reason === "empty-repository"
+          ? !!d.emptyProof &&
+            !d.reviewSha &&
+            !d.panelConflict &&
+            d.id === "github:" + d.emptyProof.name &&
+            d.kind === "github" &&
+            !!d.fingerprint &&
+            !d.doi &&
+            !d.pmid &&
+            d.score === 0 &&
+            d.evidence.length === 1 &&
+            d.evidence[0].family === "repro" &&
+            d.evidence[0].points === 0 &&
+            d.evidence[0].url === "https://github.com/" + d.emptyProof.canonical &&
+            d.date === d.emptyProof.stamp.slice(0, 10)
+          : d.emptyProof
+            ? false
+            : d.reviewSha
+              ? d.reason === "high-risk" &&
+                !!d.fingerprint &&
+                !d.panelConflict &&
                 d.score === 0 &&
-                d.evidence.every((f) => f.family === "publication" && f.points === 0 && link(f.url)),
+                d.evidence.length === 2 &&
+                d.evidence[0].url !== d.evidence[1].url &&
+                d.evidence.every((f) => f.points === 0 && f.family !== "publication" && !!link(f.url))
+              : d.reason === "high-risk"
+                ? !!d.fingerprint &&
+                  (d.panelConflict
+                    ? d.kind === "paper" && !!d.doi && d.score === 0 && reviewedImages(d.evidence)
+                    : d.score === combine(d.evidence).score && combine(d.evidence).remove)
+                : d.kind === "paper" &&
+                  !!(d.doi || d.pmid) &&
+                  d.score === 0 &&
+                  d.evidence.every((f) => f.family === "publication" && f.points === 0 && link(f.url)),
     "Invalid source for exclusion",
   ),
 );

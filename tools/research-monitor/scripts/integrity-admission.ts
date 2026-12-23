@@ -24,10 +24,14 @@ export function identityHash(rows: { id: string; doi?: string | null; pmid?: str
 }
 
 const reports = ["references", "images", "repro"] as const;
+const sourceFiles = ["implementation-pass", "implementation-live", "followup-reviews"].map(
+  (k) => "integrity/" + k + ".json",
+);
 const fieldFiles = ["repository-pass", "confirmed-empty", "priority-reviews"].map(
   (k) => "integrity/" + k + ".json",
 );
 const files = [
+  ...sourceFiles,
   ...fieldFiles,
   "publication-updates.json",
   "integrity-reviews.json",
@@ -52,6 +56,9 @@ const file = "data/integrity/admission.json";
 export async function requireAdmission(firstReview = false) {
   const saved = JSON.parse(await readFile(file, "utf8"));
   const current = await binding();
+  const firstImplementation =
+    firstReview && sourceFiles.every((k) => !Object.hasOwn(saved.binding.hashes, k));
+  if (firstImplementation) for (const k of sourceFiles) delete current.hashes[k];
   const firstDirectory = firstReview && fieldFiles.every((k) => !Object.hasOwn(saved.binding.hashes, k));
   if (firstDirectory) for (const k of fieldFiles) delete current.hashes[k];
   if (
@@ -70,7 +77,8 @@ export async function requireAdmission(firstReview = false) {
     current,
     "Archives or evidence changed since screening. Run the full admission gate.",
   );
-  return { ...saved, firstExpansion, firstDirectory } as {
+  return { ...saved, firstExpansion, firstDirectory, firstImplementation } as {
+    firstImplementation: boolean;
     firstDirectory: boolean;
     firstExpansion: boolean;
     checked: string;

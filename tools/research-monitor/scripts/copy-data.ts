@@ -1,4 +1,5 @@
 import { repositoryPublication } from "./integrity-direct";
+import { implementationPublication } from "./integrity-sources";
 import { createAnalysisManifest, createAnalysisSnapshot } from "./analysis-snapshot";
 import { encodeAnalysisTransport } from "../lib/analysis-transport";
 import { createAnalysisManifestV2 } from "./analysis-transport";
@@ -51,7 +52,18 @@ const directory = await repositoryPublication(
   new Set(signals.records.map((r) => r.id)),
 );
 await writeFile("dist/data/repository-audit.json", directory.body);
-const integrityBody = JSON.stringify({ ...report, repositoryAudit: directory.summary }) + "\n";
+const implementations = implementationPublication(
+  gate.gate.implementations,
+  report.records,
+  new Set(signals.records.map((r) => r.id)),
+);
+await writeFile("dist/data/implementation-audit.json", implementations.body);
+const integrityBody =
+  JSON.stringify({
+    ...report,
+    repositoryAudit: directory.summary,
+    implementationAudit: implementations.summary,
+  }) + "\n";
 assert.ok(Buffer.byteLength(integrityBody) <= 32 * 1024 * 1024, "Integrity report exceeds web limit");
 await writeFile("dist/data/integrity-report.json", integrityBody);
 const hash = async (path: string) =>
