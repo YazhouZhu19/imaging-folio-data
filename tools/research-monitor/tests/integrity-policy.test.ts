@@ -399,3 +399,34 @@ test("A repository cannot be removed by a malformed paper retraction in the ledg
   for (const change of [{ fingerprint: undefined }, { score: 79 }, { evidence: [risk.evidence[0]] }])
     assert.equal(ledgerSchema.safeParse([{ ...risk, ...change }]).success, false);
 });
+
+test("PMC derivatives cannot turn one figure into two independent duplication findings", () => {
+  const data = highRisk();
+  const asset = (a: string, b: string) => {
+    const r = pair(paper.id, a, b);
+    r.left.source = r.right.source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC12345/";
+    return r;
+  };
+  const check = () => decide([paper], [], index(), data, [], day);
+  data.images.matches = [asset("f1.webp", "f1_lr.webp"), asset("f2_small.webp", "f2.webp")];
+  assert.equal(check().removed.length, 0);
+  assert.equal(check().reviews.get(paper.id)?.score, 45);
+  data.images.matches = [asset("f1.webp", "f2.webp"), asset("f1_lr.webp", "f2_small.webp")];
+  assert.equal(check().removed.length, 0);
+  assert.equal(check().reviews.get(paper.id)?.score, 55);
+  data.images.matches.push(asset("f3.webp", "f4.webp"));
+  assert.equal(check().removed.length, 1);
+  data.images.matches = [
+    {
+      ...asset("f1.webp", "f1.webp"),
+      method: "region",
+      leftBox: [0, 0, 0.5, 0.5],
+      rightBox: [0.5, 0.5, 1, 1],
+    },
+  ];
+  assert.ok(
+    check()
+      .reviews.get(paper.id)
+      ?.evidence.some((f) => f.family === "image" && f.detail.includes("50%")),
+  );
+});

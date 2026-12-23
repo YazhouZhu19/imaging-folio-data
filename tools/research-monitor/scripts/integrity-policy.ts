@@ -86,6 +86,8 @@ const images = z.object({
       left: panel,
       right: panel,
       method: z.enum(["exact", "near", "region"]),
+      leftBox: z.array(z.number()).length(4).optional(),
+      rightBox: z.array(z.number()).length(4).optional(),
       similarity: z.number().min(0).max(1),
     }),
   ),
@@ -188,26 +190,50 @@ function assertedReferences(row: z.infer<typeof refs>) {
 }
 function imageFlags(input: Evidence["images"], asOf: string, add: (id: string, flag: Flag) => void) {
   const days = new Map(input.records.map((r) => [r.id, r.checked]));
+  // Publishers supply the same numbered figure as a thumbnail and as
+  // a full image. Preserve within-image crop evidence, never count the
+  // two renditions as distinct panels or independent figure pairs.
+  const canonical = (p: z.infer<typeof panel>) =>
+    /^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/PMC\d+\/$/.test(p.source)
+      ? p.label.replace(/_(?:lr|small)(?=\.(?:webp|png|jpe?g)$)/i, "")
+      : p.label;
+  const matches = input.matches.filter(
+    ({ left, right }) =>
+      left.id !== right.id ||
+      left.source !== right.source ||
+      left.label === right.label ||
+      canonical(left) !== canonical(right),
+  );
   const groups = new Map<string, Set<string>[]>();
   // Connected pairs originating from one base figure carry only one vote.
-  for (const { left, right, method, similarity } of input.matches) {
+  for (const { left, right, method, similarity } of matches) {
     if (left.id !== right.id || left.label === right.label || method === "region" || similarity < 0.995)
       continue;
     const current = groups.get(left.id) ?? [];
-    const cluster = new Set([left.label, right.label]);
+    const cluster = new Set([canonical(left), canonical(right)]);
     const others = current.filter((g) => {
-      if (!g.has(left.label) && !g.has(right.label)) return true;
+      if (!g.has(canonical(left)) && !g.has(canonical(right))) return true;
       for (const v of g) cluster.add(v);
       return false;
     });
     groups.set(left.id, [...others, cluster]);
   }
-  for (const { left, right, method, similarity } of input.matches) {
+  for (const { left, right, method, similarity, leftBox, rightBox } of matches) {
     // Shared images, panels in a single figure, and crops alone cannot identify the source of reuse.
     for (const p of left.id === right.id ? [left] : [left, right]) {
       const date = days.get(p.id);
       if (!date) continue;
       const other = p === left ? right : left;
+      const box = (b?: number[]) =>
+        b ? " [" + b.map((x) => Math.round(x * 100) + "%").join(", ") + "]" : "";
+      const location =
+        method === "region" && leftBox && rightBox
+          ? " Relative bounds (left, top, right, bottom)" +
+            box(p === left ? leftBox : rightBox) +
+            " /" +
+            box(p === left ? rightBox : leftBox) +
+            "."
+          : "";
       const repeated =
         left.id === right.id &&
         left.label !== right.label &&
@@ -220,7 +246,7 @@ function imageFlags(input: Evidence["images"], asOf: string, add: (id: string, f
         points: repeated ? 35 : 10,
         detail:
           (repeated ? "Multiple distinct figure pairs. " : "") +
-          `Figure match (${method}, similarity ${similarity}) · ${p.label} / ${other.label}${other.id === p.id ? "" : " in " + other.id}. Check attribution and shared controls.`.slice(
+          `Figure match (${method}, similarity ${similarity}) · ${p.label} / ${other.label}${other.id === p.id ? "" : " in " + other.id}.${location} Check attribution and shared controls.`.slice(
             0,
             800,
           ),
