@@ -540,3 +540,24 @@ test("reclassifying existing papers preserves their identifiers and first-seen d
   assert.ok(data.papers[0].tracks.includes("language"));
   assert.ok(data.papers[0].tracks.includes("foundation"));
 });
+
+test("long diagnostic queries retain a bounded newest suffix without changing paper history", () => {
+  const original = previous();
+  original.papers = [paper()];
+  const before = JSON.stringify(original.papers[0].provenance);
+  const logs = Array.from({ length: 500 }, (_, i) => ({
+    url: "https://example.org/search?q=" + i,
+    collectedAt: now,
+    source: "Europe PMC",
+    runId: "log-" + i,
+    query: "医学影像".repeat(200),
+  }));
+  const result = applyOutcomes(original, [{ papers: [], run: run(), requestLogs: logs }], now);
+  const kept = result.requestLogs!;
+  assert.ok(kept.length > 0 && kept.length < 500);
+  assert.deepEqual(kept, logs.slice(-kept.length));
+  assert.ok(Buffer.byteLength(JSON.stringify(kept)) <= 256 * 1024);
+  assert.ok(Buffer.byteLength(JSON.stringify(logs.slice(-kept.length - 1))) > 256 * 1024);
+  assert.equal(JSON.stringify(result.papers[0].provenance), before);
+  assert.equal(logs.length, 500);
+});

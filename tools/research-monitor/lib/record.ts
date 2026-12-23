@@ -247,6 +247,21 @@ function retainedRuns(runs: SyncRun[]): SyncRun[] {
   return [...protectedRuns, ...kept].sort((a, b) => b.completedAt.localeCompare(a.completedAt)).slice(0, 45);
 }
 
+// Request diagnostics share the 4 MiB manifest with the lossless URL dictionary.
+// Limit only the rolling log, never a paper, its provenance, or the sync ledger.
+function recentRequestLogs(logs: RequestLog[]): RequestLog[] {
+  const encoder = new TextEncoder();
+  let bytes = 2;
+  let start = logs.length;
+  while (start > 0 && logs.length - start < 500) {
+    const next = encoder.encode(JSON.stringify(logs[start - 1])).byteLength;
+    bytes += next + (start === logs.length ? 0 : 1);
+    if (bytes > 256 * 1024) break;
+    start--;
+  }
+  return logs.slice(start);
+}
+
 export function applyOutcomes(
   previous: MonitorData,
   outcomes: SourceOutcome[],
@@ -277,9 +292,10 @@ export function applyOutcomes(
     sourceTaxonomyVersions,
     runs: retainedRuns([...runs, ...previous.runs]),
     queryRuns: previous.queryRuns,
-    requestLogs: [...(previous.requestLogs ?? []), ...outcomes.flatMap((item) => item.requestLogs)].slice(
-      -500,
-    ),
+    requestLogs: recentRequestLogs([
+      ...(previous.requestLogs ?? []),
+      ...outcomes.flatMap((item) => item.requestLogs),
+    ]),
     collectedAt: completedAt,
     lastSuccessfulSync: hadSuccessfulSync ? completedAt : previous.lastSuccessfulSync,
     storageAvailable: true,
