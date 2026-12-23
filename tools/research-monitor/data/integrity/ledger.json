@@ -58,5 +58,99 @@
         "url": "https://doi.org/10.1038/s41433-026-04458-5"
       }
     ]
+  },
+  {
+    "panelConflict": {
+      "firstLabel": "Day 3",
+      "secondLabel": "Week 1",
+      "finding": "The text describes a drain in place at day three and removed at one week. The two published image sets cannot independently document that change. The original timestamped examinations were unavailable.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13874227/",
+      "matches": [
+        {
+          "left": "A",
+          "right": "A",
+          "correlation": 0.99826,
+          "inliers": 895
+        },
+        {
+          "left": "B",
+          "right": "B",
+          "correlation": 0.9984,
+          "inliers": 572
+        },
+        {
+          "left": "C1",
+          "right": "C3",
+          "correlation": 0.99718,
+          "inliers": 398
+        },
+        {
+          "left": "C2",
+          "right": "C1",
+          "correlation": 0.99798,
+          "inliers": 608
+        },
+        {
+          "left": "C3",
+          "right": "C2",
+          "correlation": 0.99656,
+          "inliers": 491
+        }
+      ]
+    },
+    "id": "doi:10.3389/fsurg.2026.1918515",
+    "kind": "paper",
+    "date": "2026-12-23",
+    "title": "Uniportal non-coaxial spine-endoscope-assisted surgery for a thoracic spinal psammomatous meningioma: a case report.",
+    "reason": "high-risk",
+    "doi": "10.3389/fsurg.2026.1918515",
+    "pmid": "43201367",
+    "score": 0,
+    "fingerprint": "2f9487601458f3b47ec32d358bf51226ff1ee70998fecb62cab8a6da60d73cda",
+    "evidence": [
+      {
+        "family": "image",
+        "points": 0,
+        "detail": "Figure 2 shows the day-three examination according to the caption.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13874227/figure/F2/"
+      },
+      {
+        "family": "image",
+        "points": 0,
+        "detail": "Figure 3 assigns the matching views to week one. This exclusion follows direct review of both captions and panels.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13874227/figure/F3/"
+      }
+    ]
+  },
+  {
+    "id": "github:akabircs/skin-lesions-classification",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "akabircs/Skin-Lesions-Classification",
+    "reason": "high-risk",
+    "doi": "",
+    "pmid": "",
+    "score": 95,
+    "fingerprint": "3ba2958e5a3407ff7c954594b92c5fde44b2227181b894de293a7abcf418fcae",
+    "evidence": [
+      {
+        "family": "reference",
+        "points": 15,
+        "detail": "The README cites DOI 10.48550/arxiv.2501.05991 but lists arXiv:2501.01069 as its eprint. Check both identifiers.",
+        "url": "https://arxiv.org/abs/2501.05991"
+      },
+      {
+        "family": "image",
+        "points": 35,
+        "detail": "Verified equal file hashes in training and test directories for 84 of 780 test images across 11 classes.",
+        "url": "https://github.com/akabircs/Skin-Lesions-Classification/tree/d710599bd0a220e1a04efc3eeb22bf6f9bdaa045/Dataset"
+      },
+      {
+        "family": "repro",
+        "points": 45,
+        "detail": "The notebook divides true positives by the predicted-class column total. The reported specificity is precision. Figure 7 implies 99.828% macro specificity.",
+        "url": "https://github.com/akabircs/Skin-Lesions-Classification/blob/d710599bd0a220e1a04efc3eeb22bf6f9bdaa045/Code/Model%20Training.ipynb"
+      }
+    ]
   }
 ]
