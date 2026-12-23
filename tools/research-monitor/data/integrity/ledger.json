@@ -107339,5 +107339,2007 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605390/#diagnostics-16-02979-t003"
       }
     ]
+  },
+  {
+    "reviewSha": "e89b56551a83611c58e98337f7b0af4427ddea8ad75150fa12849c89a09724fa",
+    "id": "doi:10.3389/fsurg.2026.1840300",
+    "kind": "paper",
+    "date": "2026-12-23",
+    "title": "A transformer-based multi-modal fusion framework for laryngeal lesion classification using contact endoscopy.",
+    "reason": "high-risk",
+    "doi": "10.3389/fsurg.2026.1840300",
+    "pmid": "42756136",
+    "score": 0,
+    "fingerprint": "8a490acc9080ab00a825d665665ce36a9924d0a1b5a154e4bfcaa1c0a47d13d7",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The claimed smallest accuracy decline is contradicted by the matched comparisons in Table 4, S3 and S6. Fusion declines 2.4 points versus 1.9 for ConvNeXt. The rounding ranges do not overlap.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13582240/#T4"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "All six Table 1 categorical p-values differ from the stated chi-square tests on the printed center counts. For diagnosis, Pearson χ² = 0.01212 with 2 df gives p = 0.99396 versus the reported 0.823.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13582240/#T1"
+      }
+    ]
+  },
+  {
+    "reviewSha": "5c856069bbfc4bf9c3e2577de01069ba779819fc8e84e19b9cec1c2190294783",
+    "id": "doi:10.3390/bioengineering13080850",
+    "kind": "paper",
+    "date": "2026-12-23",
+    "title": "Slice Level Classification of Parathyroid Adenoma Using Arterial Phase CT Images with Hybrid Light Attention Mechanism Based Residual Framework.",
+    "reason": "high-risk",
+    "doi": "10.3390/bioengineering13080850",
+    "pmid": "42649740",
+    "score": 0,
+    "fingerprint": "1a31044c51dacf5b324f91fae7b25718088d25571a93581f4e6908c13b1fc724",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The claimed Res-LLANet advantage over Res-SLANet does not survive exact paired testing. W = 27 yields Holm-adjusted p = 1.000 with either count-derived or printed Table 5 F1 values. Table 12 gives 0.005391.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13509628/#bioengineering-13-00850-t012"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The described ten patient-level validation folds each require three positive and three negative patients. This partitions 30 of each, incompatible with the stated development cohort of 37 positive and 23 negative patients.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13509628/#bioengineering-13-00850-t002"
+      }
+    ]
+  },
+  {
+    "sourceSha": "78a961b65126e707a0d7d005dfb3e308ac8455814f776f0bceac6d11c0044ba4",
+    "id": "github:adityabhongade/retinal_blood_vessel_segmentation_using_twin_u-net",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "adityabhongade/Retinal_Blood_Vessel_Segmentation_using_Twin_U-Net",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "05ccc8a808a1c6790bfce7be7054eb29a4e03694e4fe7993687f128fd44e7e77",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README names a retinal vessel segmentation model. The only source, a 102-byte train/Model.py, imports PyTorch and defines TwinUNet with just a super() expression. There are no layers or forward method. No other branch, tag or release supplies the model.",
+        "url": "https://github.com/adityabhongade/retinal_blood_vessel_segmentation_using_twin_u-net/blob/6f5dae2dc5b77f2ce73bde7791a6c493530c3a0d/train/Model.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 6f5dae2dc5b77f2ce73bde7791a6c493530c3a0d. Repository creation time matches. A separate GitHub check at 2026-12-23T18:21:15+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/adityabhongade/retinal_blood_vessel_segmentation_using_twin_u-net/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "07b160c8f83e04be048b174886ca455070f4da07077aa5ae00cb4800e3b7092c",
+    "id": "github:aict0235-dev/aict",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "aict0235-dev/AICT",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "506beebcc19ee45dcee0cbfb79452e9ec6f98d280d283b7eccb4f4012c96846b",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The catalog identifies CT artificial intelligence. Both files concern a private file-transfer tool. The home page links only to its privacy policy, and neither file contains an imaging routine. One branch, no tags or releases.",
+        "url": "https://github.com/aict0235-dev/aict/blob/2c42fb7167f8a9c1c7faf38601faa8caa3ea721a/privacy.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 2c42fb7167f8a9c1c7faf38601faa8caa3ea721a. Repository creation time matches. A separate GitHub check at 2026-12-23T18:21:15+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/aict0235-dev/aict/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "fec860f5b8e9b2f7a9439229485f81e729ca43b1ba56a01a8ef9bdd61ca5e398",
+    "id": "github:aict0235-dev/aict.github.io",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "aict0235-dev/aict.github.io",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "12c01e72e44b7445a1f80ae07a204fe989d15f1a3746e512b8c0e4d1ba185afd",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README names computed-tomography AI. The home page and terms describe an owner-only cloud-drive utility. All five files are static text, policy or verification pages. There is no CT analysis code or release on the single branch.",
+        "url": "https://github.com/aict0235-dev/aict.github.io/blob/1e79efa14911bfd1b7eced1832a6944e40e5e288/terms.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 1e79efa14911bfd1b7eced1832a6944e40e5e288. Repository creation time matches. A separate GitHub check at 2026-12-23T18:21:15+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/aict0235-dev/aict.github.io/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "42ebed123e53166c9724ea2fa86a209048bdd95526a15230150283316cb38bc6",
+    "id": "github:allstarzgod/dicom_search",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "allstarzgod/dicom_search",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "fe58cc42b39552e9b75285172e6a8991aae40d180aff80e71990e2b91be62fb3",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "CMake builds dicom_search from src/main.cpp and links SQLite and DCMTK. That 104-byte source only prints a startup message and exits. The sole header is empty, with no DICOM reads or search routine in the six-file tree. One branch and no tags or releases.",
+        "url": "https://github.com/allstarzgod/dicom_search/blob/70ec0273536938aff2fd17129ef2c10fdb780e38/CMakeLists.txt"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 70ec0273536938aff2fd17129ef2c10fdb780e38. Repository creation time matches. A separate GitHub check at 2026-12-23T18:21:28+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/allstarzgod/dicom_search/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "6a35f0046bdad5c4eccae92bd081eb3f30999b8393aa6679ab6f178ebad7acb4",
+    "id": "github:amartya1998chatterjee-rgb/ai-medical-image-analysis-system",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "amartya1998chatterjee-rgb/AI-Medical-Image-Analysis-System",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "0b49bfbe68c17e46029e052074477d9628e066a44c4543f3019e99eb3d003b3d",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README reports approximately 85–95% pneumonia classification accuracy and instructs users to run src/train.py and main.py. Neither path exists. A 35-byte file whose long name ends in main.py contains only a comment. The third file is .gitignore. No other branch, tag or release supplies the code.",
+        "url": "https://github.com/amartya1998chatterjee-rgb/ai-medical-image-analysis-system/blob/ff8bae313ff209fae2dc952436e573f8860419fd/%23%20AI-Powered%20Medical%20Image%20Analysis%20System%20%20%23%23%20Overview%20This%20project%20uses%20Deep%20Learning%20to%20detect%20Pneumonia%20from%20Chest%20X-ray%20images.%20%20%23%23%20Tech%20Stack%20-%20Python%20-%20TensorFlow%20-%20OpenCV%20%20%23%23%20Dataset%20Chest%20X-ray%20dataset%20(Kaggle)%20%20%23%23%20Features%20-%20Image%20classification%20-%20Transfer%20learning%20(MobileNetV2)%20-%20Visualization%20%20%23%23%20Results%20-%20Accuracy%3A%20~85-95%25%20%20%23%23%20Run%20python%20src/train.py%20python%20main.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at ff8bae313ff209fae2dc952436e573f8860419fd. Repository creation time matches. A separate GitHub check at 2026-12-23T18:21:28+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/amartya1998chatterjee-rgb/ai-medical-image-analysis-system/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "e21be306bc0f75f13802ebe8ffb35ef00e860dfcbe101a8e89595573d7ad37ba",
+    "id": "github:apurvasanpurkar2010/histopathology-lims",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "apurvasanpurkar2010/histopathology-lims",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "ed3ada51d0a84886f52a5e1fb439162e1dae8026125717f36882a8173605eee7",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The Histopathology LIMS home page promises instant receipts and patient reports. Both login links point to a four-byte file containing only quote marks and whitespace. The about and contact pages are equally blank. The nine files include no application logic. One branch and no tags or releases.",
+        "url": "https://github.com/apurvasanpurkar2010/histopathology-lims/blob/9f9eb608eb79ab850717db5b9c814fd680b9b2dd/public/about.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 9f9eb608eb79ab850717db5b9c814fd680b9b2dd. Repository creation time matches. A separate GitHub check at 2026-12-23T18:21:42+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/apurvasanpurkar2010/histopathology-lims/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "b7afd33fd791e82f51bf27d08c36f412e9d9399f233b27e168c99ed57e126907",
+    "id": "github:aswanshareen24/skin-cancer-detection-dl",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "aswanshareen24/skin-cancer-detection-dl",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "c7aa56e19a4f1a4004dedfdea8952663ee531aedbf02f6c2dae760333bf13a39",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README identifies DL_SkinCancerProject.ipynb as the main notebook for nine-class EfficientNet-B2 classification. The notebook and docs/Research Paper.pdf share a two-byte whitespace blob. Neither the 13-page report nor the 22 slides link to project code. No other scripts, branches, tags or releases supply it.",
+        "url": "https://github.com/aswanshareen24/skin-cancer-detection-dl/blob/5194150a52c9203d194424d501c9e17916355454/notebooks/DL_SkinCancerProject.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 5194150a52c9203d194424d501c9e17916355454. Repository creation time matches. A separate GitHub check at 2026-12-23T18:21:42+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/aswanshareen24/skin-cancer-detection-dl/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "a319867813289bedbcbd4be1258fcbbfd23220f67eb6432bf88eba4d86b904e1",
+    "id": "github:brainsegmentation/brainsegmentation.github.io",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "BrainSegmentation/BrainSegmentation.github.io",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "98879768a6fcd48e2196d495fee2d350746917974a619de7dea2baf3f2f42acd",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises tissue segmentation results and the home page identifies machine learning implementations. It displays a greeting and filler text. The linked main.js is absent and no analysis output or implementation appears in the four-file tree. One branch and no tags or releases.",
+        "url": "https://github.com/brainsegmentation/brainsegmentation.github.io/blob/bbd27eb15d3e9c6147c218e6879deb5dbe2049a3/index.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at bbd27eb15d3e9c6147c218e6879deb5dbe2049a3. Repository creation time matches. A separate GitHub check at 2026-12-23T18:21:56+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/brainsegmentation/brainsegmentation.github.io/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "a4e67e2bd580e071b4eee04a56be70b8d17dc6196b769e35c27c8dc266e3cd39",
+    "id": "github:brunoaskol/oncoscan-portable",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Brunoaskol/oncoscan-portable",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "297b46e9c8c7722a3f2a867146ee1e19665e374fee555414b26797f1ebeec859",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises a local imaging AI pipeline. Both launcher scripts and package.json invoke server/index.js, but the complete nine-file tree contains no server directory or JavaScript implementation. No other branch, tag or release supplies it. Probabilities in the API documentation describe a response schema. The grant pitch discloses a deterministic ensemble and discusses a future open-model backend. No executable response handler delivering those constants was established.",
+        "url": "https://github.com/brunoaskol/oncoscan-portable/blob/5c5de11e7baaa9dd2d6944a2675dc5c51bc1c0a6/START.bat"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 5c5de11e7baaa9dd2d6944a2675dc5c51bc1c0a6. Repository creation time matches. A separate GitHub check at 2026-12-23T18:21:56+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/brunoaskol/oncoscan-portable/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "1efca532a49f3a53b6fee5aa56a62296cf3725f60727c0e8a415b78fe1bbc152",
+    "id": "github:chandan460/usenhance",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Chandan460/USEnhance",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "c2fdfb7ea262a582c08232a70f7f569516d91a025a07a98f55e9b9004c140e28",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README promises a demonstration of ultrasound enhancement. The only other file is a 25-byte index.html with a generic home-page message. There is no enhancement routine, demo output or code link, and no other branch, tag or release.",
+        "url": "https://github.com/chandan460/usenhance/blob/b7eb860f9d77bfe9737c8509171795a7e6cc9b6b/index.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at b7eb860f9d77bfe9737c8509171795a7e6cc9b6b. Repository creation time matches. A separate GitHub check at 2026-12-23T18:22:10+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/chandan460/usenhance/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "d8c6b33adfdd973e162850cbc218842d667533585fb34a1d24312189b680f861",
+    "id": "github:chenghangbei0702/sgr-ps",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "chenghangbei0702/SGR-PS",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "a16e48f9673e4510e2953fc3e65dc778ad5256faa7bfb64bcdb1d3d08638db87",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README calls this the official SGR-PS implementation and instructs users to run train.py and test.py. Both are absent. The seven other files, including models/unet.py and configs/lung.yaml, all share the same one-byte newline blob. External links cover BiomedCLIP and SAM only. No other branch, tag or release.",
+        "url": "https://github.com/chenghangbei0702/sgr-ps/blob/0f5f7031039582cb32da929ae40f52536ee7270e/models/unet.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 0f5f7031039582cb32da929ae40f52536ee7270e. Repository creation time matches. A separate GitHub check at 2026-12-23T18:22:23+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/chenghangbei0702/sgr-ps/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "d0d630682049ec167e29bd04437d57f765b71d52b528d257d5657bdeb346fed1",
+    "id": "github:chijoywilliams/medical-imaging-ai-portfolio",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "chijoywilliams/medical-imaging-ai-portfolio",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "1cc0aaea5571f7785e27e05c76d25ccaae87ce903aeced8aec125c642fff2ebe",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README describes scripts, data and generated results. The only notebook imports packages, prints versions, lists objectives and ends with an empty cell. The other four files are requirements, two documents and .gitignore. There is no image ingestion or segmentation workflow, additional branch, tag or release.",
+        "url": "https://github.com/chijoywilliams/medical-imaging-ai-portfolio/blob/f8a3e7bcebfabf070bfede61fe00db0c0fd072a8/notebooks/medical_imaging_workflow.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at f8a3e7bcebfabf070bfede61fe00db0c0fd072a8. Repository creation time matches. A separate GitHub check at 2026-12-23T18:22:36+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/chijoywilliams/medical-imaging-ai-portfolio/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "97914efd1477003b2557f2e65ee9281d242d6d311c7ee1b856bb81fa421a9c2c",
+    "id": "github:codewithmirzabaig/ai-medical-image-diagnosis-symptom-prediction",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Codewithmirzabaig/ai-medical-image-diagnosis-symptom-prediction",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "4f7e26cf5632c570ad36dc90ca396b44f4925fa519fc16e78cbc0cbb0562ac29",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README describes a CNN and NLP reference implementation. The only source defines build_cnn_model with just a pass statement. The Results file attributes scores to a paper, and Dataset Reference lists possible datasets. Neither supplies code. One branch and no tags or releases.",
+        "url": "https://github.com/codewithmirzabaig/ai-medical-image-diagnosis-symptom-prediction/blob/d3bfdc27b07079ca5bd138011819926e7e26f74e/src/model_reference.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at d3bfdc27b07079ca5bd138011819926e7e26f74e. Repository creation time matches. A separate GitHub check at 2026-12-23T18:23:24+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/codewithmirzabaig/ai-medical-image-diagnosis-symptom-prediction/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "b5a490abe8660638909546c2ceb2989e06c08c405e3c98afc5d19aac40d0144a",
+    "id": "github:copper3d-brids/create_nifti",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Copper3D-brids/create_nifti",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "f430751decd30756fae917ef60bb4ee7503d6c1f39ad9add3d502a29a1e5ef0f",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The CWL tool invokes python create_nifti.py on a DICOM directory and expects NIfTI output. The complete tree contains only this command wrapper, a title-only README and a license. The target script is missing and the tool specifies no remote implementation. One branch and no tags or releases.",
+        "url": "https://github.com/copper3d-brids/create_nifti/blob/5b1808c1d571dcf206c79c2a947d7be174b55f36/create_nifti.cwl"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 5b1808c1d571dcf206c79c2a947d7be174b55f36. Repository creation time matches. A separate GitHub check at 2026-12-23T18:22:10+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/copper3d-brids/create_nifti/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "e3d4528699962df2696e318c3dadbcf02f47f29a9b48321c919b21275e8dfa6e",
+    "id": "github:deepbanerjeedgp19-cmd/oncolens-aisky",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "deepbanerjeedgp19-cmd/oncolens-aisky",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "88282ebd57c568c9b355d4d7005c0a1baacc56c2bc3e722e5453e43b412b2a91",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The home page advertises histopathology analysis and links to app/analysis.html, which is absent. The 94.2% confidence display is static HTML. The only other files are a short README and a generic provenance workflow. No image analysis code, second branch, tag or release is present.",
+        "url": "https://github.com/deepbanerjeedgp19-cmd/oncolens-aisky/blob/6213cae7a05f7418d9e91e4d1cb48393824aea56/oncolens-website%20index.html.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 6213cae7a05f7418d9e91e4d1cb48393824aea56. Repository creation time matches. A separate GitHub check at 2026-12-23T18:25:01+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/deepbanerjeedgp19-cmd/oncolens-aisky/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "caaeaa309f15f81b9ff3f08a726f733db444cdf67c65de9aac6eb326fa734160",
+    "id": "github:dev31-kiran/brain_tumer_segmentation",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Dev31-Kiran/Brain_Tumer_Segmentation",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "10eb4ad9e1cac8046b14fc935fa97ff159ae35dab2169fd0fffba013634a6b3f",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README describes a brain tumor prediction model for multimodal MRI. The only notebook, Notebook/Experiment.ipynb, contains a single newline with no cells. The only remaining file is .gitignore. No other branch, tag or release supplies the model.",
+        "url": "https://github.com/dev31-kiran/brain_tumer_segmentation/blob/efed9a62e42ef50c4ad834ffc0910568f518d2a3/Notebook/Experiment.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at efed9a62e42ef50c4ad834ffc0910568f518d2a3. Repository creation time matches. A separate GitHub check at 2026-12-23T18:26:30+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/dev31-kiran/brain_tumer_segmentation/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "cf357da3f274be5922e5ffc6b7a1d0d356b2cc50213b99d69555698c4ea1475c",
+    "id": "github:ejajmahmud/ophthalmology-retinal-detector-kotlin-compose-v2026-150-93",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ejajmahmud/ophthalmology-retinal-detector-kotlin-compose-v2026-150-93",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "67fe132f2d174806b107d9b96c5bcac5e629882c44215214b5f0b03ad2e5269b",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises a diabetic retinal scan detector. The 604-byte Application.kt for 93 prints service details only. The Docker command echoes a startup message. The seven files contain no image reader, model or inference code. No additional branch, tag or release.",
+        "url": "https://github.com/ejajmahmud/ophthalmology-retinal-detector-kotlin-compose-v2026-150-93/blob/ebbd119830ae5b7529ffdeffae47ab142872a529/src/main/kotlin/com/enterprise/Application.kt"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at ebbd119830ae5b7529ffdeffae47ab142872a529. Repository creation time matches. A separate GitHub check at 2026-12-23T18:27:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ejajmahmud/ophthalmology-retinal-detector-kotlin-compose-v2026-150-93/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "d5b0efed5f3b7d4c461c39088f5b5a7255d9b59c4ab393824cfa6d67edbde942",
+    "id": "github:ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b63",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b63",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "03d527b44de1e2ea858446823a2a6b8584a8cc560248865cb6faf4c55b7f1c9b",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises a DICOM nodule and fracture classifier. The 629-byte Application.kt for b63 prints service details only. The Docker command echoes a startup message. The seven files contain no image reader, model or inference code. No additional branch, tag or release.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b63/blob/bcd09e8684672cc32d632bacdd41e9a11108db97/src/main/kotlin/com/enterprise/Application.kt"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at bcd09e8684672cc32d632bacdd41e9a11108db97. Repository creation time matches. A separate GitHub check at 2026-12-23T18:27:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b63/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "e48ef629615252adc01bf615f2783e7006bd10894c0829cf6f36f2122079ec35",
+    "id": "github:ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b65",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b65",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "e22efa6843785512d8cc5fa95cb7d399487e16944b86bf6e03226c800bd54596",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises a DICOM nodule and fracture classifier. The 629-byte Application.kt for b65 prints service details only. The Docker command echoes a startup message. The seven files contain no image reader, model or inference code. No additional branch, tag or release.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b65/blob/9dafb8f30990b3d051741e9f116d1a194f8252e6/src/main/kotlin/com/enterprise/Application.kt"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 9dafb8f30990b3d051741e9f116d1a194f8252e6. Repository creation time matches. A separate GitHub check at 2026-12-23T18:27:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b65/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "5812e6903ffb3a5495ff70381dc826361ef04959e3443d0f6e2cb4859611d8c6",
+    "id": "github:ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b67",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b67",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "4884cc6fbec81c6cd53318afa0d18e52b8466c485690a363736493425e846a8c",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises a DICOM nodule and fracture classifier. The 629-byte Application.kt for b67 prints service details only. The Docker command echoes a startup message. The seven files contain no image reader, model or inference code. No additional branch, tag or release.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b67/blob/e73d1bf23c9937a245b169cff145a3c0d4443ca9/src/main/kotlin/com/enterprise/Application.kt"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at e73d1bf23c9937a245b169cff145a3c0d4443ca9. Repository creation time matches. A separate GitHub check at 2026-12-23T18:27:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b67/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "0ad63490797b153c23dbddfcb760f7708c48a7a4aa9c2589f11450be60825bab",
+    "id": "github:ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b68",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b68",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "ea38876de0efbab802bcf230f77e416bc3b5dd844353d36c4f2a210d0f5e9220",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises a DICOM nodule and fracture classifier. The 629-byte Application.kt for b68 prints service details only. The Docker command echoes a startup message. The seven files contain no image reader, model or inference code. No additional branch, tag or release.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b68/blob/7e01200575ded8cdd8fada994362ea6aecb122d5/src/main/kotlin/com/enterprise/Application.kt"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 7e01200575ded8cdd8fada994362ea6aecb122d5. Repository creation time matches. A separate GitHub check at 2026-12-23T18:27:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-mesh-v2026-b68/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "2494cd4ac59c1482b943e53a6102b8f2c5be82f7fbb856d1219099994c4a21c6",
+    "id": "github:ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b56",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b56",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "26de3755c36914cb513c230b4e2ae28208364df61794b5857e7b48b5581a978f",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises a DICOM nodule and fracture classifier. The 613-byte Application.kt for b56 prints service details only. The Docker command echoes a startup message. The seven files contain no image reader, model or inference code. No additional branch, tag or release.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b56/blob/4bcf07d231207a6239e1265857748d46fa0f1ca1/src/main/kotlin/com/enterprise/Application.kt"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 4bcf07d231207a6239e1265857748d46fa0f1ca1. Repository creation time matches. A separate GitHub check at 2026-12-23T18:27:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b56/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "2b951bf38e9ae246ae37d49c85dab3683a7d7807f2316afe49ae30d11cf35c39",
+    "id": "github:ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b59",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b59",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "4b1266129d626cd5acdde530244b8545923035d884d410fda11042b342095244",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises a DICOM nodule and fracture classifier. The 613-byte Application.kt for b59 prints service details only. The Docker command echoes a startup message. The seven files contain no image reader, model or inference code. No additional branch, tag or release.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b59/blob/8cc2eb26a8f2e9d12ba9b9ff707ff7a2ff619505/src/main/kotlin/com/enterprise/Application.kt"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 8cc2eb26a8f2e9d12ba9b9ff707ff7a2ff619505. Repository creation time matches. A separate GitHub check at 2026-12-23T18:27:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b59/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "316741040cae19ab2aeeea32b8e24ef27b47b9d6f42ac3bb4f3612c823e17bf3",
+    "id": "github:ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b61",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b61",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "0ba577cdcf6108336c875e989f3975978e810d8bb0ee118406c40ed10d567b53",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises a DICOM nodule and fracture classifier. The 613-byte Application.kt for b61 prints service details only. The Docker command echoes a startup message. The seven files contain no image reader, model or inference code. No additional branch, tag or release.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b61/blob/9d2e613968f861709e1095d47d9acd0ffffdaa9e/src/main/kotlin/com/enterprise/Application.kt"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 9d2e613968f861709e1095d47d9acd0ffffdaa9e. Repository creation time matches. A separate GitHub check at 2026-12-23T18:27:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ejajmahmud/radiology-dicom-nodule-classifier-kotlin-ktor-v2026-b61/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "fedfccf4e3d5395433b2426b13dfec8d5bb3501b15dedb420db11d6660415fd5",
+    "id": "github:himanshiphogat/healthcare-multimodal-assistant",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "HimanshiPhogat/Healthcare-Multimodal-Assistant",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "1d36e555dc33a1b2a653a17cbb905aa86caf8db9799351b46ff02234c4b913ec",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README describes chest X-ray and text models under src/mmhealth. The Makefile calls mmhealth.train_image and app/streamlit_app.py, while the container launches mmhealth.api.main. No Python files or either directory exist among the seven files. No other branch, tag or release supplies them. The displayed score 0.93 is labeled as an example response. The README discloses synthetic text and leaves the image model result unfilled. The source archive does not establish measured image performance.",
+        "url": "https://github.com/himanshiphogat/healthcare-multimodal-assistant/blob/fe29a90cbe5518b7ba757c6287b815466c8b47b9/Makefile"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at fe29a90cbe5518b7ba757c6287b815466c8b47b9. Repository creation time matches. A separate GitHub check at 2026-12-23T18:22:23+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/himanshiphogat/healthcare-multimodal-assistant/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "a9e5da87df83e9ea648b7d56509c36e9766ea0dad0e660941d3875441deefcf4",
+    "id": "github:himasara02/brain-tumor-segmentation-resunet",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Himasara02/Brain-Tumor-Segmentation-ResUNet",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "3bc1ddfffcace688588c39402f2301a53d233a2469ca62417c6eebd59cf19f32",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README directs users to Healthcare_AI.ipynb for a ResUNet project. That 119-byte notebook contains zero cells. The four files include only the notebook, README, dependencies and .gitignore. The cited tutorial is guidance. No model code, checkpoint, other branch, tag or release is present.",
+        "url": "https://github.com/himasara02/brain-tumor-segmentation-resunet/blob/947768ccbdfbc77f6a49c82dbb78842c8e7f81fc/Desktop/Brain-Tumor-Segmentation-ResUNet/notebooks/Healthcare_AI.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 947768ccbdfbc77f6a49c82dbb78842c8e7f81fc. Repository creation time matches. A separate GitHub check at 2026-12-23T18:32:16+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/himasara02/brain-tumor-segmentation-resunet/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "ca8720c0fab0f7cf30d567a375f628e80eb644e47353155960ac08534697727f",
+    "id": "github:jainparyul21/video-frame-analysis-in-medicinal-surgeries",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "jainparyul21/video-frame-analysis-in-medicinal-surgeries",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "d3c7008c506b2c625d80b9354343bde2742260b115b1901a82be4b8a3b258653",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README names U-Net and LSTM video analysis. All four Python files, including unet_model.py and lstm_temporal.py, contain one print statement each. The dependency list names TensorFlow and OpenCV, but there is no model, video processing or inference code. No other branch, tag or release.",
+        "url": "https://github.com/jainparyul21/video-frame-analysis-in-medicinal-surgeries/blob/cf20e8961f6f069207e64b37acca1cd3fc06a65c/src/main.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at cf20e8961f6f069207e64b37acca1cd3fc06a65c. Repository creation time matches. A separate GitHub check at 2026-12-23T18:35:21+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/jainparyul21/video-frame-analysis-in-medicinal-surgeries/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "f2efc7f70103dc70118a92a068838c676d4803697f144fec8bc8f8b7c23b7ae4",
+    "id": "github:janani225/multimodal-transformer-network-for-early-liver-tumor-detection-using-ct-ultrasound-fusion-imaging-",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "janani225/Multimodal-Transformer-Network-for-Early-Liver-Tumor-Detection-Using-CT-Ultrasound-Fusion-Imaging-",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "771408323d93b13b1df7662edc0f36e5cf9230544f4242261067318b01379a46",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises CT and ultrasound transformer results. A note explicitly allows customization of the 96.7% accuracy figure. The sole code file is a 121-byte My Project placeholder page. The image list contains only a heading. No model implementation, additional branch, tag or release is present. The displayed 96.7% accuracy is immediately followed by an instruction to customize metrics after evaluation. The code directory contains a placeholder page. The reported number cannot be verified as measured performance. No inference pipeline was present to test.",
+        "url": "https://github.com/janani225/multimodal-transformer-network-for-early-liver-tumor-detection-using-ct-ultrasound-fusion-imaging-/blob/bed163925f6647220b81aa98cdfecdb6707327d1/code/index.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at bed163925f6647220b81aa98cdfecdb6707327d1. Repository creation time matches. A separate GitHub check at 2026-12-23T18:35:21+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/janani225/multimodal-transformer-network-for-early-liver-tumor-detection-using-ct-ultrasound-fusion-imaging-/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "b0bc22eeb67fdace27b2947ae93c72528f27b2a2e5eef2ff2a4d18d1791226ae",
+    "id": "github:javier-02/brain-tissue-segmentation-in-mri-t1w-",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Javier-02/Brain-Tissue-Segmentation-in-MRI-T1w-",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "e3da9b749c821e6b90423f5d67bef120e6e1c150b747ba207451c3fe450ae48c",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The documentation describes T1 MRI tissue segmentation and quantitative evaluation. The only notebook has one cell that invokes pip to install six dependencies. No image processing code or links to the segmentation workflow were found in the seven-file tree. No other branch, tag or release.",
+        "url": "https://github.com/javier-02/brain-tissue-segmentation-in-mri-t1w-/blob/79c8fa43bf7c25d79992af82ec453decc0124d32/code/install_dependencies.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 79c8fa43bf7c25d79992af82ec453decc0124d32. Repository creation time matches. A separate GitHub check at 2026-12-23T18:35:21+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/javier-02/brain-tissue-segmentation-in-mri-t1w-/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "51837eafcf48c5575424b0ffff727e19368bd12536d5af69bb527350eee7aec8",
+    "id": "github:jiahao798/dicom-datahub",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "jiahao798/dicom-datahub",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "2905e3cd3321d5353fefa5d871aeb87b880a823b2aff81df00fea8dd7833fbf1",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The DICOM data hub has two setup scripts that create a directory structure. All 16 files beneath that structure, including docker-compose.yml, are zero bytes. The README contains only a title. No DICOM service code appears on the single branch or in a tag or release.",
+        "url": "https://github.com/jiahao798/dicom-datahub/blob/11cb760ffb246ab05b912777b55375200a678050/create_project_structure.bat"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 11cb760ffb246ab05b912777b55375200a678050. Repository creation time matches. A separate GitHub check at 2026-12-23T18:35:21+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/jiahao798/dicom-datahub/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "eda1326952cf1c2af04e72d9e46d8131a3e4224e202f2921acf445418764b249",
+    "id": "github:jianjuly/cervixattennet",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "JianJuly/CervixAttenNet",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "6f5683fd9eb6d467c140f642d920ce42f80739e857e74b050165e4af670003b9",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README claims a working MR-to-CT model and provides training and evaluation commands. Both referenced Python files contain exactly one newline. The only other file is the README, leaving the cited configuration, checkpoint and model absent. No additional branch, tag or release.",
+        "url": "https://github.com/jianjuly/cervixattennet/blob/1e260f65f53686b2dc457088bb8cbdd1a3ffbd57/src/evaluate.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 1e260f65f53686b2dc457088bb8cbdd1a3ffbd57. Repository creation time matches. A separate GitHub check at 2026-12-23T18:35:21+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/jianjuly/cervixattennet/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "31bb8909834a5c9e9b9e930109fae0356608ff9850808dccd32878f3fbc0f1d7",
+    "id": "github:kawthar-bensalah/dicom-viewer",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "kawthar-bensalah/DICOM-Viewer",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "a1c81112ec7aa52752a00aaf36c1ad82df3c3b6b088a57a93b36876bc49b2942",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises a CT viewer with annotation and segmentation. App.vue, the only source file, routes to a missing login component and a router outlet. Five media files accompany it, with no DICOM parsing, viewing or annotation code in the tree. No additional branch, tag or release.",
+        "url": "https://github.com/kawthar-bensalah/dicom-viewer/blob/3bf40aee86abeb8e128ea7e66f394890cc7f6b64/App.vue"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 3bf40aee86abeb8e128ea7e66f394890cc7f6b64. Repository creation time matches. A separate GitHub check at 2026-12-23T18:22:36+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/kawthar-bensalah/dicom-viewer/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "8522b63c618c5c4eb3e4c36997c7dedec16badb81c702a38a15e4018a7b1ff89",
+    "id": "github:kovardhini/medical-image-classification",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "kovardhini/medical-image-classification",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "8601d4dc3f9153bfb4865ad78112e159965ad4d9c07ae4d23c111a745a34eed0",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The project describes seven CNNs for HAM10000 and a Gradio app. Its single notebook only prints Python and TensorFlow versions and device information. The source and app folders contain empty placeholders. No image loading, training or inference code was found, and no other branch, tag or release.",
+        "url": "https://github.com/kovardhini/medical-image-classification/blob/c1852524c30cee684a3f9959c49bd302a478642a/notebooks/01_dataset_inspection.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at c1852524c30cee684a3f9959c49bd302a478642a. Repository creation time matches. A separate GitHub check at 2026-12-23T18:38:52+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/kovardhini/medical-image-classification/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "8a2285890c92b18180f664c797ed2ba83d07cc0f02a6b8d84b2b04ba93c143c7",
+    "id": "github:krthik20050/cliniscan",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "krthik20050/cliniscan",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "e571a48493dda25f8e9ae875e3bcee6e10ee05f0aff348532880f7f46ca42d84",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README describes chest X-ray abnormality detection. The sole notebook installs and imports packages, then prints an import confirmation. Its Colab link opens the same notebook. The model and source folders are placeholders. No X-ray processing, other branch, tag or release was found.",
+        "url": "https://github.com/krthik20050/cliniscan/blob/9b9efc3d849244575f71e97eb1a066bd435882e8/notebooks/01_data_preprocessing.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 9b9efc3d849244575f71e97eb1a066bd435882e8. Repository creation time matches. A separate GitHub check at 2026-12-23T18:38:52+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/krthik20050/cliniscan/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "7587bd4045954e2f47ad549d67b97665e19f67b75049ee3f448805727f3f25cc",
+    "id": "github:lemonlelieven/fsl-fmri-win",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "lemonlelieven/FSL-fMRI-win",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "277c33855ca63cb0f2ea3293f139766567bef3ead833f51680df41d0dc20acb8",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README describes porting fMRI analysis to Windows. The only source, a 19-byte niftiio/nifti1.h, contains only an include of math.h. The other files are a license and ignore rules. There are no NIfTI declarations or processing routines, additional branches, tags or releases.",
+        "url": "https://github.com/lemonlelieven/fsl-fmri-win/blob/0fb78185787361c0abcb89bca4a85a87cc4d31d2/niftiio/nifti1.h"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 0fb78185787361c0abcb89bca4a85a87cc4d31d2. Repository creation time matches. A separate GitHub check at 2026-12-23T18:38:52+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/lemonlelieven/fsl-fmri-win/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "e9091d412a822036d3738ab109902ddbaec52fe869bd57874933bdb94a7b6c38",
+    "id": "github:liii-888/brain-mri-segmentation",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "LIII-888/brain-mri-segmentation",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "7f9dcf8a95eb03d64e55f75fd15717607518da6a8f1deeb9136743b511e77b92",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README claims a complete MRI segmentation pipeline and gives commands for U-Net, Swin UNETR and Mamba. All three Python files and the U-Net configuration are one-byte newlines. The remaining documented training and inference modules are absent. One branch and no tags or releases.",
+        "url": "https://github.com/liii-888/brain-mri-segmentation/blob/f7fd769f6257a626536614e9bdef7ebb19f57c4f/src/models/unet_model.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at f7fd769f6257a626536614e9bdef7ebb19f57c4f. Repository creation time matches. A separate GitHub check at 2026-12-23T18:40:51+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/liii-888/brain-mri-segmentation/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "2d0bb7c68a6e52858af5bdcc8570bcd163c4efff5d8a43495ea2953126dca02d",
+    "id": "github:lilyypages/monte-carlo-radiotherapy",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "lilyypages/monte-carlo-radiotherapy",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "36d4e6d0198bc9772ab638548ce71e6133d645591a7d11a58e68604df477ee48",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The simulation module and notebook are zero bytes. The parser contains only a dictionary of ellipses. The runner calls three undefined functions. The 11-page reference article discusses external MCNP software and links no project implementation. One branch and no tags or releases.",
+        "url": "https://github.com/lilyypages/monte-carlo-radiotherapy/blob/321f1bdafb6d882831fce45a7f77319b773a05e0/notebooks/exploration.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 321f1bdafb6d882831fce45a7f77319b773a05e0. Repository creation time matches. A separate GitHub check at 2026-12-23T18:40:51+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/lilyypages/monte-carlo-radiotherapy/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "b9d5aa913ef8b4e1a3c33c6eef87691d585ccf87961c4bd56360726dc0bf8218",
+    "id": "github:manasa24-cmyk/diabetic-retinopathy-detection",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "manasa24-cmyk/diabetic-retinopathy-detection",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "662cdf0270782d1cf833158d205567dd5495e310c947df6a09273c9124cd7f21",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README reports about 92% accuracy for ResNet-50 and SVM diabetic retinopathy classification. The other files comprise a stylesheet, one media asset and a 37-byte image folder note. There is no model or evaluation code, other branch, tag or release to support verification.",
+        "url": "https://github.com/manasa24-cmyk/diabetic-retinopathy-detection/blob/11572f1e4012df20dbe445dbfe5cb7fe7b3ff91f/css/style.css"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 11572f1e4012df20dbe445dbfe5cb7fe7b3ff91f. Repository creation time matches. A separate GitHub check at 2026-12-23T18:40:51+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/manasa24-cmyk/diabetic-retinopathy-detection/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "dde51f768d4117934f8ae4de1a907c9298dd898600d9d9b34f211350dcd4d647",
+    "id": "github:mdm/godray",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "mdm/godray",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "e2c2e6a91696d549fb67f62ea1e908faac201db44b880a8f9d0f5ac113b4a336",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The catalog describes a DICOM renderer. Cargo declares a DICOM dependency, but the sole Rust source only starts Bevy, creates a 2D camera and requests a PNG logo. The assets folder contains a placeholder. There is no DICOM loading or display routine, additional branch, tag or release.",
+        "url": "https://github.com/mdm/godray/blob/bcbb3400af3a941ff0729dead0346443bb25c73e/src/main.rs"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at bcbb3400af3a941ff0729dead0346443bb25c73e. Repository creation time matches. A separate GitHub check at 2026-12-23T18:42:54+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/mdm/godray/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "35fec112fc9796530ddbc5ee0e005862427975568f02b858e113422b7a6a1b27",
+    "id": "github:meenakshirkv-arch/ai-based-automated-tracing-of-ian-canal-from-cbct-images",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "meenakshirkv-arch/AI-based-automated-tracing-of-ian-canal-from-cbct-images",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "4cb8dc2c7f8bcbc1f8ee9d6d10c36e028ff63f0d53a36875281953c39d03570e",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The project title specifies automatic tracing of the inferior alveolar nerve canal in CBCT. The only two files are a title-only README and a 167-byte page with placeholder description text. There is no tracing code, example output or implementation link. One branch and no tags or releases.",
+        "url": "https://github.com/meenakshirkv-arch/ai-based-automated-tracing-of-ian-canal-from-cbct-images/blob/89140e99f7f5eda27d57a23877d4c0fedcdbb8d5/index.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 89140e99f7f5eda27d57a23877d4c0fedcdbb8d5. Repository creation time matches. A separate GitHub check at 2026-12-23T18:26:30+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/meenakshirkv-arch/ai-based-automated-tracing-of-ian-canal-from-cbct-images/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "f7d336a6bcdf6f114f36fb4ebba600ac6325721bcb1376ab6dc38c0369dd8992",
+    "id": "github:meenalpriyadharshni7/brain-tumor-detection-cnn",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "meenalpriyadharshni7/brain-tumor-detection-cnn",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "720c74b8b667c8cd614d99883344d097f0bc251e870deacf3e0dead33b1d5d9c",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README explicitly says the notebook contains the full MRI training and evaluation pipeline. The only notebook has two whitespace bytes and no cells. These are the only two files. No other branch, tag or release supplies the CNN or evaluation code.",
+        "url": "https://github.com/meenalpriyadharshni7/brain-tumor-detection-cnn/blob/8cfde1e06e0dc8aa3965b7f49fa6492fe1505de5/notebooks/brain_tumor_detection_cnn.ipynb.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 8cfde1e06e0dc8aa3965b7f49fa6492fe1505de5. Repository creation time matches. A separate GitHub check at 2026-12-23T18:42:54+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/meenalpriyadharshni7/brain-tumor-detection-cnn/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "89b56ab4d2b2a965fbaeb5a2d3a52724d9f1ddc1d4dde5f8511da0da1c44aa95",
+    "id": "github:mihail-jekov/cordova-dicom",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "mihail-jekov/cordova-dicom",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "2b37258ff57bda7485c9d8adb4777e360c3ed813df10f9e757e36ad6de5bd249",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The Cordova manifest registers a DICOM parser. Its Java handler ignores the supplied values and always returns the same text. JavaScript shows alerts and passes the constant 12. These three files contain no image parsing, and there is no additional branch, tag or release.",
+        "url": "https://github.com/mihail-jekov/cordova-dicom/blob/b63c42ff7e63db747f25ee76d5282bc11b63afc1/src/android/ParseDicom.java"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at b63c42ff7e63db747f25ee76d5282bc11b63afc1. Repository creation time matches. A separate GitHub check at 2026-12-23T18:42:54+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/mihail-jekov/cordova-dicom/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "b3407998054ae012a7023544a0d776446a02892af7e6d27ca39747e2d75f7597",
+    "id": "github:momostarsky/wado-server",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "momostarsky/wado-server",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "73639d696789e54cb7994e7d24f6cda8eced0601ddef586ed3d0207a5be76ef9",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The WADO-RS entry point imports seven retrieval handlers for DICOM studies, series and instances. None is defined in the controller, which contains only greeting and echo handlers. These are the only two source files. No additional branch, tag or release supplies retrieval code.",
+        "url": "https://github.com/momostarsky/wado-server/blob/15261e9a6239ed5acdb07a7122aa5b79c60d517c/src/main.rs"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 15261e9a6239ed5acdb07a7122aa5b79c60d517c. Repository creation time matches. A separate GitHub check at 2026-12-23T18:44:53+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/momostarsky/wado-server/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "0f6539e418a59c3f3a1ca2fa21c6157b206867f99dd4a73aa6961b4a96b6cfa8",
+    "id": "github:munnu-hue/synthetic-medical-image-generation-gan",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Munnu-hue/Synthetic-Medical-Image-Generation-GAN",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "19efc0030028b28de33d9544b4cad3f759f0e80d1fd6636682414a4366ffb995",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The instructions direct users to run train.py for a GAN. The only Python file contains a single comment, and the project report is a one-byte newline. The external link is labeled as a demo video. No training code appears in the tree, another branch, a tag or a release.",
+        "url": "https://github.com/munnu-hue/synthetic-medical-image-generation-gan/blob/8096b708fe196a3de002e79c25ac88b43cb157b0/src/train.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 8096b708fe196a3de002e79c25ac88b43cb157b0. Repository creation time matches. A separate GitHub check at 2026-12-23T18:44:53+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/munnu-hue/synthetic-medical-image-generation-gan/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "cfebcc83bf7ba168cfe5c502d9b352daad53dcc4ffd7b21fc8a4800e9b4bee95",
+    "id": "github:nicholst/nma",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "nicholst/NMA",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "5f4d5cb771d141a310bd71f9f2e3e3314b118cba56898fbe899900e3e43c36ae",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README identifies this as the code repository for a neuroimaging meta-analysis project. The only other file, an 82-byte MATLAB script, is a single comment about SPM startup. It contains no function or executable statements. There is no alternate source link, branch, tag or release.",
+        "url": "https://github.com/nicholst/nma/blob/53544006e0bad4d37165e32b4de642eae513a89f/ibma_tbx/tbx_cfg_ibma.m"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 53544006e0bad4d37165e32b4de642eae513a89f. Repository creation time matches. A separate GitHub check at 2026-12-23T18:46:53+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/nicholst/nma/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "5c39422a233216a4cfa1a5ded17b1e8058645155f185e3f1a45d526c31310813",
+    "id": "github:nkyventidis/intraoral-radiograph-classifier",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "nkyventidis/intraoral-radiograph-classifier",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "46bccb9c649f64967dd94d861f0b657d9e3d522375c5ee90d79e5f85f8df46b9",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "All 15 commits on the only branch contain at most README.md and citation.bib. The README names intraoral_classifier.py and says the TensorFlow 2 port will be posted. That file is absent. Links lead to the article or DICOM documentation. There are no tags, releases or linked code distributions. Exclude the project for missing public implementation.",
+        "url": "https://github.com/nkyventidis/intraoral-radiograph-classifier/blob/c37fef9ccb180458ad2c0a3f153b759820231be0/README.md"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at c37fef9ccb180458ad2c0a3f153b759820231be0. Repository creation time matches. A separate GitHub check at 2026-12-23T18:25:01+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/nkyventidis/intraoral-radiograph-classifier/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "40c83848662f7aa2cdd49a4b855532bd91b37911be3ab0d750c9b84aa058715a",
+    "id": "github:nourskheta/image-captioning",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "nourskheta/image-captioning",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "d21aeced893278052bf559abd2acdd7ae848b2d30e495dd7d473a2440bdd5d13",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The catalog describes medical image caption generation. All five Python files and the README have the identical one-byte newline blob. There are no statements, model files or instructions and no alternate branch, tag or release.",
+        "url": "https://github.com/nourskheta/image-captioning/blob/6a9797f1dfb7408d77efa02e8c04095712688f3b/src/model.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 6a9797f1dfb7408d77efa02e8c04095712688f3b. Repository creation time matches. A separate GitHub check at 2026-12-23T18:46:53+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/nourskheta/image-captioning/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "dac92071fbfd18ce14a26927841f9e8fb46515b6582411c30ab714bd38b01a2d",
+    "id": "github:omar-geberi/oncoalign",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "omar-geberi/OncoAlign",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "aa54530bcc5854611c97ae6fefe1db5ad38c1fbe69af7959837aa89ec64901af",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The catalog describes CT motion correction. The home page only displays oncoalign.jpeg and the README references YOUR_IMAGE_URL.jpg. Neither image exists in the complete two-file tree. There is no correction algorithm or code link and no other branch, tag or release.",
+        "url": "https://github.com/omar-geberi/oncoalign/blob/fa451125678db77970b71183d3c9fffb94dbfca8/index.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at fa451125678db77970b71183d3c9fffb94dbfca8. Repository creation time matches. A separate GitHub check at 2026-12-23T18:26:43+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/omar-geberi/oncoalign/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "4fd57856ad42fc4f1a7e9fd428f5502f6cc70eb1ed43f4c71c759d94dceb5031",
+    "id": "github:omgangle/medical-imaging-segmentation",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "OMGAngle/Medical-Imaging-Segmentation",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "cc753c78d5fcd07c8f22640e0135d16b60d422619c5d9adc94b738c3ba514d58",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README describes test2.py for BraTS inference and NIfTI export. That file is missing. The sole Python file downloads weights from a user-supplied URL, and the sample URL is an example.com placeholder. The other files contain instructions and dependencies. No additional branch, tag or release.",
+        "url": "https://github.com/omgangle/medical-imaging-segmentation/blob/d6278e5877d193f9da79ca35c5f7ce8698d089c5/model2D/UNet2D_BraTs-master/download_weights.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at d6278e5877d193f9da79ca35c5f7ce8698d089c5. Repository creation time matches. A separate GitHub check at 2026-12-23T18:48:53+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/omgangle/medical-imaging-segmentation/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "763b4aadf644b435674d2bb933cf7096832fbbdfd9f3c5b3d7969067c77ba64f",
+    "id": "github:peppy42/endo",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "peppy42/endo",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "91d3cb34452b93b50bf9849808f73c874e4a86ca07d2a50e0f1dc1da19ddef2e",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The catalog advertises endoscopy images. The entire tree consists of one Read.me file containing a single newline. It supplies no images, data instructions or external link. This is the only branch, with no tags or releases.",
+        "url": "https://github.com/peppy42/endo/blob/e977853c5ba954c4999c20295419601feb300c0d/Read.me"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at e977853c5ba954c4999c20295419601feb300c0d. Repository creation time matches. A separate GitHub check at 2026-12-23T18:26:43+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/peppy42/endo/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "8bb93aea88001c0a0f0e307467993a2f2d359da8888892f6deb487c1fe01300d",
+    "id": "github:pieper/dicomparts",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "pieper/DICOMParts",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "b4695c0e3833c1b80ea3db266073c84419a756984664f433f0f212f0fadb893d",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The package initializer imports databases, indexers, loaders and adapters. Each of these four directories contains only a short README describing its intended role. Packaging files supply no DICOM routines or alternate implementation link. No other branch, tag or release.",
+        "url": "https://github.com/pieper/dicomparts/blob/3a0407283af64c9bbe4aaa0c22683b0944377c7f/DICOMParts/__init__.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 3a0407283af64c9bbe4aaa0c22683b0944377c7f. Repository creation time matches. A separate GitHub check at 2026-12-23T18:48:53+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/pieper/dicomparts/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "37f30a84966f0f7d4511c144c959ec3431ce68ac2095a5c28e6acceec3de8844",
+    "id": "github:pohlmanj/fmri",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "PohlmanJ/fMRI",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "71c2453abe50a39d8d0b302ff86f997231a50b25b8d8d480c472e90384a2cafb",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises distributed DICOM viewing in HTML5. The only other file is a 144-byte HTML template with a sample heading and paragraph. It has no viewer, script or external code link. No other branch, tag or release supplies the viewer.",
+        "url": "https://github.com/pohlmanj/fmri/blob/4145cb15b1cee5f1541d69e7a346a458f55c6ef2/index.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 4145cb15b1cee5f1541d69e7a346a458f55c6ef2. Repository creation time matches. A separate GitHub check at 2026-12-23T18:27:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/pohlmanj/fmri/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "53394105d8478a1519ff7a361238051eb3bb824060fe9d1e929d317e2eee145f",
+    "id": "github:radhuskch-sudo/radextra",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "radhuskch-sudo/radextra",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "5819050a075e73ef23bcfec33a672f787bc65f277f697daeee1714c7bea29ea1",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The radiology reporting page has an empty app container and requests app.js. The entire tree consists of this page and a stylesheet. The referenced script and all reporting logic are missing, with no additional branch, tag or release.",
+        "url": "https://github.com/radhuskch-sudo/radextra/blob/c5f0fbdf675e105190b60f318b0c307cf950d3e7/style.css"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at c5f0fbdf675e105190b60f318b0c307cf950d3e7. Repository creation time matches. A separate GitHub check at 2026-12-23T18:27:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/radhuskch-sudo/radextra/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "b771494c864b7560a27796b7067c277e01a8cc8260ec0cf8a61424f17111bf5a",
+    "id": "github:rajabbas/neuromind_ai-alzheimer-disease-risk-detection",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "RajAbbas/NeuroMind_AI-Alzheimer-Disease-Risk-Detection",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "e3d6fbc41a6dcf56973bbf45a7cdbbb9a497c6e99fb4b235edd6cf816cb2872d",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub resolves the Alzheimer project name to RajAbbas/Adobe-After-Effects with the same node ID and creation date. All four reachable commits on its sole branch contain only a README promoting video-editing software. No medical implementation, tags or releases were found. Exclude as unrelated. No external download was opened.",
+        "url": "https://github.com/rajabbas/adobe-after-effects/blob/c72746abb4b5cc0e4ff3b2019b4e497135dd2f49/README.md"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at c72746abb4b5cc0e4ff3b2019b4e497135dd2f49. Repository creation time matches. A separate GitHub check at 2026-12-23T18:26:30+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/rajabbas/adobe-after-effects/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "92307f06eb1275c1b2d0de002fcffc3c4d526651855e192ec381d6ac82043a75",
+    "id": "github:raji-man/dti-fa-md-mri",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "RAJI-MAN/DTI-FA-MD-MRI",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "6d47257b7d865868a9430afbda47fc14b64f95ac24f5be87ebae39defd6557f9",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Both README files describe fitting diffusion tensors and computing FA and MD maps. The only notebook has one cell that imports NumPy and prints a Jupyter status message. The tree contains no diffusion MRI processing code. No other branch, tag or release supplies it.",
+        "url": "https://github.com/raji-man/dti-fa-md-mri/blob/29dae176b20501e9401c1cebcf4d74218cc787c8/notebooks/01_dti_fa_md_mapping.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 29dae176b20501e9401c1cebcf4d74218cc787c8. Repository creation time matches. A separate GitHub check at 2026-12-23T18:52:53+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/raji-man/dti-fa-md-mri/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "f235558fe4c9360651142e3c767a289595e1e8a96ac28b40ad63456841a4a1da",
+    "id": "github:ronakss/brain-tumor-segmentation",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Ronakss/Brain-Tumor-Segmentation",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "b3387b5b121282f2a7abcfd163b3ae3cfa37bbcafd683c333fea652f5eceba33",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The brain tumor segmentation repository contains only a 219-byte Python file. It imports plotting and image libraries without reading any data or defining a segmentation operation. There is no model or external implementation link, additional branch, tag or release.",
+        "url": "https://github.com/ronakss/brain-tumor-segmentation/blob/b7a356d2e7c5e25b4060fcf5f1aa22a864dc8a57/.dist/BrainTumor.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at b7a356d2e7c5e25b4060fcf5f1aa22a864dc8a57. Repository creation time matches. A separate GitHub check at 2026-12-23T18:52:53+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ronakss/brain-tumor-segmentation/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "de1ce1b59698c6adb89c5b8b651c8c35f05bbccaeab2d4f1caaab7b4c885d9be",
+    "id": "github:rsyur/renvisio",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "RSYur/RenVisio",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "19e78f0694129f8e8dcbbcf61c69bdd2ae50b030eae9d2b991fc865c095f5c94",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises automated kidney segmentation and CKD staging. Of 35 inspected files, 26 are empty, six share a main function that only passes and two notebooks contain empty cells. The remaining file is the README. The extra project layout document contains no code. No other branch, tag or release.",
+        "url": "https://github.com/rsyur/renvisio/blob/2e05b73271a6360270837cfd74a1d4f3c4c4abe4/notebooks/model_analysis.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 2e05b73271a6360270837cfd74a1d4f3c4c4abe4. Repository creation time matches. A separate GitHub check at 2026-12-23T18:52:53+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/rsyur/renvisio/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "ffbe9d086cf3c4f123384b2fe2d06c1c51fed8530bc890cf7e43e297c69b8f8b",
+    "id": "github:saberprc/isointense_infant_brain_tissue_segmentation",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "SaberPRC/Isointense_Infant_Brain_Tissue_Segmentation",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "0a9e90400dfc5f16b224b073adf9a3a1665a88f4c9a0d108eac55756ba8e249c",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README says compiled code and a pretrained model are included. The two Python files contain only TODO descriptions. The complete eight-file tree includes three media assets but no executable, archive or model checkpoint. There is no alternate branch, tag or release.",
+        "url": "https://github.com/saberprc/isointense_infant_brain_tissue_segmentation/blob/7407e53307788650a00d9bad7f88ba917935b8d9/M2ASN/MMASN.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 7407e53307788650a00d9bad7f88ba917935b8d9. Repository creation time matches. A separate GitHub check at 2026-12-23T18:52:53+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/saberprc/isointense_infant_brain_tissue_segmentation/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "b4d14a0d3ac1da0ddba6c911cef623329aebe043f38301c0fc56362f59b562bc",
+    "id": "github:sambuddinc/streamlit-frontends",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "sambuddinc/streamlit-frontends",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "e232a7bdcbdd6068f041321fed8bd21e2b07e1359e72e0ecfb1a6c5902b3e031",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The only app file imports streamlit and calls three heading methods on an undefined st alias. It promises an upload interface but defines no uploader, measurement logic or examples. The sole other file is a one-line README. No additional branch, tag or release.",
+        "url": "https://github.com/sambuddinc/streamlit-frontends/blob/1777cee6195d13d447aa59df4dd7f3231f5d0762/fetal-ultrasound-metrics/app.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 1777cee6195d13d447aa59df4dd7f3231f5d0762. Repository creation time matches. A separate GitHub check at 2026-12-23T18:53:50+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/sambuddinc/streamlit-frontends/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "69565606a25c22adaaad94af2c0c64e4509dc45894e5fbf3bc6b9f42cec8e685",
+    "id": "github:saritha191/ai-embedded-tumor-detection-framework",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "SARITHA191/AI-EMBEDDED-TUMOR-DETECTION-FRAMEWORK",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "24fd598e674a1b5ddb3291e691f1b12108cb29574427f8bddf4928948dad523c",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The catalog describes automatic tumor detection. The four HTML templates explicitly label the upload and scan display as simulations. Their prediction.js, validation.js and dashboard.js files are absent. There is no model or inference code, additional branch, tag or release. The fixed 85% risk occurs in a disclosed simulation. The upload screen and results view expressly label the scan as simulated or mocked. The output is not evidence of validated inference.",
+        "url": "https://github.com/saritha191/ai-embedded-tumor-detection-framework/blob/7fc640bc997f29af9b1d4bc2add3d503217b66f2/prediction_view.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 7fc640bc997f29af9b1d4bc2add3d503217b66f2. Repository creation time matches. A separate GitHub check at 2026-12-23T18:28:52+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/saritha191/ai-embedded-tumor-detection-framework/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "72362e419c124fdaec0735726aa333b4c033299f758870e7a014c08f17e7dafc",
+    "id": "github:scikit-brain/scikit-brain-segmentation",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "scikit-brain/scikit-brain-segmentation",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "b5e41d37a9445e4ee97655924eb36b7d632fb9d52549e56008bbbc40903c9965",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises brain mapping segmentation tools. The package and test initializers are identical and contain license text and a Python compatibility import only. The remaining files are version, license and ignore metadata. No segmentation routine, other branch, tag or release is present.",
+        "url": "https://github.com/scikit-brain/scikit-brain-segmentation/blob/947218ecc0810456f661df70c8969714606ecd09/skbrain-segmentation/__init__.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 947218ecc0810456f661df70c8969714606ecd09. Repository creation time matches. A separate GitHub check at 2026-12-23T18:55:49+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/scikit-brain/scikit-brain-segmentation/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "adf4730a60d696dc3a9b8acd23c87baecf6fb3ad32745f16a12f10029e977eec",
+    "id": "github:shiav321/dry-eye-disease-prediction",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "shiav321/Dry-Eye-Disease-Prediction",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "a6149348608afa9b13cf32fcc9d2b3756d49d44ec8444d609e3a5ea1e4a6ff98",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README reports 92.6% dry eye accuracy and lists a training notebook and ded_model.h5. Both are absent. The apparent source, hand.py.html, is a saved GitHub page for an unrelated gesture-recognition project. Remaining workflows only handle site building and provenance. No additional branch, tag or release.",
+        "url": "https://github.com/shiav321/dry-eye-disease-prediction/blob/1a421c319baa5db4d078ad92d8de31946981a149/index.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 1a421c319baa5db4d078ad92d8de31946981a149. Repository creation time matches. A separate GitHub check at 2026-12-23T18:55:49+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/shiav321/dry-eye-disease-prediction/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "80dea5d6fc2467c6c134de7bc311a367136d4d43ae96d347f38f7ab9b13332b1",
+    "id": "github:shreyacharabuddla15/medical-image-classification-cnn",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "shreyacharabuddla15/medical-image-classification-cnn",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "0214cf97c1ffb795cdb53c023e4da2941d35ce4fd488c61fb673c5ad5f59878a",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README lists a saved CNN and an inference script but marks the sample metrics as placeholders. The specified notebook is zero bytes. The only Python file has two comments requesting an implementation. The four-file tree contains no model, and no additional branch, tag or release supplies it.",
+        "url": "https://github.com/shreyacharabuddla15/medical-image-classification-cnn/blob/5d82560a606e2786a50769bb95db426316dada55/medical-image-classification-cnn/notebooks/cnn_medical_image_classification.ipynb"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 5d82560a606e2786a50769bb95db426316dada55. Repository creation time matches. A separate GitHub check at 2026-12-23T18:55:49+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/shreyacharabuddla15/medical-image-classification-cnn/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "13941ec0d4a7d3eeffb08c287e5f526f04543a8979d09110911c1bfa3bc355a1",
+    "id": "github:shruthiiraju/mediscannarweb",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "shruthiiraju/MediScannARWeb",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "16821c4776da4c795f2a51b3cfba8586caa9f82c160290336062b74666c9b0e9",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The portal advertises DICOM uploads and QR generation. The upload form posts to multiple-files-upload, and the success page expects a qrcode template value. The tree supplies HTML, styles and media, with no upload handler, QR generator or converter. No other branch, tag or release.",
+        "url": "https://github.com/shruthiiraju/mediscannarweb/blob/ab38f6e1ce158b6fc4f25e10b56c8861b12ecfd1/homepage.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at ab38f6e1ce158b6fc4f25e10b56c8861b12ecfd1. Repository creation time matches. A separate GitHub check at 2026-12-23T18:55:49+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/shruthiiraju/mediscannarweb/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "ae56c2c04ad2f5895c8db06ca52f3dec15d7f2613f349b8dc7716b0cc0fd569e",
+    "id": "github:smartinternz02/si-guidedproject-336550-1665724187",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "smartinternz02/SI-GuidedProject-336550-1665724187",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "f81a1fb3d53971647447e19ca20f6b878d3e9d57ef333b27d3576789acf51412",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The project advertises diabetic retinopathy detection. Its upload form posts to /result and displays a prediction template variable. All seven files are HTML or CSS. There is no handler for that endpoint, Watson integration or classification code. One branch and no tags or releases.",
+        "url": "https://github.com/smartinternz02/si-guidedproject-336550-1665724187/blob/6f0b1dcfad8e5fd0dd3ddf289d5de1ce4bf0278e/prediction.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 6f0b1dcfad8e5fd0dd3ddf289d5de1ce4bf0278e. Repository creation time matches. A separate GitHub check at 2026-12-23T18:30:20+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/smartinternz02/si-guidedproject-336550-1665724187/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "4ec48bb30556ac622d35627601e9988610550a54c8b9e75ec0008f5a1e09dca7",
+    "id": "github:testajr/teste",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "testajr/TESTE",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "2becb1a7c425c6ade09fbf7d63b36680a45b0f0dabda12153a5563e78a7d4bfd",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The catalog describes a DICOM viewer. The only populated page is titled Robotica pratica, and both JavaScript files and the stylesheet each contain one newline. The secondary page is empty. None of the six files supplies a viewer or a code link. One branch and no tags or releases.",
+        "url": "https://github.com/testajr/teste/blob/0d35437384435a3ec156f85ee7f7e30d9f667709/public_html/scripts/fixaMenu.js"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 0d35437384435a3ec156f85ee7f7e30d9f667709. Repository creation time matches. A separate GitHub check at 2026-12-23T18:59:51+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/testajr/teste/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "4788b5798ddb285b1254e96cd3abbb36d8d4e9f00a110edb6030dddd3a45c260",
+    "id": "github:thatipamulaabhiram/multi-cancer-classification-deep-learning",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ThatipamulaAbhiram/multi-cancer-classification-deep-learning",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "1fd17079e2c6176e44f37c150d61ba3a00d443877a64fadeb4b0c3db50726db2",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises CNN-based multi-cancer classification. All four named Python modules contain only status messages. Their functions perform no data preparation, model training, prediction or evaluation. The remaining files are documentation and package requirements, license and ignore rules. No other branch, tag or release.",
+        "url": "https://github.com/thatipamulaabhiram/multi-cancer-classification-deep-learning/blob/9d81d85459cd5cf7ef4f64862ede89acfc95b16e/src/evaluate.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 9d81d85459cd5cf7ef4f64862ede89acfc95b16e. Repository creation time matches. A separate GitHub check at 2026-12-23T18:59:51+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/thatipamulaabhiram/multi-cancer-classification-deep-learning/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "53fccf52c8f293566c933fabe1e446b7f9372e199e50fc64b9892ce89728f067",
+    "id": "github:ttamizharasi/braintumor-detection--projectworkphase-i",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ttamizharasi/BrainTumor-Detection--ProjectWorkPhase-I",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "86c3c559ee6d86c0013f840a44eff69f4999b91d2b4f103e7e411711bf107951",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The MRI tumor detection README labels its 96.7% accuracy as customizable and points to placeholder hand-gesture screenshots. The only code file is a 121-byte My Project page. No GAN, MRI analysis or evaluation routine is present. One branch and no tags or releases.",
+        "url": "https://github.com/ttamizharasi/braintumor-detection--projectworkphase-i/blob/f6accfdb6c70afb26cdd524cb97a55ce53bda0c8/code/index.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at f6accfdb6c70afb26cdd524cb97a55ce53bda0c8. Repository creation time matches. A separate GitHub check at 2026-12-23T18:59:51+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ttamizharasi/braintumor-detection--projectworkphase-i/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "33c607f2e8cf490b8fca9371549c0990e90571a1b853fdacf39938f521a8c721",
+    "id": "github:ttamizharasi/braintumor-detection-projectworkphase-i",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "ttamizharasi/BrainTumor-Detection-ProjectWorkPhase-I",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "af298d71091259d04b7b2ae62be0980e9654da76da868983ff8597350511ffd1",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README reports 96.5% brain tumor detection accuracy. The code directory contains only the same 121-byte My Project page as the sibling phase-one repository. The image list contains only a heading. There is no training or evaluation script, additional branch, tag or release.",
+        "url": "https://github.com/ttamizharasi/braintumor-detection-projectworkphase-i/blob/fc352df3e3adb3b1de5acb8c44d7a53e9782c7f8/code/index.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at fc352df3e3adb3b1de5acb8c44d7a53e9782c7f8. Repository creation time matches. A separate GitHub check at 2026-12-23T18:59:51+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/ttamizharasi/braintumor-detection-projectworkphase-i/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "67d06beced4a976c72ff5da0d938345269c2f50e8b2b68df16b77a80a4b2357b",
+    "id": "github:venkateshroshan/medical_image_segmentation_vision_transformers",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "VenkateshRoshan/Medical_Image_Segmentation_Vision_Transformers",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "7bc62d71f2db941836dcf2e281f24716c7e132385709ef6039553e8f26d6641d",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README describes vision-transformer brain tumor segmentation. The model, trainer, utilities, Dockerfile, requirements and mlruns files are all zero bytes. The only notebook contains one cell with four imports and no image processing. No second branch, tag or release supplies the implementation.",
+        "url": "https://github.com/venkateshroshan/medical_image_segmentation_vision_transformers/blob/f989895b32c5217febb9170e688e81ec20f4fa8e/src/model.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at f989895b32c5217febb9170e688e81ec20f4fa8e. Repository creation time matches. A separate GitHub check at 2026-12-23T19:01:51+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/venkateshroshan/medical_image_segmentation_vision_transformers/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "9739665cc5d464d5bdab538cd79e62d3cadd5c5dd070002a5acb76491811f8cc",
+    "id": "github:withery4/medical-image-analysis-toolkit",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "Withery4/Medical-Image-Analysis-Toolkit",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "e97428eaae66e8bd6519490f544435a8aff7b01da5eab11eed39d6c0ccd7c693",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README advertises deep learning for MRI and CT segmentation. All 243 nonblank lines in src/main.py are comments. The package initializer, test and requirements files are empty. The activity log provides no model or source link. No other branch, tag or release supplies implementation code.",
+        "url": "https://github.com/withery4/medical-image-analysis-toolkit/blob/e445c7dc43c5f88f56f57d835028c9ed5b67bbb8/src/main.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at e445c7dc43c5f88f56f57d835028c9ed5b67bbb8. Repository creation time matches. A separate GitHub check at 2026-12-23T19:01:51+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/withery4/medical-image-analysis-toolkit/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "6f66e939a8e5eb3ffabaf4791325ccb04af4fae1d8f2fbc3547cb5a0543e3657",
+    "id": "github:yashgoyal06/skin-lesions-diagnosis",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "YashGoyal06/SKIN-LESIONS-DIAGNOSIS",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "f3bc16f1aef5362a2e3622bf3460d4ec1bba5a8612b28b6820ea5853c3269246",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The home page advertises high-accuracy skin lesion analysis. The patient-details button points to a placeholder form path ending in yourform. Neither the static page nor the title-only README contains image input, model code or an analysis endpoint. No additional branch, tag or release.",
+        "url": "https://github.com/yashgoyal06/skin-lesions-diagnosis/blob/fec12c1ac91412d12ba5cdfd6dcc0883a60f41c5/main.html"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at fec12c1ac91412d12ba5cdfd6dcc0883a60f41c5. Repository creation time matches. A separate GitHub check at 2026-12-23T18:33:28+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/yashgoyal06/skin-lesions-diagnosis/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "1e1ab6193abebf0ab6da83f0a66a4d313303e2096097d5017e2276299872b668",
+    "id": "github:yushanzhang111/my-first-software",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "YushanZhang111/my-first-software",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "41df26ed8a749c4bf181f06e3c4a1bb709f5c4e5028b6e03f1be599149d5e0f0",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README describes an AI-assisted 3D mask editor. All four Windows scripts start software from local directories. They reference miceye.py and simpleITK-Snap.py, which are absent. The remaining files are notes, license and ignore rules. No other branch, tag or release supplies an editor.",
+        "url": "https://github.com/yushanzhang111/my-first-software/blob/c0f84e2fe2b7bb932d126b574f15573cf2844937/%E5%90%AF%E5%8A%A8-MicEye-3D%E6%A0%87%E6%B3%A8.cmd"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at c0f84e2fe2b7bb932d126b574f15573cf2844937. Repository creation time matches. A separate GitHub check at 2026-12-23T18:35:21+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/yushanzhang111/my-first-software/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "4ba0ec9472951af61458663088722b6e753391e55217f0e9d1a0914f5aacd66a",
+    "id": "github:zhul498/skin_lesion_detector",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "zhul498/skin_lesion_detector",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "81fafe2a531d555c3e585aad7e909770a23883d3a193c50e433bfaa44e3a0802",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README names a skin lesion detector but provides only filler text. The sole Python file prints a fixed joke. The backend dependency list supplies no image input, model or prediction logic. There are no other branches, tags or releases.",
+        "url": "https://github.com/zhul498/skin_lesion_detector/blob/9393bf01b67e78b21b16748c21acf5033ab779ff/backend/app.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at 9393bf01b67e78b21b16748c21acf5033ab779ff. Repository creation time matches. A separate GitHub check at 2026-12-23T19:03:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/zhul498/skin_lesion_detector/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "67b4c85c0721c197b8b4614a7db8afc899db3d24719c35afa5075119b50fd15c",
+    "id": "github:zjiang0529/pydicom2nii",
+    "kind": "github",
+    "date": "2026-12-23",
+    "title": "zjiang0529/pydicom2nii",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "91fd165f840141a56b0b351ce27ec35767d802bc349862dd944a8bcda9e07182",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The README describes DICOM to NIfTI conversion. The sole package file only sets a Boolean and the test asserts its type and value. The package configuration and workflows still use the hapy_pypi template. No alternate branch, tag or release supplies a converter.",
+        "url": "https://github.com/zjiang0529/pydicom2nii/blob/bac16404363e022173bd025cb607ada9659c4d74/hapy_pypi/__init__.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at bac16404363e022173bd025cb607ada9659c4d74. Repository creation time matches. A separate GitHub check at 2026-12-23T19:03:35+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/zjiang0529/pydicom2nii/releases"
+      }
+    ]
   }
 ]
