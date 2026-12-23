@@ -75,6 +75,25 @@ class IntakeTest(unittest.TestCase):
         ):
             intake.inspect(dict(name='u/repo', public=True), None)
 
+    def test_only_negative_projects_need_a_fresh_identity_match(self):
+        batch = [
+            dict(name='u/negative', nodeId='1'),
+            dict(name='u/positive', nodeId='2'),
+            dict(name='u/linked', nodeId='3'),
+        ]
+        incoming = {r['name']: {} for r in batch[:2]}
+        tree = dict(complete=True)
+        results = [
+            (record['name'], (tree, dict(found=record['name'] == 'u/positive'), None)) for record in batch
+        ]
+        with patch.object(intake, 'inspect', side_effect=lambda r, _: results[batch.index(r)]), patch.object(
+            intake, 'lookup', return_value={'u/negative': dict(nodeId='changed')}
+        ) as lookup, patch.object(intake.rules, 'result_for', return_value=dict(state='partial')) as result:
+            output = intake.review_batch(batch, incoming, None, 2)
+        self.assertEqual(set(output), {r['name'] for r in batch})
+        lookup.assert_called_once_with(['u/negative'])
+        self.assertTrue(all(call.args[-1] is None for call in result.call_args_list))
+
     def test_incomplete_batch_never_overwrites_receipt(self):
         with TemporaryDirectory() as tmp:
             data = Path(tmp)

@@ -177,6 +177,13 @@ export async function adjudicate(
     new Set(priorities.filter((r) => r.outcome === "review").map((r) => r.id)),
     "Follow-up coverage mismatch",
   );
+  const finals = prioritySchema.parse(await read("priority-final.json"));
+  assert.deepEqual(
+    new Set(finals.map((r) => r.id)),
+    new Set(followups.filter((r) => r.outcome === "review").map((r) => r.id)),
+    "Latest priority coverage mismatch",
+  );
+  const last = new Map(finals.map((r) => [r.id, r]));
   const later = new Map(followups.map((r) => [r.id, r]));
   const confirmed = z.record(z.string(), emptyProof).parse(await read("confirmed-empty.json"));
   const observations: Observations = (await read("codechecks.json")).repositories;
@@ -186,6 +193,7 @@ export async function adjudicate(
   const registry = new Map(evidence.ledger.map((v) => [v.id, v]));
   const previous = new Map(old.map((v) => [v.id, v]));
   const priority = new Map<string, PriorityNote>();
+  const latest = new Map<string, PriorityNote>();
   const followup = new Map<string, PriorityNote>();
   function remove(record: Exclusion) {
     if (evidence.removed.some((r) => r.id === record.id)) return;
@@ -227,15 +235,17 @@ export async function adjudicate(
       evidence.reviews.set(saved.id, { ...previousReview, identityChanged: true });
     }
   }
-  for (const r of [...priorities, ...followups]) {
-    const subsequent = later.get(r.id);
+  for (const r of [...priorities, ...followups, ...finals]) {
+    const target = last.get(r.id) === r ? latest : later.get(r.id) === r ? followup : priority;
+    const subsequent =
+      target === priority ? later.get(r.id) : target === followup ? last.get(r.id) : undefined;
     if (subsequent && r !== subsequent) {
       assert.ok(
         subsequent.fingerprint === r.fingerprint && subsequent.reviewed >= r.reviewed,
         "Mismatched follow-up version",
       );
       const { id, fingerprint: _, grounds: __, ...initial } = r;
-      priority.set(id, initial);
+      target.set(id, initial);
       continue;
     }
     const { id, fingerprint: expected, grounds, outcome, ...info } = r;
@@ -268,18 +278,18 @@ export async function adjudicate(
       });
     }
     const status = registry.has(id) ? "removed" : same ? outcome : "changed";
-    (subsequent ? followup : priority).set(id, { ...info, outcome: status });
+    target.set(id, { ...info, outcome: status });
     if (evidence.deep.has(id)) evidence.outcomes.set(id, status);
   }
   for (const r of registry.values())
     if (r.reviewSha)
       assert.equal(
-        (followup.get(r.id) ?? priority.get(r.id))?.outcome,
+        (latest.get(r.id) ?? followup.get(r.id) ?? priority.get(r.id))?.outcome,
         "removed",
         "Unlinked manual exclusion",
       );
   evidence.ledger = ledgerSchema.parse([...registry.values()]);
-  return { priority, followup };
+  return { priority, followup, latest };
 }
 
 export async function repositoryPublication(

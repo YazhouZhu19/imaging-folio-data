@@ -99,6 +99,7 @@ markers = (
     'vite + react',
 )
 MAX_RAW = 12 * 1024 * 1024
+MAX_INFLATED_SOURCE = 24 * 1024 * 1024
 
 
 def utc():
@@ -165,7 +166,10 @@ def role(path):
     if BUILD.search(path) or SETUP.search(path):
         return 'support'
     if source(path):
-        return 'support' if AUX.search(path) else 'source'
+        # A Java/Kotlin package prefix is often part of an Android application.
+        # Keep real example directories and test source sets separate.
+        context = re.sub(r'(?i)(^|/)((?:com|org)/)example/', r'\1\2', path) if suffix(path) in ('java', 'kt') else path
+        return 'support' if AUX.search(context) else 'source'
     if suffix(path) in DOC or base in (
         'readme',
         'license',
@@ -405,9 +409,7 @@ def inspect_zip(body):
     """Only read bounded, regular source members in memory, never unpack the archive."""
     try:
         with zipfile.ZipFile(io.BytesIO(body)) as z:
-            if len(z.infolist()) > 10000:
-                return 'unreadable', 'Large archive directory'
-            seen = 0
+            seen = inflated = 0
             for member in z.infolist():
                 name = member.filename
                 if (
@@ -415,13 +417,15 @@ def inspect_zip(body):
                     or member.compress_size == 0
                     or member.file_size > 100 * member.compress_size
                     or role(name) != 'source'
+                    or PRIVATE.search(name)
                     or member.flag_bits & 1
                     or member.external_attr >> 28 == 10
                     or member.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
                 ):
                     continue
-                if seen >= 16:
-                    break
+                inflated += member.file_size
+                if inflated > MAX_INFLATED_SOURCE:
+                    return 'unreadable', 'Archive exceeds safe source expansion size'
                 with z.open(member) as stream:
                     raw = stream.read(1000001)
                 if len(raw) != member.file_size:
@@ -576,11 +580,17 @@ def inspect_blob(path, body):
 PRIVATE = re.compile(
     r'(^|/)(?:\.env|\.git(?:/|$)|id_rsa|\.npmrc|\.netrc|credentials?\.|secrets?\.|\.ssh/)', re.I
 )
+SCRIPT_NAME = re.compile(
+    r'(?i)(?:^|/)(?:main|train|run|setup|launch|classify|predict|infer|evaluate|test|build|'
+    r'predictor|preprocess|convert|segment|install|start|analy[sz]e|pipeline|script)(?:[-_][\w-]+)?$'
+)
+IMAGE_NAME = re.compile(r'(?i)(?:^|/)(?:DICOMDIR|(?:IM|IMG|DCM|I|Z)?[-_]?\d+|[a-f\d]{24,})$')
 
 
 def candidates(row):
     if len(row['sizes']) != len(row['files']):
         raise ValueError('Missing object size')
+    executables = set(row.get('executables', []))
     items = sorted(
         [
             (p, k, n)
@@ -588,7 +598,12 @@ def candidates(row):
             if (
                 source(p)
                 or role(p) in ('document', 'support')
-                or (not suffix(p) and not PurePosixPath(p).name.startswith('.') and 0 < n < MAX_RAW)
+                or (
+                    not suffix(p)
+                    and not PurePosixPath(p).name.startswith('.')
+                    and not IMAGE_NAME.search(p)
+                    and (p in executables or SCRIPT_NAME.search(p) or 0 < n <= MAX_RAW)
+                )
                 or suffix(p) in ('htm', 'html', 'wdl', 'cwl', 'awk', 'nf', 'rake', 'smk')
                 or (
                     suffix(p) in ('yml', 'yaml', 'json', 'toml', 'xml', 'ini', 'cfg')
@@ -613,58 +628,64 @@ def candidates(row):
     ]
     if items:
         return items
-    # Some public trees only contain vendored dependencies or a data descriptor.
-    # Verify their contents separately without crediting dependencies to the project.
+    # A dependency-only or data-only tree is inconclusive. Look for project
+    # descriptors without pulling entire package trees or unnamed scan data.
     return sorted(
         [
             (p, k, n)
             for (p, k), n in zip(row['files'], row['sizes'])
             if not PRIVATE.search(p)
+            and role(p) != 'dependency'
             and (
-                source(p)
-                or suffix(p) in DOC | CONFIG | {'spec', 'gii', 'nix', 'rtf', 'bib', 'ebuild', 'vi'}
-                or PurePosixPath(p).name.lower() == 'read.me'
-                or (not suffix(p) and not PurePosixPath(p).name.startswith('.'))
+                suffix(p) in DOC | {'spec', 'nix', 'rtf', 'bib', 'ebuild', 'vi'}
+                or PurePosixPath(p).name.lower() in ('read.me', 'dataset_description.json', 'manifest.json')
             )
         ],
         key=rank,
-    )[:6]
+    )
 
 
-def inspect_tree(row, reader, prior=(), max_reads=10):
+def inspect_tree(row, reader, prior=()):
+    """Read eligible objects until direct logic is verified, or exhaust every candidate.
+
+    A failed request never counts as implementation evidence. Equal Git objects
+    in the same language and role can reuse an analysis, retaining every path.
+    """
     slug = row.get('canonical') or row['name']
     head = row['head']
     items = candidates(row)
     done = {(x['path'], x['oid']): x for x in prior if not x.get('error')}
-    lookups = 0
+    analyses = {}
     found = False
-    failures = 0
     for path, ident, size in items:
         if (path, ident) in done:
             found |= done[path, ident]['kind'] == 'logic' and role(path) not in ('support', 'dependency')
             if found:
                 break
             continue
-        if lookups >= max_reads:
-            break
+        path_role = role(path)
+        key = ident, path_role, suffix(path)
+        # Non-source paths can imply an embedded language (e.g. train.py.txt).
+        reusable = path_role == 'source'
+        if reusable and key in analyses:
+            done[path, ident] = dict(analyses[key], path=path)
+            continue
         body, error = reader.fetch(slug, head, path, ident, size)
-        note = dict(path=path, oid=ident, bytes=size, role=role(path))
+        note = dict(path=path, oid=ident, bytes=size, role=path_role)
         if error:
             note.update(kind='missing', error=error)
-            failures += 1
         else:
-            lookups += 1
             category, info = inspect_zip(body) if suffix(path) in ('zip', 'whl') else inspect_blob(path, body)
             note.update(kind=category, info=info, bytes=len(body), sha256=hashlib.sha256(body).hexdigest())
+            if reusable:
+                analyses[key] = note
             if category == 'logic':
-                if role(path) in ('support', 'dependency'):
+                if path_role in ('support', 'dependency'):
                     note['info'] = 'Support or dependency code only, ' + info
                 else:
                     found = True
         done[path, ident] = note
         if found:
-            break
-        if failures >= 8 or len(done) >= max(24, max_reads * 2):
             break
     return dict(
         name=row['name'],

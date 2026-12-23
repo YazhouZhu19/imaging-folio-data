@@ -1,0 +1,546 @@
+[
+  {
+    "id": "doi:10.1186/s13014-026-02918-6",
+    "outcome": "review",
+    "summary": "Figures 6 and 7 still contain the same plot. The numeric abdomen results can be compared independently.",
+    "evidence": "Both publisher PNG files have the same SHA-256 digest. The PMC copies repeat the plot too. Figure 6 is supposed to show the abdomen regression but contains the RMSE chart. The original Table A5 supplement lists 23 protocols with 11 inserts each.",
+    "reproduction": "The 23 printed R² values span 0.9987–0.9996, as stated in the paper. Comparing standard 506c-FBCTp and 506c-IGRT abdomen measurements insert by insert gives a mean absolute difference of 1.36 HU and a maximum of 2.5 HU. The previous RMSE check also agreed with the rounded R² values.",
+    "result": "Keep under review for a corrected Figure 6. Comparing the published measurements cannot recover the missing regression or validate the original scans.",
+    "links": [
+      {
+        "label": "Figure 6 at Springer",
+        "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13014-026-02918-6/MediaObjects/13014_2026_2918_Fig6_HTML.png"
+      },
+      {
+        "label": "Figure 7 at Springer",
+        "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13014-026-02918-6/MediaObjects/13014_2026_2918_Fig7_HTML.png"
+      },
+      {
+        "label": "Article and captions",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13835745/"
+      },
+      {
+        "label": "Table A5",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13835745.1/13014_2026_2918_MOESM2_ESM.docx"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "365c385258ae90d9e1e28b9eeb7aac5e9b3997aa1688bc10234f289f8a9a2b4e",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "doi:10.1371/journal.pone.0350720",
+    "outcome": "review",
+    "summary": "The LENS results strongly favor a swapped Small/Base label. The public commit history still lacks model code.",
+    "evidence": "The README at 341654e reports maintenance for an import problem. All nine commits returned for the default branch contain only a license, README or requirements file. No release was listed. This check covers the visible history and cannot rule out an earlier distribution elsewhere.",
+    "reproduction": "Testing all six panel orders against Table 5 gives 35 of 36 matches for Tiny, Base, Small. The caption order gives 12, and the best other order gives 13. From the three matrices, macro-F1 is 68.09%, 79.63% and 77.47%. The corresponding Matthews coefficients are 0.542, 0.644 and 0.621, inside the Table 4 intervals. Base accuracy is 85.00% versus 85.5% reported.",
+    "result": "Keep under review for corrected panel labels, predictions and runnable model files. The bootstrap means cannot be independently regenerated.",
+    "links": [
+      {
+        "label": "Figure 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13533427/figure/pone.0350720.g005/"
+      },
+      {
+        "label": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13533427/#pone.0350720.t004"
+      },
+      {
+        "label": "Table 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13533427/#pone.0350720.t005"
+      },
+      {
+        "label": "Repository tree",
+        "url": "https://github.com/hoangducquy93/LENS/tree/341654eac3b08edf109661ce533194ed34cb2408"
+      },
+      {
+        "label": "VinDr-Mammo access",
+        "url": "https://physionet.org/content/vindr-mammo/1.0.0/"
+      },
+      {
+        "label": "Maintenance note",
+        "url": "https://raw.githubusercontent.com/hoangducquy93/LENS/341654eac3b08edf109661ce533194ed34cb2408/README.md"
+      },
+      {
+        "label": "Commit history",
+        "url": "https://github.com/hoangducquy93/LENS/commits"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "595c5091e9ddc0026da8929e95643fc29e6a4118dbf9b1cd687c8a9cc0fa40b8",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "doi:10.1371/journal.pone.0353628",
+    "outcome": "review",
+    "summary": "Seventeen BUSI source images have multiple masks. The reported performance is consistent with counting masks.",
+    "evidence": "The public ZIP directory maps all 798 masks to 780 image names. There are 763 images with one mask, 16 with two and one with three. This exactly accounts for the 18 additional feature records. The directory alone cannot establish which samples were assigned to each fold.",
+    "reproduction": "Figure 8 gives 759/798 correct predictions, or 95.11%. If each row corresponds to one mask and one existing prediction is kept per image, dropping 18 rows leaves between 741 and 759 correct out of 780, or 95.00% to 97.31%. This is a bound under that assumption, not a measured image-level score.",
+    "result": "Keep under review for image-to-fold assignments and an image-level evaluation. Multiple masks per image do not establish leakage or manipulation.",
+    "links": [
+      {
+        "label": "Article and feature counts",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13585275/"
+      },
+      {
+        "label": "Figure 8",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13585275/figure/pone.0353628.g008/"
+      },
+      {
+        "label": "Figure 11",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13585275/figure/pone.0353628.g011/"
+      },
+      {
+        "label": "Public BUSI archive",
+        "url": "https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset"
+      },
+      {
+        "label": "Dataset publication",
+        "url": "https://doi.org/10.1016/j.dib.2019.104863"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "a80be022fc026642593a582e7e12bc27631a6df78eceb1cd704ae41c0ea93a32",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "doi:10.1371/journal.pone.0362862",
+    "outcome": "review",
+    "summary": "Both ADNI comparisons favor adding health records under every feasible pairing of the printed image counts.",
+    "evidence": "Figures 8 and 9 cover 800 test scans each. The matrices give gains of 29 and 48 correct predictions, or 3.625 and 6.00 percentage points versus 3.13 and 5.50 in the tables. The study describes 4,000 images from 780 people without a subject-to-split manifest.",
+    "reproduction": "Assuming identical test images in each pair, I enumerated the possible overlap of correct predictions within each class. The 3D comparison permits 61–189 discordant pairs and the 2D comparison 62–262. The largest exact two-sided McNemar p-values are 0.0414 and 0.00361 under independence of image pairs.",
+    "result": "Keep under review. Repeated scans can violate independence. The bounds cannot establish patient-level significance, correct the reported effect sizes or rule out split leakage.",
+    "links": [
+      {
+        "label": "Cohort and methods",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13777087/"
+      },
+      {
+        "label": "3D confusion matrices",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13777087/figure/pone.0362862.g008/"
+      },
+      {
+        "label": "2D confusion matrices",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13777087/figure/pone.0362862.g009/"
+      },
+      {
+        "label": "ADNI data access",
+        "url": "https://adni.loni.usc.edu/data-samples/access-data/"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "076f5fa2739a6fe681c3eddfd4ef6b825bf18902b7335e6a9eea7ae8de42f2c2",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "doi:10.3389/fonc.2026.1843939",
+    "outcome": "review",
+    "summary": "The same operative field appears under two descriptions. Reanalysis confirms the match away from the panel edges.",
+    "evidence": "Figure 3A is labeled as bilateral cysts during exploration and Figure 4C as the excised right adnexa. The photographs come from a single case. I compared their central regions with the adjacent left-adnexa panel 4B as a control.",
+    "reproduction": "After resizing each selected region to 256 × 256 and excluding 32 pixels along every edge, channel correlations for 3A versus 4C are 0.9960, 0.9984 and 0.9974. Grayscale gradient magnitude correlates at 0.9780 for the pair and −0.0159 for 3A versus 4B.",
+    "result": "Keep under review for corrected captions and original photographs. The same-case match supports an image-labeling concern. The available material cannot establish intent or an invented clinical outcome.",
+    "links": [
+      {
+        "label": "Case description",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627052/"
+      },
+      {
+        "label": "Figure 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627052/figure/f3/"
+      },
+      {
+        "label": "Figure 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627052/figure/f4/"
+      },
+      {
+        "label": "Publisher",
+        "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1843939/full"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "65ec02182a250dc2d4c237c01978ef85e12ca9df85c2984520fca1e9de6690e4",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "github:shreyanshshakya/brain-tumor-segmentation-using-3d-u-net-architectures",
+    "outcome": "review",
+    "summary": "The three scoring functions passed 18 isolated tests. They measure whole-tumor overlap and ignore subclass swaps.",
+    "evidence": "At f78ff6c the notebooks split by patient identifier before sampling. Validation uses random patches and flips. The baseline CSV matches epoch 23 at 0.8057 Dice. EfficientNet peaks at 0.7991 in 11 saved epochs versus 0.8157 in the CSV. Attention has no saved epoch scores. The summary bars at 0.82, 0.87 and 0.89 remain unexplained.",
+    "reproduction": "I ran only segmentation_metrics from each notebook in isolation on six synthetic 2 × 2 × 2 mask pairs. All 72 outputs matched independent set-based counts. Swapping every positive subclass left Dice near 1. Partial overlap gave Dice 0.500 and IoU 0.333. Two empty masks scored zero. All 42 saved Dice/IoU pairs also pass the mean-overlap bounds.",
+    "result": "Keep the implementation under review for complete logs, fixed validation samples and chart provenance. The synthetic checks validate scoring behavior only. The models were not trained or tested on patient images.",
+    "links": [
+      {
+        "label": "Current tree",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/tree/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0"
+      },
+      {
+        "label": "Dice curve",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/training_curves/dice_comparison.png"
+      },
+      {
+        "label": "IoU curve",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/training_curves/iou_comparison.png"
+      },
+      {
+        "label": "Comparison CSV",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/Models%20Comparision.csv"
+      },
+      {
+        "label": "Summary chart",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/model_comparison.png"
+      },
+      {
+        "label": "Notebooks",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/tree/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/Notebooks"
+      },
+      {
+        "label": "baseline source",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/Notebooks/baseline.ipynb"
+      },
+      {
+        "label": "EfficientNet source",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/Notebooks/EfficientNet.ipynb"
+      },
+      {
+        "label": "AttentionEfficientNet source",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/Notebooks/AttentionEfficientNet.ipynb"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "725a29e8e03d13061a51b8affca7d6be75739d3050b98b4ec264878509bf9831",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "doi:10.1002/ars2.70124",
+    "outcome": "review",
+    "summary": "The shoulder model’s F1 score is reproducible for the majority class. The stated global accuracy remains inconsistent.",
+    "evidence": "Figure 4 shows 50 and 10 correct cases and nine errors. The 83% result corresponds to balanced accuracy with actual classes in rows. Several Table 1 counts still conflict, including Hamada totals of 348 in a 347-person cohort.",
+    "reproduction": "The two class F1 scores are 100/109 = 91.74% and 20/29 = 68.97%. The published 91.7% matches the first. Accuracy is 60/69 = 86.96%, versus 56/69 = 81.16% for always choosing the larger row class. Balanced accuracy is 83.10% by rows and 78.42% when the axes are reversed.",
+    "result": "Keep under review for axis definitions, test-set records and a corrected metric label. The confusion matrix alone cannot recover ROC scores.",
+    "links": [
+      {
+        "label": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13684103/#ars270124-tbl-0001"
+      },
+      {
+        "label": "Figure 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13684103/#ars270124-fig-0004"
+      },
+      {
+        "label": "Methods and results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13684103/"
+      },
+      {
+        "label": "PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42909187/"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "df9892aa3bce4b83e5d24485786b0243186481838e23254112a3386cf2d08183",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "doi:10.1016/j.ijcrp.2026.200712",
+    "outcome": "removed",
+    "summary": "Excluded for high data-reliability risk. The study population and several secondary outcomes cannot be reconciled.",
+    "evidence": "The study flow gives 344 screened minus 68 exclusions = 276. All 18 categorical totals and percentages in Table 1 instead fit a denominator of 285 at the published precision. None fit 276. Twelve totals differ from the sum of their event and no-event groups. Table 2 lists 31 deaths but its strata contain 29 + 10 = 39.",
+    "reproduction": "At N = 276, no integer confusion matrix fits the four all-cause mortality percentages in Supplementary Table 2. For heart-failure hospitalization, the supplement requires 26/53 positive cases versus 23/53 in Table 2. For cardiovascular death, the two tables imply 192 versus 195 true negatives. The primary endpoint agrees at 34 true positives and 145 true negatives.",
+    "result": "Remove this version from the active catalogue pending corrected tables and an auditable analytic cohort. The exclusion concerns reliability. It does not establish fabrication or retraction. Individual event times were unavailable to refit the survival models.",
+    "links": [
+      {
+        "label": "Outcome groups",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13628683/#tbl2"
+      },
+      {
+        "label": "Cox regression",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13628683/#tbl3"
+      },
+      {
+        "label": "Baseline counts",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13628683/#tbl1"
+      },
+      {
+        "label": "Survival curves",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13628683.1/gr2.webp"
+      },
+      {
+        "label": "Supplementary Tables 1–3",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13628683.1/mmc1.docx"
+      }
+    ],
+    "grounds": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The reported 276-person cohort is incompatible with all 18 categorical percentages in the total column. Only 285 fits all 18, and 12 totals differ from their subgroup sums.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13628683/#tbl1"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The all-cause death test results cannot arise from any 276-person table at the printed precision. For heart-failure admission the published sensitivity of 49.1% requires 26/53, while the main outcome table gives 23/53.",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13628683.1/mmc1.docx"
+      }
+    ],
+    "fingerprint": "086f48bb2664ad1ec2865fc44b9d0cef6c8989ca5119c76cf9b271175a8bd000",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "doi:10.3389/fneur.2026.1848551",
+    "outcome": "review",
+    "summary": "The migraine treatment headline reconciles. Two of 29 therapy rows have conflicting totals.",
+    "evidence": "The verified migraine and other-headache groups contain 5,172 and 5,851 patients. I added the two group counts on every numeric Table 3 row. Twenty-seven match the overall count. Drug categories can overlap and were checked separately.",
+    "reproduction": "Ergot alkaloids give 198 + 155 = 353 versus 349. Neuroleptics give 40 + 8 = 48 versus 12. A first count of four would explain both the printed total and the 0.1% subgroup rate. Preventive use is 3,294/5,172 = 63.69% in verified migraine and 7,285/11,023 = 66.09% overall.",
+    "result": "Keep under review for corrected drug counts and explicit subgroup wording. The two discrepancies do not overturn the verified migraine rate.",
+    "links": [
+      {
+        "label": "Headache categories",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13526660/#tab2"
+      },
+      {
+        "label": "Treatment table",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13526660/#tab3"
+      },
+      {
+        "label": "Abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42676519/"
+      },
+      {
+        "label": "Article",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13526660/"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "de0c8e25cb52d846b28d6845e276649411e86d23cb9e9439dd784ec8fcc09a49",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "doi:10.1136/jitc-2026-015224",
+    "outcome": "review",
+    "summary": "All 270 threshold summaries reconcile. One secondary ROC result still conflicts with its operating point.",
+    "evidence": "The six cohort class counts in Supplementary Table 1 were checked against Supplementary Table 3. I reconstructed integer predictions for every model row and recalculated sensitivity, specificity, accuracy, PPV and NPV. All 1,350 values agree at five-decimal precision.",
+    "reproduction": "Selected XGBoost on TLS validation gives 23 true positives and 93 true negatives, or 116/137 correct. Only UCSF HL1 ExtraTrees row 15 fails the same-score ROC bound. With 19 of 42 positives and 16 of 18 negatives correct, at least 304/756 pairs rank correctly, requiring AUC ≥ 0.4021 versus 0.353.",
+    "result": "Keep under review for the secondary AUC and 144 repeated TL1/TL2 cells. Separate scoring or averaging may explain the discrepancy. Case-level scores are required to reproduce ranking directly.",
+    "links": [
+      {
+        "label": "Cohort counts",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13548247.1/jitc-14-9-s002.xlsx"
+      },
+      {
+        "label": "Supplementary Table 3",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13548247.1/jitc-14-9-s006.xlsx"
+      },
+      {
+        "label": "Primary model",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548247/#T1"
+      },
+      {
+        "label": "I-SPY2 molecular data",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194040"
+      },
+      {
+        "label": "Supplementary Table 1",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13548247.1/jitc-14-9-s002.xlsx"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "71758a1fd96173a7ca1cfea98f384548b4d8932bfe868cc656d3bdd900677bc9",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "arxiv:2609.23026",
+    "outcome": "review",
+    "summary": "BrainIAC’s click averages fit the reported 53 subjects. Implementation release remains deferred.",
+    "evidence": "The v1 preprint promises code and the Slicer plug-in upon publication. GitHub still reports no commits, branches, tags or releases at the linked location. The one public issue requests a release and has no reply or alternative link from the authors.",
+    "reproduction": "All twelve means in Table 8 permit integer totals over 53 subjects. Under the ten-click budget the reported averages imply 212 clicks with adaptation and 422 without it, with 133 and 735 missed components remaining. The unlimited setting implies 167 versus 1,110 clicks. The authors describe carrying adaptation between cases.",
+    "result": "Keep under review until the implementation, subject order and interaction logs are available. Integer feasibility cannot establish how adaptation affected individual cases.",
+    "links": [
+      {
+        "label": "Preprint record",
+        "url": "https://arxiv.org/abs/2609.23026v1"
+      },
+      {
+        "label": "Results table",
+        "url": "https://arxiv.org/pdf/2609.23026v1#page=9"
+      },
+      {
+        "label": "Linked repository",
+        "url": "https://github.com/WenTXuL/BrainIAC"
+      },
+      {
+        "label": "Branches",
+        "url": "https://github.com/WenTXuL/BrainIAC/branches"
+      },
+      {
+        "label": "Releases",
+        "url": "https://github.com/WenTXuL/BrainIAC/releases"
+      },
+      {
+        "label": "Click study",
+        "url": "https://arxiv.org/pdf/2609.23026v1#page=14"
+      },
+      {
+        "label": "Release discussion",
+        "url": "https://github.com/WenTXuL/BrainIAC/issues/1"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "dff6edb0c985b7eded78348918b925264bc836a2816bdf87eea141a75261e5bf",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "arxiv:2611.37515",
+    "outcome": "review",
+    "summary": "GALA-3D’s component results reconcile within rounding. There is still no public release at the cited repository.",
+    "evidence": "The v1 preprint defers code and weights to publication. The named repository has no commits, branches, tags or releases. Its issue asking about weights has no replies. A matching project name alone does not establish an authorized implementation.",
+    "reproduction": "All seven Table 5 KiTS23 averages are consistent with their two label budgets at the printed precision. For GALA-S, (44.4 + 75.8)/2 = 60.1. With dense prediction but no patch regularizer, (14.2 + 25.4)/2 = 19.8. The resulting 40.3-point gain agrees with the table.",
+    "result": "Keep under review for release of code, fold-level predictions and weights. The aggregate agreement cannot verify fold variability or the cause of the reported collapse.",
+    "links": [
+      {
+        "label": "Preprint record",
+        "url": "https://arxiv.org/abs/2611.37515v1"
+      },
+      {
+        "label": "Results table",
+        "url": "https://arxiv.org/pdf/2611.37515v1#page=10"
+      },
+      {
+        "label": "Linked repository",
+        "url": "https://github.com/aloyspx/GALA-3D"
+      },
+      {
+        "label": "Branches",
+        "url": "https://github.com/aloyspx/GALA-3D/branches"
+      },
+      {
+        "label": "Releases",
+        "url": "https://github.com/aloyspx/GALA-3D/releases"
+      },
+      {
+        "label": "Higher label budgets",
+        "url": "https://arxiv.org/pdf/2611.37515v1#page=11"
+      },
+      {
+        "label": "Release conditions",
+        "url": "https://arxiv.org/pdf/2611.37515v1#page=17"
+      },
+      {
+        "label": "Component ablation",
+        "url": "https://arxiv.org/pdf/2611.37515v1#page=14"
+      },
+      {
+        "label": "Weights discussion",
+        "url": "https://github.com/aloyspx/GALA-3D/issues/1"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "e7a7c1764327eec2d93589eeb2f2eb7084cb6780871fb0e693696c85c0159e79",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "arxiv:2612.24295",
+    "outcome": "review",
+    "summary": "DHA-Net’s 13 ablation rows pass overlap checks. The cited public code remains unavailable.",
+    "evidence": "The v1 preprint states that the code is public. The named repository is empty with no branch, tag or release. I checked the five module rows, two mapping rows, three language-model rows and three fusion rows in Tables 2–5.",
+    "reproduction": "All 13 global Dice values fit 2 × IoU / (1 + IoU) within two-decimal percentage rounding. In each row mean Dice also falls between mean IoU and the Dice transform of mean IoU, as required for the same sample weights. The main global values remain consistent at 81.74% and 91.63%.",
+    "result": "Keep under review for the release claim. Verifying the metrics requires per-image predictions, data splits and the implementation.",
+    "links": [
+      {
+        "label": "Preprint record",
+        "url": "https://arxiv.org/abs/2612.24295v1"
+      },
+      {
+        "label": "Results table",
+        "url": "https://arxiv.org/pdf/2612.24295v1#page=6"
+      },
+      {
+        "label": "Linked repository",
+        "url": "https://github.com/anaanaa/DHA-Net"
+      },
+      {
+        "label": "Branches",
+        "url": "https://github.com/anaanaa/DHA-Net/branches"
+      },
+      {
+        "label": "Releases",
+        "url": "https://github.com/anaanaa/DHA-Net/releases"
+      },
+      {
+        "label": "Further ablations",
+        "url": "https://arxiv.org/pdf/2612.24295v1#page=7"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "8d0b882a2c9e531d7d0d76e4d2cd3101ced69f7624ba9ce8b7f46f7cac6a555f",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "arxiv:2612.35162",
+    "outcome": "review",
+    "summary": "PET/CT small-lesion recalls permit a common tracer mix across all seven models. The public code claim remains unresolved.",
+    "evidence": "GitHub reports no commits, branches, tags or releases in the named repository. A public repository-name search returned only that location. Table 1 reports overall small-lesion recall and separate FDG and PSMA recalls on the sealed test cohort.",
+    "reproduction": "For each row I solved the weighted average of the two tracer recalls allowing ±0.0005 rounding on all three scores. All seven intervals overlap at 36.73%–37.30% FDG weight. This is compatible with a common lesion mix. Equal counts of FDG and PSMA studies need not imply equal numbers of small lesions.",
+    "result": "Keep under review pending implementation and patient-level lesion matches. A compatible weighting cannot regenerate the clustered confidence intervals or Holm tests.",
+    "links": [
+      {
+        "label": "Preprint record",
+        "url": "https://arxiv.org/abs/2612.35162v1"
+      },
+      {
+        "label": "Results table",
+        "url": "https://arxiv.org/pdf/2612.35162v1#page=3"
+      },
+      {
+        "label": "Linked repository",
+        "url": "https://github.com/mtliba/beyond-dice-petct"
+      },
+      {
+        "label": "Branches",
+        "url": "https://github.com/mtliba/beyond-dice-petct/branches"
+      },
+      {
+        "label": "Releases",
+        "url": "https://github.com/mtliba/beyond-dice-petct/releases"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "4d27af06bf9b75ef880906491777bb57ce231e385c8ea2e87fbc8ce74ca7e340",
+    "reviewed": "2026-12-23"
+  },
+  {
+    "id": "doi:10.1109/tmi.2026.3735241",
+    "outcome": "review",
+    "summary": "HyCoRG’s reported metrics remain unverified. The named repository is empty and the article is indexed as closed.",
+    "evidence": "The IEEE abstract and PubMed describe the same MIMIC-CXR results. OpenAlex and Semantic Scholar list no accessible full text. The linked repository has no commits, branches, tags or releases. A search by the project name on GitHub returned only that repository.",
+    "reproduction": "The abstract reports BLEU-4 of 0.136 and clinical F1 of 0.515. I found no paired reference and generated reports, scoring configuration or checkpoint in the sources checked. Neither value could be recomputed.",
+    "result": "Keep under review for the public-code claim. The evidence does not establish a problem with the numeric results.",
+    "links": [
+      {
+        "label": "Publisher abstract",
+        "url": "https://ieeexplore.ieee.org/abstract/document/11698668/"
+      },
+      {
+        "label": "PubMed record",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42758951/"
+      },
+      {
+        "label": "Open-access status",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/TMI.2026.3735241"
+      },
+      {
+        "label": "Linked repository",
+        "url": "https://github.com/hongzezhu/HyCoRG"
+      },
+      {
+        "label": "Releases",
+        "url": "https://github.com/hongzezhu/HyCoRG/releases"
+      },
+      {
+        "label": "Semantic Scholar record",
+        "url": "https://www.semanticscholar.org/paper/80eb8bea6cdd2bfdcc2c41d675c900037d8be3d8"
+      }
+    ],
+    "grounds": [],
+    "fingerprint": "ba594346d8ffe12905708571900ec588f0e4d640a6c24d1a797f5e3e6faa3ee0",
+    "reviewed": "2026-12-23"
+  }
+]

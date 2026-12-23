@@ -117,3 +117,31 @@ test("the follow-up covers the exact remaining priority cases", () => {
   assert.deepEqual(new Set(later.map((v) => v.id)), new Set(prior.map((v) => v.id)));
   assert.equal(later.filter((v) => v.outcome === "removed").length, 2);
 });
+
+test("verification evidence cannot mislabel a missing probe as execution", () => {
+  const verification = { previous: "partial", large: true, run: "executed", links: [] };
+  assert.throws(() => sourceRecord.parse({ ...receipt, verification }));
+  const v = sourceRecord.parse({
+    ...receipt,
+    verification: { ...verification, large: false, run: "not-run" },
+  });
+  const map = new Map([[name, v]]);
+  const { summary, body } = implementationPublication(map, [{ id, state: "removed" }], new Set());
+  assert.equal(summary.verification?.total, 1);
+  assert.equal(summary.verification?.executed, 0);
+  assert.equal(summary.verification?.removed, 1);
+  assert.equal(JSON.parse(body.toString())[0][16].previous, "partial");
+});
+
+test("third review covers every unresolved follow-up and preserves its fingerprint", () => {
+  const load = (path: string) =>
+    prioritySchema.parse(JSON.parse(readFileSync("data/integrity/" + path + ".json", "utf8")));
+  const pending = load("followup-reviews").filter((r) => r.outcome === "review");
+  const latest = load("priority-final");
+  assert.equal(latest.length, 15);
+  assert.deepEqual(
+    new Map(latest.map((r) => [r.id, r.fingerprint])),
+    new Map(pending.map((r) => [r.id, r.fingerprint])),
+  );
+  assert.ok(latest.filter((r) => r.outcome === "removed").every((r) => r.grounds.length === 2));
+});

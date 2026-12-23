@@ -157,8 +157,16 @@ def category(path):
     return 'unknown'
 
 
-def inventory(row, cache, max_files=2048, max_entries=120000, max_depth=72):
-    """Summarize a pinned tree from validated objects. Return evidence plus the unresolved frontier."""
+def candidate_digest(files):
+    """Bind every ordered path and object ID without storing the file list in the review."""
+    digest = hashlib.sha256()
+    for path, ident in files:
+        digest.update(path.encode() + b'\0' + ident.encode('ascii') + b'\n')
+    return digest.hexdigest()
+
+
+def inventory(row, cache, max_depth=72, path_budget=64 * 1024 * 1024):
+    """Keep every eligible path. Stop unsafe DAG expansion explicitly, never sample the tree."""
     result = {k: row.get(k) for k in ('name', 'canonical', 'head', 'tree', 'sig')}
     counts = dict.fromkeys(
         (
@@ -180,11 +188,11 @@ def inventory(row, cache, max_files=2048, max_entries=120000, max_depth=72):
     )
     files = []
     archives = []
+    executables = []
     missing = set()
     limited = set()
     stack = [('', row['tree'], 0)]
-    inspected = 0
-    path_chars = 0
+    expanded_bytes = 0
     while stack:
         prefix, key, depth = stack.pop()
         if depth > max_depth or len(prefix) > 4096:
@@ -198,13 +206,12 @@ def inventory(row, cache, max_files=2048, max_entries=120000, max_depth=72):
         for e in entries:
             # A tree may be referenced by many paths. Bound queued edges as
             # well as loaded objects to avoid exponential expansion of a DAG.
-            inspected += 1
-            path_chars += len(prefix) + len(e['name'])
-            if inspected > max_entries or path_chars > 64 * 1024 * 1024:
-                limited.add('entry-limit')
+            path = prefix + e['name']
+            expanded_bytes += len(path.encode()) + len(e['oid']) + 1
+            if expanded_bytes > path_budget:
+                limited.add('path-budget')
                 stack.clear()
                 break
-            path = prefix + e['name']
             if len(path) > 4096:
                 limited.add('path-limit')
                 continue
@@ -227,12 +234,12 @@ def inventory(row, cache, max_files=2048, max_entries=120000, max_depth=72):
                 110 <= size <= 180 and group in ('binaries', 'packages', 'media', 'unknown')
             ):
                 counts['lfsCandidates'] += 1
-            if group == 'packages' and size <= 33554432:
+            if group == 'packages':
                 archives.append([path, e['oid'], size])
-                if len(archives) > 48:
-                    archives = sorted(archives, key=lambda x: (x[2], x[0]))[:24]
             if group in ('media', 'packages', 'binaries'):
                 continue
+            if e['mode'] == 0o100755 and '.' not in e['name']:
+                executables.append(path)
             score = (
                 0
                 if group == 'source'
@@ -242,28 +249,24 @@ def inventory(row, cache, max_files=2048, max_entries=120000, max_depth=72):
                 counts['vendorSource'] += int(group == 'source')
                 score += 4
             files.append((score, len(path), path, e['oid'], size))
-            if len(files) > max_files * 3:
-                files.sort()
-                del files[max_files:]
     files.sort()
-    keep = files[:max_files]
-    dropped = counts['source'] + counts['config'] + counts['documents'] + counts['unknown'] - len(keep)
-    if dropped:
-        limited.add('file-limit')
     reason = sorted(limited | ({'missing-tree'} if missing else set()))
     result.update(
         counts,
         stamp=stamp(),
         complete=not reason,
-        treeComplete=not missing and not (limited - {'file-limit'}),
+        treeComplete=not reason,
         missing=len(missing),
         reason=','.join(reason),
-        omitted=counts['blobs'] - len(keep),
-        dropped=dropped,
-        archives=sorted(archives, key=lambda x: (x[2], x[0]))[:24],
-        files=[[v[2], v[3]] for v in keep],
-        sizes=[v[4] for v in keep],
+        omitted=counts['blobs'] - len(files),
+        dropped=0,
+        totalCandidates=len(files),
+        executables=sorted(executables),
+        archives=sorted(archives, key=lambda x: (x[2], x[0])),
+        files=[[v[2], v[3]] for v in files],
+        sizes=[v[4] for v in files],
     )
+    result['candidateDigest'] = candidate_digest(result['files'])
     return result, missing
 
 
@@ -484,7 +487,6 @@ def unpack_trees(wire, row):
     """Bind raw Git trees to the exact expected commit, then traverse only reachable tree IDs."""
     verified = False
     cache = {}
-    count = 0
     oid_size = len(row['head']) // 2
     for kind, key, value in pack_objects(unpack_packets(wire), oid_size):
         if kind == 1:
@@ -506,9 +508,6 @@ def unpack_trees(wire, row):
                 }
             )
             pos = boundary + 1 + oid_size
-            count += 1
-            if count > 260000:
-                raise ValueError('Tree entry safety limit')
         validate_tree(key, entries)
         cache[key] = entries
     if not verified or row['tree'] not in cache:

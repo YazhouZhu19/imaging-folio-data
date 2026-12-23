@@ -113,7 +113,7 @@ def verify(expected, read, *, local=False):
             raw=checked('implementation-audit.json',stats['sha256'])
             rows=json.loads(raw)
             if (len(raw)!=stats['bytes'] or len(rows)!=stats['total']
-                    or any(len(r)!=16 for r in rows)
+                    or any(len(r) not in (16,17) for r in rows)
                     or len({r[0] for r in rows})!=len(rows) or stats['checked']!=len(rows)
                     or sum(r[5] is True for r in rows)!=stats['complete']
                     or sum(r[8] for r in rows)!=stats['files']
@@ -125,6 +125,13 @@ def verify(expected, read, *, local=False):
                            or (r[2]=='no-implementation' and (r[14]!='removed' or not r[5] or r[9]))
                            for r in rows)):
                 raise ValueError('Incomplete or inconsistent implementation audit')
+            follow=[r for r in rows if len(r)==17]
+            if follow or stats.get('verification'):
+                counts={k:sum(r[16]['run']==k for r in follow) for k in ('executed','attempted','syntax-only','not-run')}
+                if sum(counts.values())!=len(follow) or stats.get('verification')!=dict(
+                        counts,total=len(follow),large=sum(r[16]['large'] for r in follow),
+                        removed=sum(r[14]=='removed' for r in follow)):
+                    raise ValueError('Inconsistent verification counts')
         for row in report['checks']:
             if sum(row[field] for field in ('checked', 'failed', 'pending', 'missing')) != row['total']:
                 raise ValueError('Inconsistent integrity check coverage')

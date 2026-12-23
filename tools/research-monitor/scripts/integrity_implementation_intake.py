@@ -197,7 +197,7 @@ def inspect(record, reader):
         raise RuntimeError('GitHub requested a pause. Keep the previous edition.')
     if not tree.get('trees') or tree.get('missing'):
         tree = api_inventory(record)
-    result = src.inspect_tree(tree, reader, max_reads=24)
+    result = src.inspect_tree(tree, reader)
     if not result['found'] and any(
         r.get('error')
         in ('transport', 'content-mismatch', 'http-429', 'http-500', 'http-502', 'http-503', 'http-504')
@@ -205,6 +205,29 @@ def inspect(record, reader):
     ):
         raise RuntimeError('Unfinished source reads for ' + record['name'])
     return record['name'], (tree, result, None)
+
+
+def review_batch(batch, incoming, reader, threads):
+    """Keep at most one worker batch of unabridged tree manifests in memory."""
+    with ThreadPoolExecutor(max_workers=threads) as pool:
+        results = dict(pool.map(lambda item: inspect(item, reader), batch))
+    # A second independent request is necessary before withholding a project.
+    fresh = lookup(
+        [
+            name
+            for name, (tree, content, _) in results.items()
+            if name in incoming and tree and tree['complete'] and not content['found']
+        ]
+    )
+    output = {}
+    for record in batch:
+        name = record['name']
+        tree, content, absence = results.pop(name)
+        release = fresh.get(name)
+        if release and release.get('nodeId') != record.get('nodeId'):
+            release = None
+        output[name] = absence or rules.result_for(tree, content, incoming.get(name), release)
+    return output
 
 
 def run(data, priority, threads, xml=None):
@@ -236,25 +259,11 @@ def run(data, priority, threads, xml=None):
         record['sig'] = current['repositories'][name][1] if name in incoming else 'linked'
         record['status'] = 'direct'
     reader = src.Reader(0.09)
-    tree_results = {}
-    for offset in range(0, len(records), threads):
-        batch = list(records.values())[offset : offset + threads]
-        with ThreadPoolExecutor(max_workers=threads) as pool:
-            tree_results.update(pool.map(lambda item: inspect(item, reader), batch))
-    # A second independent request is necessary before withholding a project.
-    verify = [
-        k
-        for k, (tree, result, _) in tree_results.items()
-        if k in incoming and tree and tree['complete'] and not result['found']
-    ]
-    fresh = lookup(verify)
     output = {}
-    for name, (tree, content, absence) in tree_results.items():
-        release = fresh.get(name)
-        if release and release.get('nodeId') != records[name].get('nodeId'):
-            release = None
-        note = absence or rules.result_for(tree, content, incoming.get(name), release)
-        output[name] = note
+    ordered = list(records.values())
+    for offset in range(0, len(ordered), threads):
+        output.update(review_batch(ordered[offset : offset + threads], incoming, reader, threads))
+    for name, note in output.items():
         if name in incoming:
             prior = projects.get(name)
             if prior and prior['state'] == 'no-implementation':

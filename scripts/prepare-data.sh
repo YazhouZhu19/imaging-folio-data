@@ -203,8 +203,8 @@ for attempt in 1 2 3; do
     ' > "$diagnostics/signal-limits.json"
   )
   failed=false
-  if [[ ( "$COLLECT" == true || "${DEEP:-false}" == true ) && -f "$monitor/data/integrity/implementation-pass.json" ]] &&
-    ! grep -q '"integrity/implementation-pass.json"' "$monitor/data/integrity/admission.json"; then
+  if [[ ( "$COLLECT" == true || "${DEEP:-false}" == true ) && -f "$monitor/data/integrity/verification-pass.json" ]] &&
+    ! grep -q '"integrity/verification-pass.json"' "$monitor/data/integrity/admission.json"; then
     stage 'Install the verified repository cohort before collecting a new generation'
     (cd "$monitor" && node --import tsx scripts/integrity-gate.ts --apply-reviewed)
   fi

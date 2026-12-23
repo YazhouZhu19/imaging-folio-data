@@ -50,6 +50,23 @@ const note = z.object({
   detail: z.string().min(1).max(1700),
 });
 const object = z.tuple([z.string(), key, z.string().regex(/^[a-f0-9]{64}$/), n, z.string()]);
+const verification = z
+  .object({
+    previous: note.shape.state,
+    large: z.boolean(),
+    run: z.enum(["executed", "attempted", "syntax-only", "not-run"]),
+    runtime: z
+      .object({
+        path: z.string().min(1),
+        oid: key,
+        revision: key,
+        language: z.enum(["Python", "JavaScript", "Bash"]),
+        sha256: z.string().regex(/^[a-f0-9]{64}$/),
+      })
+      .optional(),
+    links: z.array(z.string().max(4096).startsWith("https://")),
+  })
+  .refine((v) => !!v.runtime === (v.run !== "not-run"));
 export const sourceRecord = note
   .extend({
     tree: key.nullable(),
@@ -63,6 +80,7 @@ export const sourceRecord = note
     objects: z.array(object),
     concern: z.boolean().optional(),
     proof: proof.optional(),
+    verification: verification.optional(),
   })
   .refine(
     (r) =>
@@ -149,7 +167,7 @@ export function absence(row: GitHubSignal, r: Receipt, day: string): Exclusion {
   };
 }
 
-async function receipts(day: string, first: boolean, collect: boolean) {
+async function receipts(day: string, first: boolean, collect: boolean, firstVerification: boolean) {
   const manifest = await file("implementation-pass.json");
   const live = await file("implementation-live.json");
   const directory = await readFile(base + "repository-pass.json");
@@ -166,6 +184,7 @@ async function receipts(day: string, first: boolean, collect: boolean) {
   assert.equal(original.size, manifest.total);
   if (first) assert.deepEqual(manifest.sourceHashes, await inputs(), "Wrong initial archive");
   const rows = new Map<string, Receipt>();
+  const targets = new Map<string, boolean>();
   for (const [i, part] of manifest.shards.entries()) {
     assert.equal(part.path, String(i).padStart(2, "0") + ".json");
     const buf = await readFile(base + "implementation-pass/" + part.path);
@@ -192,10 +211,98 @@ async function receipts(day: string, first: boolean, collect: boolean) {
         v.stamp.slice(0, 10) <= day && (!first || fresh(v.stamp, day)),
         "Stale initial source evidence",
       );
+      if (["inconclusive", "materials", "partial", "unavailable"].includes(v.state) || item.omitted > 0)
+        targets.set(v.name, item.omitted > 0);
       rows.set(v.name, v);
     }
   }
   assert.equal(rows.size, manifest.total);
+  const check = await file("verification-pass.json");
+  assert.equal(check.prior, hash(await readFile(base + "implementation-pass.json")));
+  assert.equal(check.total, 2752);
+  assert.equal(targets.size, check.total);
+  if (firstVerification)
+    assert.deepEqual(check.sourceHashes, await inputs(), "Verification archive mismatch");
+  for (const [i, part] of check.shards.entries()) {
+    assert.equal(part.path, String(i).padStart(2, "0") + ".json");
+    const buf = await readFile(base + "verification-pass/" + part.path);
+    assert.equal(hash(buf), part.sha256, "Invalid verification digest");
+    const raw = JSON.parse(buf.toString());
+    assert.equal(raw.length, part.count);
+    for (const item of raw) {
+      const v = sourceRecord.parse(item),
+        prior = rows.get(v.name),
+        meta = v.verification;
+      assert.ok(
+        prior &&
+          meta &&
+          targets.has(v.name) &&
+          prior.sig === v.sig &&
+          prior.state === meta.previous &&
+          targets.get(v.name) === meta.large &&
+          prior.canonical === v.canonical &&
+          prior.tree === v.tree &&
+          prior.head === v.head &&
+          Date.parse(v.stamp) >= Date.parse(prior.stamp) &&
+          v.stamp.slice(0, 10) <= day &&
+          (!firstVerification || fresh(v.stamp, day)),
+        "Incorrect source receipt for " + v.name,
+      );
+      if (meta.large) {
+        const a = item.inventory;
+        assert.ok(
+          a &&
+            a.treeComplete === true &&
+            a.dropped === 0 &&
+            a.totalCandidates === a.previousCandidates + a.newCandidates &&
+            /^[a-f0-9]{64}$/.test(a.candidateDigest),
+        );
+      }
+      if (prior.state === "unavailable") {
+        assert.ok(
+          v.state === "unavailable" &&
+            item.access?.http === 404 &&
+            item.access.graphQL === "NOT_FOUND" &&
+            item.access.name === v.name &&
+            item.access.stamp === v.stamp,
+        );
+      } else {
+        const ref = item.ref;
+        assert.ok(
+          ref?.public &&
+            ref.name === v.name &&
+            ref.canonical === v.canonical &&
+            ((ref.head === v.head && ref.tree === v.tree) ||
+              (item.updated?.head === ref.head &&
+                item.updated?.tree === ref.tree &&
+                item.updated?.state === "implementation" &&
+                v.state === "implementation")),
+        );
+        if (v.proof)
+          assert.ok(
+            ref.nodeId === v.proof.nodeId &&
+              ref.createdAt === v.proof.createdAt &&
+              ref.branches === 1 &&
+              ref.tags === 0 &&
+              ref.releases === 0 &&
+              Date.parse(ref.stamp) < Date.parse(v.proof.stamp) &&
+              !meta.large &&
+              !["executed", "attempted"].includes(meta.run),
+            "Insufficient exclusion evidence",
+          );
+      }
+      if (meta.runtime) {
+        const rt = meta.runtime;
+        assert.ok(
+          v.objects.some(([path, oid, digest]) => path === rt.path && oid === rt.oid && digest === rt.sha256),
+          "Unmatched runtime file",
+        );
+      }
+      targets.delete(v.name);
+      rows.set(v.name, v);
+    }
+  }
+  assert.equal(targets.size, 0, "Missing verification records");
   assert.equal(live.version, 1);
   const linkEvidence = z.record(z.string(), z.array(note)).parse(live.papers);
   const changed = z.record(z.string(), sourceRecord).parse(live.projects);
@@ -261,8 +368,9 @@ export async function applySources(
   first = false,
   collect = false,
   old: Exclusion[] = [],
+  firstVerification = false,
 ) {
-  const { rows, linkEvidence, proofs } = await receipts(day, first, collect);
+  const { rows, linkEvidence, proofs } = await receipts(day, first, collect, firstVerification);
   const earlier = new Map(old.map((r) => [r.id, r]));
   const available = new Map(projects.map((r) => [r.id, r]));
   const ledger = new Map(result.ledger.map((r) => [r.id, r]));
@@ -359,6 +467,15 @@ export function implementationPublication(
     from: "",
     to: "",
   };
+  const verified = {
+    total: 0,
+    large: 0,
+    executed: 0,
+    attempted: 0,
+    "syntax-only": 0,
+    "not-run": 0,
+    removed: 0,
+  };
   const output = [...rows.keys()].sort().map((name) => {
     const v = rows.get(name)!;
     const id = "github:" + name,
@@ -371,6 +488,12 @@ export function implementationPublication(
     if (v.state === "implementation") stats.verified++;
     if (decision === "review") stats.review++;
     if (decision === "removed") stats.removed++;
+    if (v.verification) {
+      verified.total++;
+      verified[v.verification.run]++;
+      if (v.verification.large) verified.large++;
+      if (decision === "removed") verified.removed++;
+    }
     stats.files += v.read;
     if (!stats.from || Date.parse(v.stamp) < Date.parse(stats.from)) stats.from = v.stamp;
     if (!stats.to || Date.parse(v.stamp) > Date.parse(stats.to)) stats.to = v.stamp;
@@ -391,9 +514,18 @@ export function implementationPublication(
       v.canonical === name ? null : v.canonical,
       decision,
       v.exampleHead,
+      ...(v.verification ? [v.verification] : []),
     ];
   });
   const body = Buffer.from(JSON.stringify(output) + "\n");
   assert.ok(body.length <= 32 * 1024 * 1024, "Source checks exceed the online file budget");
-  return { body, summary: { ...stats, sha256: hash(body), bytes: body.length } };
+  return {
+    body,
+    summary: {
+      ...stats,
+      ...(verified.total ? { verification: verified } : {}),
+      sha256: hash(body),
+      bytes: body.length,
+    },
+  };
 }

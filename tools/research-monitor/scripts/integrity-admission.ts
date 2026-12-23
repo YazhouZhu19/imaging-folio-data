@@ -30,7 +30,9 @@ const sourceFiles = ["implementation-pass", "implementation-live", "followup-rev
 const fieldFiles = ["repository-pass", "confirmed-empty", "priority-reviews"].map(
   (k) => "integrity/" + k + ".json",
 );
+const verificationFiles = ["integrity/verification-pass.json", "integrity/priority-final.json"];
 const files = [
+  ...verificationFiles,
   ...sourceFiles,
   ...fieldFiles,
   "publication-updates.json",
@@ -56,6 +58,9 @@ const file = "data/integrity/admission.json";
 export async function requireAdmission(firstReview = false) {
   const saved = JSON.parse(await readFile(file, "utf8"));
   const current = await binding();
+  const firstVerification =
+    firstReview && verificationFiles.every((k) => !Object.hasOwn(saved.binding.hashes, k));
+  if (firstVerification) for (const k of verificationFiles) delete current.hashes[k];
   const firstImplementation =
     firstReview && sourceFiles.every((k) => !Object.hasOwn(saved.binding.hashes, k));
   if (firstImplementation) for (const k of sourceFiles) delete current.hashes[k];
@@ -77,7 +82,8 @@ export async function requireAdmission(firstReview = false) {
     current,
     "Archives or evidence changed since screening. Run the full admission gate.",
   );
-  return { ...saved, firstExpansion, firstDirectory, firstImplementation } as {
+  return { ...saved, firstExpansion, firstDirectory, firstImplementation, firstVerification } as {
+    firstVerification: boolean;
     firstImplementation: boolean;
     firstDirectory: boolean;
     firstExpansion: boolean;

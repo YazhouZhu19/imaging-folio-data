@@ -38,6 +38,7 @@ export async function evaluate(
   signals: ResearchSignalsData,
   first = false,
   collect = false,
+  firstVerification = false,
 ) {
   const publication: PublicationIndex = {
     ...(await read("data/publication-updates.json")),
@@ -61,7 +62,7 @@ export async function evaluate(
     new Date().toISOString().slice(0, 10),
     caseList.parse((await optional(root + "deep-reviews.json")) ?? []),
   );
-  const { priority, followup } = await adjudicate(
+  const { priority, followup, latest } = await adjudicate(
     papers,
     signals.records.filter((r) => r.kind === "github"),
     result,
@@ -76,6 +77,7 @@ export async function evaluate(
     first,
     collect,
     ledger,
+    firstVerification,
   );
   const expanded = await expandedAudits(
     new Set([
@@ -89,7 +91,7 @@ export async function evaluate(
   for (const id of expanded.flags.keys()) {
     if (result.outcomes.get(id) === "retained") result.outcomes.set(id, "changed");
   }
-  return { publication, raw, evidence, expanded, priority, followup, implementations, ...result };
+  return { publication, raw, evidence, expanded, priority, followup, latest, implementations, ...result };
 }
 
 export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData) {
@@ -154,7 +156,7 @@ export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData
         list.push({ kind, detail: f.detail, url: f.url, review: true });
     }
   }
-  for (const [id, r] of new Map([...gate.priority, ...gate.followup])) {
+  for (const [id, r] of new Map([...gate.priority, ...gate.followup, ...gate.latest])) {
     if (r.outcome === "removed") continue;
     const detail = r.outcome === "changed" ? "The source has changed since the priority review." : r.summary;
     (findings[id] ??= []).push({
@@ -207,7 +209,7 @@ async function main() {
   if (mode === "--apply") {
     const saved = await optional(root + "admission.json");
     assert.ok(
-      !saved || saved.binding.hashes["integrity/implementation-pass.json"],
+      !saved || saved.binding.hashes["integrity/verification-pass.json"],
       "Apply the reviewed repository cohort before updating the archive.",
     );
   }
@@ -216,7 +218,13 @@ async function main() {
   if (previous?.firstDirectory) {
     execFileSync("python3", ["scripts/integrity_directory.py", "install"], { stdio: "inherit" });
   }
-  const gate = await evaluate(data.papers, signals, !!previous?.firstImplementation, mode === "--apply");
+  const gate = await evaluate(
+    data.papers,
+    signals,
+    !!previous?.firstImplementation,
+    mode === "--apply",
+    !!previous?.firstVerification,
+  );
   console.log(
     JSON.stringify(
       {
@@ -243,7 +251,10 @@ async function main() {
         (r) =>
           gate.deep.get(r.id)?.outcome === "removed" ||
           (previous.firstDirectory && (r.reason === "empty-repository" || !!r.reviewSha)) ||
-          (previous.firstImplementation && (r.reason === "no-implementation" || !!r.reviewSha)),
+          (previous.firstImplementation && (r.reason === "no-implementation" || !!r.reviewSha)) ||
+          (previous.firstVerification &&
+            ((r.reason === "no-implementation" && !!gate.implementations.get(r.id.slice(7))?.verification) ||
+              (!!r.reviewSha && gate.latest.get(r.id)?.outcome === "removed"))),
       ),
       "New exclusions require a fresh screening",
     );

@@ -171,18 +171,32 @@ class RecursiveProofs(unittest.TestCase):
             ]
         )
         cache = {row['tree']: root, 'a' * 40: [entry('a.js')], additional: [entry('long_script_name.py')]}
-        result, _ = trees.inventory(row, cache, max_files=2)
-        self.assertFalse(result['complete'])
+        result, _ = trees.inventory(row, cache)
+        self.assertTrue(result['complete'])
         self.assertTrue(result['treeComplete'])
-        self.assertEqual(result['reason'], 'file-limit')
+        self.assertEqual(result['reason'], '')
         self.assertEqual(result['vendorSource'], 8)
-        self.assertEqual(result['dropped'], 8)
+        self.assertEqual(result['dropped'], 0)
+        self.assertEqual(len(result['files']), 10)
         self.assertEqual(
-            [path for path, oid in result['files']], ['my_project/long_script_name.py', 'README.md']
+            [path for path, oid in result['files'][:2]], ['my_project/long_script_name.py', 'README.md']
         )
-        for limits in [dict(max_entries=2), dict(max_depth=0)]:
+        for limits in [dict(path_budget=100), dict(max_depth=0)]:
             result, _ = trees.inventory(row, cache, **limits)
             self.assertFalse(result['treeComplete'])
+            self.assertFalse(result['complete'])
+
+    def test_large_tree_retains_all_source_and_archive_paths(self):
+        row, _, _ = fixture()
+        entries = [entry(f'file{i:05d}.py') for i in range(5000)]
+        entries.extend(entry(f'archive{i}.zip') for i in range(80))
+        result, _ = trees.inventory(row, {row['tree']: entries})
+        self.assertEqual(result['totalCandidates'], 5000)
+        self.assertEqual(result['files'][-1][0], 'file04999.py')
+        self.assertEqual(result['dropped'], 0)
+        self.assertEqual(len(result['archives']), 80)
+        self.assertTrue(result['complete'])
+        self.assertNotEqual(result['candidateDigest'], trees.candidate_digest(result['files'][:-1]))
 
     def test_request_is_public_pinned_depth_one_and_excludes_blobs(self):
         for algorithm in (hashlib.sha1, hashlib.sha256):

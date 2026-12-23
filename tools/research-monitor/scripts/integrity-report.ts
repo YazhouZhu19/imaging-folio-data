@@ -9,6 +9,7 @@ import type { verifiedGate } from "./integrity-gate";
 type Kind = "paper" | "github";
 type Finding = { family: string; detail: string; detailZh?: string; url?: string; points?: number };
 type Decision = {
+  latest?: PriorityNote;
   followup?: PriorityNote;
   priority?: PriorityNote;
   id: string;
@@ -132,8 +133,9 @@ export function createIntegrityReport(
     const priority = gate.priority.get(item.id);
     if (!priority) continue;
     item.priority = priority;
-    const current = gate.followup.get(item.id) ?? priority;
-    if (current !== priority) item.followup = current;
+    item.followup = gate.followup.get(item.id);
+    item.latest = gate.latest.get(item.id);
+    const current = item.latest ?? item.followup ?? priority;
     if (item.state !== "removed")
       item.state = current.outcome === "retained" && !gate.expanded.flags.has(item.id) ? "context" : "review";
   }
