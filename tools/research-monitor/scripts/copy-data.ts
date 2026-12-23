@@ -1,3 +1,4 @@
+import { repositoryPublication } from "./integrity-direct";
 import { createAnalysisManifest, createAnalysisSnapshot } from "./analysis-snapshot";
 import { encodeAnalysisTransport } from "../lib/analysis-transport";
 import { createAnalysisManifestV2 } from "./analysis-transport";
@@ -43,10 +44,16 @@ assert.deepEqual(await readSignalsSnapshot("dist/data/signals-v2/manifest.json")
   ...signals,
   records: [...signals.records].sort((a, b) => a.id.localeCompare(b.id)),
 });
-await writeFile(
-  "dist/data/integrity-report.json",
-  JSON.stringify(createIntegrityReport(gate, data.papers, signals, data.collectedAt)) + "\n",
+const report = createIntegrityReport(gate, data.papers, signals, data.collectedAt);
+const directory = await repositoryPublication(
+  report.records,
+  gate.gate.ledger,
+  new Set(signals.records.map((r) => r.id)),
 );
+await writeFile("dist/data/repository-audit.json", directory.body);
+const integrityBody = JSON.stringify({ ...report, repositoryAudit: directory.summary }) + "\n";
+assert.ok(Buffer.byteLength(integrityBody) <= 32 * 1024 * 1024, "Integrity report exceeds web limit");
+await writeFile("dist/data/integrity-report.json", integrityBody);
 const hash = async (path: string) =>
   createHash("sha256")
     .update(await readFile(path))

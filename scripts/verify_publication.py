@@ -98,6 +98,16 @@ def verify(expected, read, *, local=False):
                 or report['counts']['github']['retained'] != archive['github']
                 or report['signalsGeneratedAt'] != expected['signalsGeneratedAt']):
             raise ValueError('Screening report does not match the published archive')
+        if 'repositoryAudit' in report:
+            stats=report['repositoryAudit']
+            raw=checked('repository-audit.json',stats['sha256'])
+            rows=json.loads(raw)
+            if (len(raw)!=stats['bytes'] or len(rows)!=stats['total'] or
+                    len({r[0] for r in rows})!=len(rows) or stats['checked']!=len(rows)
+                    or sum(bool(r[3] and r[4]) for r in rows)!=stats['tree']
+                    or sum(r[2]=='unavailable' for r in rows)!=stats['unavailable']
+                    or sum(r[8]=='removed' for r in rows)!=stats['removed']):
+                raise ValueError('Incomplete or inconsistent repository audit')
         for row in report['checks']:
             if sum(row[field] for field in ('checked', 'failed', 'pending', 'missing')) != row['total']:
                 raise ValueError('Inconsistent integrity check coverage')

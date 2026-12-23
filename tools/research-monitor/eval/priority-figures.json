@@ -1,0 +1,884 @@
+[
+  {
+    "id": "doi:10.1186/s13014-026-02918-6",
+    "pmcid": "PMC13835745",
+    "catalog": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13835745.1/PMC13835745.1.json",
+    "files": [
+      {
+        "filename": "13014_2026_2918_Fig5_HTML.webp",
+        "bytes": 81882,
+        "sha256": "89c7f7b48bf2544713e08be25ac0cd777801064aacaff6ebc895958ff7cd70c4"
+      },
+      {
+        "filename": "13014_2026_2918_Fig6_HTML.webp",
+        "bytes": 44214,
+        "sha256": "e2ede9147f0217c63c6616f78ff469baaf60b750852f2c382615a51bec9281c5"
+      },
+      {
+        "filename": "13014_2026_2918_Fig7_HTML.webp",
+        "bytes": 44214,
+        "sha256": "e2ede9147f0217c63c6616f78ff469baaf60b750852f2c382615a51bec9281c5"
+      },
+      {
+        "filename": "13014_2026_2918_Fig8_HTML.webp",
+        "bytes": 36950,
+        "sha256": "38944a40c39e1c5088d29297475120d2fdd2b416af3913ea092b71076213120e"
+      },
+      {
+        "filename": "13014_2026_2918_MOESM1_ESM.docx",
+        "bytes": 27020,
+        "sha256": "7c85717d178c98f7a73f80b380dce4d4869627e35a386af41826daea83e90dbc"
+      },
+      {
+        "filename": "13014_2026_2918_MOESM2_ESM.docx",
+        "bytes": 24890,
+        "sha256": "8601e48c366b5565aca1a6befbdaf484479a29be1146011bb1381fa858599bf1"
+      },
+      {
+        "filename": "PMC13835745.1.xml",
+        "bytes": 169965,
+        "sha256": "e6a1051d22cf936a706ec8c726ffcd4647353801d75d8b0875a55fde4ef22033"
+      }
+    ],
+    "method": "Marker y coordinates were read approximately in the 1600-pixel-wide PMC plot. Axis ticks 20 and 4 fall at y = 49.5 and y = 835. In Table A5 order, use R² = 1 − RMSE² / population variance across 11 HU values per protocol, assuming regression with an intercept. Rounding agreement is a consistency check only.",
+    "estimates": [
+      {
+        "y": 126,
+        "rmse": 18.442,
+        "impliedR2": 0.9987068,
+        "reportedR2": 0.9987
+      },
+      {
+        "y": 534,
+        "rmse": 10.131,
+        "impliedR2": 0.9996431,
+        "reportedR2": 0.9996
+      },
+      {
+        "y": 457,
+        "rmse": 11.7,
+        "impliedR2": 0.9995047,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 435,
+        "rmse": 12.148,
+        "impliedR2": 0.9994656,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 370,
+        "rmse": 13.472,
+        "impliedR2": 0.9993949,
+        "reportedR2": 0.9994
+      },
+      {
+        "y": 424,
+        "rmse": 12.372,
+        "impliedR2": 0.9994661,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 507,
+        "rmse": 10.681,
+        "impliedR2": 0.9996082,
+        "reportedR2": 0.9996
+      },
+      {
+        "y": 397,
+        "rmse": 12.922,
+        "impliedR2": 0.9994097,
+        "reportedR2": 0.9994
+      },
+      {
+        "y": 326,
+        "rmse": 14.368,
+        "impliedR2": 0.9992747,
+        "reportedR2": 0.9993
+      },
+      {
+        "y": 227,
+        "rmse": 16.384,
+        "impliedR2": 0.9989646,
+        "reportedR2": 0.999
+      },
+      {
+        "y": 389,
+        "rmse": 13.085,
+        "impliedR2": 0.9993755,
+        "reportedR2": 0.9994
+      },
+      {
+        "y": 442,
+        "rmse": 12.005,
+        "impliedR2": 0.9994738,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 432,
+        "rmse": 12.209,
+        "impliedR2": 0.9994555,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 449,
+        "rmse": 11.863,
+        "impliedR2": 0.9994914,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 424,
+        "rmse": 12.372,
+        "impliedR2": 0.9994474,
+        "reportedR2": 0.9994
+      },
+      {
+        "y": 473,
+        "rmse": 11.374,
+        "impliedR2": 0.9995296,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 451,
+        "rmse": 11.822,
+        "impliedR2": 0.9994919,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 437,
+        "rmse": 12.107,
+        "impliedR2": 0.9994656,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 427,
+        "rmse": 12.311,
+        "impliedR2": 0.999447,
+        "reportedR2": 0.9994
+      },
+      {
+        "y": 461,
+        "rmse": 11.618,
+        "impliedR2": 0.9995095,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 436,
+        "rmse": 12.127,
+        "impliedR2": 0.9994626,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 430,
+        "rmse": 12.25,
+        "impliedR2": 0.999454,
+        "reportedR2": 0.9995
+      },
+      {
+        "y": 482,
+        "rmse": 11.19,
+        "impliedR2": 0.9995435,
+        "reportedR2": 0.9995
+      }
+    ]
+  },
+  {
+    "id": "doi:10.1371/journal.pone.0350720",
+    "pmcid": "PMC13533427",
+    "catalog": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13533427.1/PMC13533427.1.json",
+    "files": [
+      {
+        "filename": "pone.0350720.g005.webp",
+        "bytes": 56934,
+        "sha256": "23a11055f4324054d9e7bc85656c759bb46b48ac1a04fddad974e4b70387146a"
+      },
+      {
+        "filename": "PMC13533427.1.xml",
+        "bytes": 215058,
+        "sha256": "92d4229c63ee327f1558c0c54d4118ed829fe3be1f6792af5a7f65956e334c6b"
+      }
+    ],
+    "method": "Figure 5 top left, top right and bottom, in that order. Read rows and columns as Normal, Benign and Recall. The panel order implied by Table 5 is Tiny, Base and Small.",
+    "matrices": [
+      {
+        "panel": [
+          [
+            2439,
+            152,
+            90
+          ],
+          [
+            385,
+            480,
+            70
+          ],
+          [
+            32,
+            27,
+            139
+          ]
+        ],
+        "support": [
+          2681,
+          935,
+          198
+        ],
+        "correct": 3058,
+        "total": 3814,
+        "sensitivity": [
+          0.90974,
+          0.51337,
+          0.70202
+        ],
+        "macroF1": 0.680866,
+        "accuracy": 0.8017829050865234
+      },
+      {
+        "panel": [
+          [
+            2525,
+            154,
+            2
+          ],
+          [
+            349,
+            577,
+            9
+          ],
+          [
+            35,
+            23,
+            140
+          ]
+        ],
+        "support": [
+          2681,
+          935,
+          198
+        ],
+        "correct": 3242,
+        "total": 3814,
+        "sensitivity": [
+          0.94181,
+          0.61711,
+          0.70707
+        ],
+        "macroF1": 0.796312,
+        "accuracy": 0.8500262191924489
+      },
+      {
+        "panel": [
+          [
+            2515,
+            157,
+            9
+          ],
+          [
+            366,
+            541,
+            28
+          ],
+          [
+            34,
+            17,
+            147
+          ]
+        ],
+        "support": [
+          2681,
+          935,
+          198
+        ],
+        "correct": 3203,
+        "total": 3814,
+        "sensitivity": [
+          0.93808,
+          0.57861,
+          0.74242
+        ],
+        "macroF1": 0.774749,
+        "accuracy": 0.8398007341373885
+      }
+    ]
+  },
+  {
+    "id": "doi:10.1371/journal.pone.0353628",
+    "pmcid": "PMC13585275",
+    "catalog": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13585275.1/PMC13585275.1.json",
+    "files": [
+      {
+        "filename": "pone.0353628.g011.webp",
+        "bytes": 142326,
+        "sha256": "d513efa35381151f2209d96624258df09e8b8a83683f8f2669233f1e063d682c"
+      },
+      {
+        "filename": "PMC13585275.1.xml",
+        "bytes": 149419,
+        "sha256": "94814b61444bb1b2abf51a6aae2b7413aeb866f5a885d7d271579f8fb78dbded"
+      }
+    ],
+    "imageComparison": [
+      {
+        "method": "region",
+        "similarity": 0.9657,
+        "mirrored": false,
+        "inliers": 41,
+        "leftBox": [
+          0.59,
+          0.0083,
+          0.9846,
+          0.7075
+        ],
+        "rightBox": [
+          0.081,
+          0.0084,
+          0.4754,
+          0.7074
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doi:10.1371/journal.pone.0362862",
+    "pmcid": "PMC13777087",
+    "catalog": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13777087.1/PMC13777087.1.json",
+    "files": [
+      {
+        "filename": "pone.0362862.g008.webp",
+        "bytes": 34050,
+        "sha256": "8502fbd595d2d085a1af1dc7d8cd2b7eb1400b9f1b978dc900e90a47d515a8ef"
+      },
+      {
+        "filename": "pone.0362862.g009.webp",
+        "bytes": 34874,
+        "sha256": "eec0928ebe7ba0ca530e2215a40a0182d4247db127ca5519d0d142d7082dd44c"
+      },
+      {
+        "filename": "PMC13777087.1.xml",
+        "bytes": 164014,
+        "sha256": "fa54731fc1a62892da72c18183f15123711101dd0f5290f15bc807ebcc175b98"
+      }
+    ],
+    "method": "Figures 8 and 9, left then right. Both axes use AD, CN, EMCI and LMCI in that order.",
+    "matrices": [
+      {
+        "panel": [
+          [
+            200,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            173,
+            9,
+            17
+          ],
+          [
+            3,
+            26,
+            148,
+            23
+          ],
+          [
+            3,
+            12,
+            15,
+            170
+          ]
+        ],
+        "support": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "correct": 691,
+        "total": 800,
+        "sensitivity": [
+          1.0,
+          0.865,
+          0.74,
+          0.85
+        ],
+        "macroF1": 0.862404,
+        "accuracy": 0.86375
+      },
+      {
+        "panel": [
+          [
+            200,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            157,
+            24,
+            19
+          ],
+          [
+            0,
+            7,
+            179,
+            14
+          ],
+          [
+            0,
+            1,
+            15,
+            184
+          ]
+        ],
+        "support": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "correct": 720,
+        "total": 800,
+        "sensitivity": [
+          1.0,
+          0.785,
+          0.895,
+          0.92
+        ],
+        "macroF1": 0.899807,
+        "accuracy": 0.9
+      },
+      {
+        "panel": [
+          [
+            183,
+            10,
+            7,
+            0
+          ],
+          [
+            21,
+            145,
+            16,
+            18
+          ],
+          [
+            18,
+            10,
+            165,
+            7
+          ],
+          [
+            12,
+            16,
+            20,
+            152
+          ]
+        ],
+        "support": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "correct": 645,
+        "total": 800,
+        "sensitivity": [
+          0.915,
+          0.725,
+          0.825,
+          0.76
+        ],
+        "macroF1": 0.804916,
+        "accuracy": 0.80625
+      },
+      {
+        "panel": [
+          [
+            188,
+            6,
+            4,
+            2
+          ],
+          [
+            20,
+            138,
+            19,
+            23
+          ],
+          [
+            4,
+            3,
+            184,
+            9
+          ],
+          [
+            7,
+            2,
+            8,
+            183
+          ]
+        ],
+        "support": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "correct": 693,
+        "total": 800,
+        "sensitivity": [
+          0.94,
+          0.69,
+          0.92,
+          0.915
+        ],
+        "macroF1": 0.863163,
+        "accuracy": 0.86625
+      }
+    ]
+  },
+  {
+    "id": "doi:10.3389/fonc.2026.1843939",
+    "pmcid": "PMC13627052",
+    "catalog": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13627052.1/PMC13627052.1.json",
+    "files": [
+      {
+        "filename": "fonc-16-1843939-g003.webp",
+        "bytes": 146672,
+        "sha256": "d3ec1d8583203ab2ac9269602c2e94dac5f181b484d62da1c99f86429a201fa9"
+      },
+      {
+        "filename": "fonc-16-1843939-g004.webp",
+        "bytes": 269044,
+        "sha256": "751d95d462de3424e169a993c8c15e1f75b3c12cd13b7b1fe176d32f07e8a9a5"
+      },
+      {
+        "filename": "PMC13627052.1.xml",
+        "bytes": 61487,
+        "sha256": "c48164dd28a2ec0e841cf11db8fe63b4d095da474b1761361b1187220c265c99"
+      }
+    ],
+    "imageComparison": [
+      {
+        "method": "region",
+        "similarity": 0.99863,
+        "mirrored": false,
+        "inliers": 55,
+        "leftBox": [
+          0.0656,
+          0.0207,
+          0.9713,
+          0.4438
+        ],
+        "rightBox": [
+          0.0597,
+          0.669,
+          0.9821,
+          0.9943
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doi:10.3389/fsurg.2026.1840300",
+    "pmcid": "PMC13582240",
+    "catalog": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13582240.1/PMC13582240.1.json",
+    "files": [
+      {
+        "filename": "Table1.docx",
+        "bytes": 619367,
+        "sha256": "057fbf743dddcce24348319bb259180fe57e33b2e82834d94798e1f2271db4ae"
+      },
+      {
+        "filename": "fsurg-13-1840300-g004.webp",
+        "bytes": 74184,
+        "sha256": "c20de60009733f61d01a6106fce09d3fa106814fd5443ad967767501ab52dd01"
+      },
+      {
+        "filename": "fsurg-13-1840300-g005.webp",
+        "bytes": 74162,
+        "sha256": "96db8165123dfcf9f81a7cca6347aa1ae1b88aa0bd093d18aed59c600cbf021a"
+      },
+      {
+        "filename": "PMC13582240.1.xml",
+        "bytes": 172212,
+        "sha256": "24d5bc87cf6852ac9955c8ba89d1ebc12cb8f66d6c62e8b264b84452db734103"
+      }
+    ],
+    "imageComparison": [
+      {
+        "method": "near",
+        "similarity": 0.9997,
+        "mirrored": false,
+        "rotation": 0
+      }
+    ],
+    "method": "Recalculate Figure 9 with TP, TN, FP and FN set to 27, 37, 3, 3. Compare Table 5 external percentages with the nearest whole number of correct patient decisions over one or 15 trials. Accept a difference up to 0.05 percentage points for rounding. Weighted scores, bootstrap means, or image-level metrics may differ.",
+    "subgroupChecks": [
+      {
+        "group": "T1",
+        "n": 22,
+        "percentage": 87.5,
+        "oneTrial": false,
+        "fifteenTrials": false
+      },
+      {
+        "group": "T2",
+        "n": 24,
+        "percentage": 92.3,
+        "oneTrial": false,
+        "fifteenTrials": false
+      },
+      {
+        "group": "T3",
+        "n": 16,
+        "percentage": 94.7,
+        "oneTrial": false,
+        "fifteenTrials": false
+      },
+      {
+        "group": "T4",
+        "n": 8,
+        "percentage": 95.0,
+        "oneTrial": false,
+        "fifteenTrials": true
+      },
+      {
+        "group": "T2-T4 combined",
+        "n": 48,
+        "percentage": 93.8,
+        "oneTrial": true,
+        "fifteenTrials": true
+      },
+      {
+        "group": "With leukoplakia",
+        "n": 19,
+        "percentage": 90.0,
+        "oneTrial": false,
+        "fifteenTrials": false
+      },
+      {
+        "group": "Without leukoplakia",
+        "n": 51,
+        "percentage": 92.1,
+        "oneTrial": false,
+        "fifteenTrials": false
+      },
+      {
+        "group": "Glottic",
+        "n": 40,
+        "percentage": 91.8,
+        "oneTrial": false,
+        "fifteenTrials": true
+      },
+      {
+        "group": "Supraglottic",
+        "n": 21,
+        "percentage": 90.9,
+        "oneTrial": false,
+        "fifteenTrials": false
+      },
+      {
+        "group": "Subglottic",
+        "n": 3,
+        "percentage": 88.9,
+        "oneTrial": false,
+        "fifteenTrials": true
+      },
+      {
+        "group": "Transglottic",
+        "n": 4,
+        "percentage": 87.5,
+        "oneTrial": false,
+        "fifteenTrials": false
+      },
+      {
+        "group": "Other",
+        "n": 2,
+        "percentage": 85.0,
+        "oneTrial": false,
+        "fifteenTrials": false
+      },
+      {
+        "group": "Benign",
+        "n": 40,
+        "percentage": 92.5,
+        "oneTrial": true,
+        "fifteenTrials": true
+      },
+      {
+        "group": "Malignant",
+        "n": 30,
+        "percentage": 90.0,
+        "oneTrial": true,
+        "fifteenTrials": true
+      }
+    ]
+  },
+  {
+    "id": "doi:10.3390/bioengineering13080850",
+    "pmcid": "PMC13509628",
+    "catalog": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13509628.1/PMC13509628.1.json",
+    "files": [
+      {
+        "filename": "bioengineering-13-00850-g016.webp",
+        "bytes": 51966,
+        "sha256": "7a39961c155a68ae630614067375e82da2de7c88bbfdfba8f69b8208901b0b01"
+      },
+      {
+        "filename": "PMC13509628.1.xml",
+        "bytes": 315822,
+        "sha256": "61b9468d1600608bea0c32517e625dd9dc6c787fbbfd5250adae7b4c1e738e05"
+      }
+    ],
+    "method": "Read Figure 16 a–d in order. Transpose and reverse row and column order. The corrected forms [[TP,FN],[FP,TN]] recover Table 6 in all four panels. This proposed relabeling requires author confirmation.",
+    "panels": [
+      {
+        "observed": [
+          [
+            116,
+            29
+          ],
+          [
+            34,
+            121
+          ]
+        ],
+        "reconstructed": {
+          "panel": [
+            [
+              121,
+              29
+            ],
+            [
+              34,
+              116
+            ]
+          ],
+          "support": [
+            150,
+            150
+          ],
+          "correct": 237,
+          "total": 300,
+          "sensitivity": [
+            0.80667,
+            0.77333
+          ],
+          "macroF1": 0.789942,
+          "accuracy": 0.79
+        }
+      },
+      {
+        "observed": [
+          [
+            129,
+            38
+          ],
+          [
+            21,
+            112
+          ]
+        ],
+        "reconstructed": {
+          "panel": [
+            [
+              112,
+              38
+            ],
+            [
+              21,
+              129
+            ]
+          ],
+          "support": [
+            150,
+            150
+          ],
+          "correct": 241,
+          "total": 300,
+          "sensitivity": [
+            0.74667,
+            0.86
+          ],
+          "macroF1": 0.8027,
+          "accuracy": 0.8033333333333333
+        }
+      },
+      {
+        "observed": [
+          [
+            120,
+            29
+          ],
+          [
+            30,
+            121
+          ]
+        ],
+        "reconstructed": {
+          "panel": [
+            [
+              121,
+              29
+            ],
+            [
+              30,
+              120
+            ]
+          ],
+          "support": [
+            150,
+            150
+          ],
+          "correct": 241,
+          "total": 300,
+          "sensitivity": [
+            0.80667,
+            0.8
+          ],
+          "macroF1": 0.803331,
+          "accuracy": 0.8033333333333333
+        }
+      },
+      {
+        "observed": [
+          [
+            103,
+            6
+          ],
+          [
+            47,
+            144
+          ]
+        ],
+        "reconstructed": {
+          "panel": [
+            [
+              144,
+              6
+            ],
+            [
+              47,
+              103
+            ]
+          ],
+          "support": [
+            150,
+            150
+          ],
+          "correct": 247,
+          "total": 300,
+          "sensitivity": [
+            0.96,
+            0.68667
+          ],
+          "macroF1": 0.819971,
+          "accuracy": 0.8233333333333334
+        }
+      }
+    ]
+  }
+]

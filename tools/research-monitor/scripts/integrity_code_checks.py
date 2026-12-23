@@ -1,10 +1,15 @@
-"""Audit algorithm code disclosures and public repository metadata. Never run repository code."""
+"""Audit algorithm code disclosures and public repositories. Never run repository code.
+
+Exit 75 requests one bounded retry with the same candidate files after a
+transient failure or batch cap. A rate-limit stop never requests a retry.
+"""
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -26,6 +31,11 @@ FUTURE = re.compile(r'\b(?:code|implementation|scripts?|repository|repo|source)\
                     r'to be (?:released|uploaded)|under construction|not yet available|placeholder)\b', re.I)
 GITHUB_BASE = 'https://github.com/'
 TODAY = datetime.now(timezone.utc).date().isoformat()
+RATE_LIMIT = re.compile(r'rate[ _-]*limit|abuse detection|http\s+429', re.I)
+
+
+class RetryableChecks(ValueError):
+    """Required responses are missing and another bounded request is permissible."""
 
 
 def repository(name, linked=False):
@@ -87,7 +97,39 @@ def classify_repo(row, tree):
     return status, code, len(files)
 
 
-def probe(chunk, availability=False):
+def direct_result(row):
+    """Require an explicit result for each requested branch, even an absent one."""
+    if not all(type(row.get(k)) is bool for k in ('isPrivate', 'isDisabled', 'isEmpty')):
+        return None
+    if row['isPrivate'] or row['isDisabled']:
+        return 'unavailable', 0, 0
+    if 'defaultBranchRef' not in row or 'latestRelease' not in row:
+        return None
+    branch = row['defaultBranchRef']
+    if branch is None:
+        if row['isEmpty'] or row['latestRelease'] is not None:
+            return classify_repo(row, True)
+        return 'nonempty', 0, 0
+    if row['isEmpty'] or not isinstance(branch, dict):
+        return None
+    target = branch.get('target')
+    if not isinstance(target, dict) or not isinstance(target.get('tree'), dict):
+        return None
+    tree = target['tree']
+    commit, root = target.get('oid'), tree.get('oid')
+    if not (isinstance(commit, str) and isinstance(root, str) and len(commit) == len(root)
+            and all(re.fullmatch(r'[a-f0-9]{40}|[a-f0-9]{64}', oid) for oid in (commit, root))):
+        return None
+    files = tree.get('entries')
+    if not isinstance(files, list) or not all(isinstance(f, dict) and isinstance(f.get('type'), str)
+                                              and isinstance(f.get('name'), str) for f in files):
+        return None
+    if not files and row['latestRelease'] is None:
+        return 'nonempty', 0, 0
+    return classify_repo(dict(row, object=tree), True)
+
+
+def probe(chunk, availability=False, direct=False):
     # The query contains only validated GitHub slugs. Limit data to availability
     # and root filenames. Do not fetch blobs, credentials, or contributor lists.
     fields = []
@@ -95,8 +137,11 @@ def probe(chunk, availability=False):
         if not name or repository(name) != name:
             raise ValueError('Invalid public repository identifier')
         owner, repo = name.split('/')
-        extra = '' if availability else ' primaryLanguage{name} latestRelease{tagName}'
-        if tree and not availability:
+        extra = '' if availability and not direct else ' primaryLanguage{name} latestRelease{tagName}'
+        if direct:
+            # Unlike a HEAD: lookup, an empty repository returns a valid null branch.
+            extra += ' defaultBranchRef{target{oid ... on Commit{tree{oid entries{name type}}}}}'
+        elif tree and not availability:
             extra += ' object(expression:"HEAD:"){... on Tree{entries{name type}}}'
         fields.append(f'r{i}:repository(owner:"{owner}",name:"{repo}")'
                       '{isPrivate isDisabled isEmpty' + extra + '}')
@@ -104,18 +149,53 @@ def probe(chunk, availability=False):
     try:
         reply = subprocess.run(['gh', 'api', '--hostname', 'github.com', 'graphql', '--input', '-'],
                                input=payload.encode(), capture_output=True, timeout=32)
-        response = json.loads(reply.stdout)
-    except (OSError, ValueError, subprocess.TimeoutExpired):
+    except (FileNotFoundError, PermissionError):
+        return {}, 'invalid'
+    except (OSError, subprocess.TimeoutExpired):
         return {}, 'unavailable'
+    try:
+        response = json.loads(reply.stdout)
+    except ValueError:
+        diagnostic = str(getattr(reply, 'stderr', '')) + str(reply.stdout)
+        if RATE_LIMIT.search(diagnostic):
+            return {}, 'budget'
+        if re.search(r'bad credentials|http\s+40[13]|gh auth login', diagnostic, re.I):
+            return {}, 'invalid'
+        return {}, 'unavailable'
+    if not isinstance(response, dict):
+        return {}, 'invalid'
     data = response.get('data') or {}
     errors = response.get('errors') or []
+    if not isinstance(data, dict) or not isinstance(errors, list) or any(not isinstance(e, dict) for e in errors):
+        return {}, 'invalid'
+    quota = data.get('rateLimit') or {}
+    low = quota.get('remaining', 0) <= max(50, quota.get('limit', 5000) // 5)
+    if direct:
+        if (RATE_LIMIT.search(str(response.get('message', ''))) or
+                any(e.get('type') in ('RATE_LIMITED', 'ABUSE_DETECTED') or
+                    RATE_LIMIT.search(str(e.get('message', ''))) for e in errors)):
+            return {}, 'budget'
+        if re.search(r'(?:bad gateway|gateway timeout|internal server error|service unavailable)',
+                     str(response.get('message', '')), re.I):
+            return {}, 'unavailable'
+        if 'message' in response or any(e.get('type') in ('UNAUTHORIZED', 'VALIDATION_FAILED')
+                                        for e in errors):
+            return {}, 'invalid'
+        if any(not e.get('path') for e in errors):
+            return {}, 'budget' if quota and low else 'partial'
     missing = {e['path'][0] for e in errors if e.get('type') == 'NOT_FOUND' and len(e.get('path') or []) == 1}
     failed = {e['path'][0] for e in errors if e.get('path')}
     out = {}
     for i, (name, signature, tree) in enumerate(chunk):
         key = f'r{i}'
-        if key in missing and not data.get(key):
+        if key in missing and key in data and data[key] is None:
             result = ('unavailable', 0, 0)
+        elif direct:
+            if key in failed or not isinstance(data.get(key), dict):
+                continue
+            result = direct_result(data[key])
+            if result is None:
+                continue
         elif key not in failed and data.get(key) and isinstance(data[key].get('isEmpty'), bool):
             result = classify_repo(data[key], tree and not availability)
             # The server confirmed isEmpty=false, even if no usable tree was returned.
@@ -126,8 +206,8 @@ def probe(chunk, availability=False):
         else:
             continue
         out[name] = [TODAY, signature, *result]
-    quota = data.get('rateLimit') or {}
-    low = quota.get('remaining', 0) < max(50, quota.get('limit', 5000) // 5)
+    if direct and any(e.get('type') == 'FORBIDDEN' for e in errors):
+        return out, 'invalid'
     return out, ('budget' if low else 'partial' if len(out) < len(chunk) else '')
 
 
@@ -140,22 +220,111 @@ def read_priority(path):
     return set(values)
 
 
-def scan_remote(data, linked, cache, maximum, journal, availability=False, priority=()):
+def priority_binding(path, hashes, priority):
+    """Only a retry with the same generated priority file and input manifests can resume."""
+    if path is None:
+        return None
+    stat = path.stat()
+    identity = [os.getenv('GITHUB_RUN_ID'), os.getenv('GITHUB_RUN_ATTEMPT'),
+                stat.st_ino, stat.st_mtime_ns, hashes, sorted(priority)]
+    return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+
+
+def required_projects(data, priority):
+    required = {}
+    for key in priority:
+        if key.lower().startswith('github:'):
+            name = key[7:].lower()
+            if name not in data or data[name][4] != key:
+                raise ValueError('Unknown priority project ' + key)
+            required[name] = data[name][0]
+    return required
+
+
+def fresh_direct(entry, signature):
+    if not isinstance(entry, list) or len(entry) != 5 or entry[:2] != [TODAY, signature]:
+        return False
+    status, code, count = entry[2:]
+    if type(code) is not int or type(count) is not int or not 0 <= code <= count:
+        return False
+    if status == 'source':
+        return code > 0
+    if code:
+        return False
+    if status in ('language', 'docs', 'indeterminate'):
+        return count > 0
+    return status == 'release' or (status in ('empty', 'unavailable', 'nonempty') and count == 0)
+
+
+def refresh_required(required, recovered, cache, maximum, journal, binding):
+    """Check new versions before spending any requests on the background queue."""
+    pending = set(required)
+    for name, signature in required.items():
+        # A same-day cache hit may still predate this collection.
+        if fresh_direct(recovered.get(name), signature):
+            cache[name] = recovered[name]
+            pending.remove(name)
+    calls, stop, transient = 0, False, False
+    if pending and maximum:
+        with ThreadPoolExecutor(max_workers=2) as pool, journal.open('a', encoding='utf-8') as file:
+            # Separate new records from an interrupted final line.
+            if file.tell():
+                file.write('\n')
+            # Retry only unresolved aliases. A single oversized tree must not
+            # invalidate its neighbors or consume an unlimited query budget.
+            for width in (80, 16, 1):
+                names = sorted(pending)
+                for start in range(0, len(names), 2 * width):
+                    if stop or calls >= maximum:
+                        break
+                    chunks = [[(k, required[k], True) for k in names[i:i + width]]
+                              for i in range(start, min(len(names), start + 2 * width), width)]
+                    chunks = chunks[:maximum - calls]
+                    # Drain both in-flight requests before honoring a quota stop.
+                    for chunk, (records, error) in zip(chunks, pool.map(probe, chunks, [False]*2, [True]*2)):
+                        calls += 1
+                        stop |= error in ('budget', 'invalid')
+                        transient |= error in ('partial', 'unavailable')
+                        valid = {k: records[k] for k, sig, _ in chunk if fresh_direct(records.get(k), sig)}
+                        if len(valid) != len(records):
+                            raise ValueError('Invalid direct repository response')
+                        if valid:
+                            cache.update(valid)
+                            pending.difference_update(valid)
+                            file.write(json.dumps({'run': binding, 'direct': valid}, separators=(',', ':')) + '\n')
+                            file.flush()
+                if not pending or stop or calls >= maximum:
+                    break
+    if pending:
+        sample = ', '.join(sorted(pending)[:4])
+        retry = maximum and not stop and (calls >= maximum or transient)
+        exception = RetryableChecks if retry else ValueError
+        raise exception(f'Missing fresh repository checks for {len(pending)} of {len(required)} '
+                        f'new or changed projects after {calls} requests. {sample}')
+    return calls, stop
+
+
+def scan_remote(data, linked, cache, maximum, journal, availability=False, priority=(), binding=None):
+    required = required_projects(data, priority)
+    recovered = restore_journal(journal, cache, binding)
+    calls, stop = refresh_required(required, recovered, cache, maximum, journal, binding)
+    if stop or calls >= maximum:
+        return calls
     jobs = []
     for name in linked | set(data):
-        signature, language, release, future, key, _ = data.get(name, ('linked', False, False, False, '', False))
-        changed = key in priority
-        tree = name in linked or changed or future or not language
+        if name in required:
+            continue
+        signature, language, _, future, _, _ = data.get(name, ('linked', False, False, False, '', False))
+        tree = name in linked or future or not language
         old = cache.get(name)
-        if not changed and old and old[1] == signature and old[0] <= TODAY and (
+        if old and old[1] == signature and old[0] <= TODAY and (
                 date.fromisoformat(TODAY) - date.fromisoformat(old[0])).days < (2 if old[2] == 'unavailable' else 30):
             if availability or not (tree and old[2] in ('language', 'nonempty', 'no-commits') and not old[4]):
                 continue
-        rank = 0 if name in linked else 1 if changed else 2 if future else 3 if not language else 4
+        rank = 0 if name in linked else 1 if future else 2 if not language else 3
         jobs.append((rank, name, signature, tree))
     jobs = sorted(jobs)
     failures = 0
-    calls = 0
     batch = 120 if availability else 80
     with ThreadPoolExecutor(max_workers=2) as pool, journal.open('a', encoding='utf-8') as file:
         for start in range(0, len(jobs), 2*batch):
@@ -171,17 +340,24 @@ def scan_remote(data, linked, cache, maximum, journal, availability=False, prior
                     file.flush()
                 if error or calls % 10 == 0:
                     print('Public repository requests', calls, 'records', len(cache), error, flush=True)
-                if error == 'budget' or failures >= 2:
+                if error in ('budget', 'invalid') or failures >= 2:
                     return calls
     return calls
 
 
-def restore_journal(path, cache):
+def restore_journal(path, cache, binding=None):
+    direct = {}
     if path.is_file():
         for line in path.read_text().splitlines():
             try:
                 batch = json.loads(line)
             except json.JSONDecodeError:
+                continue
+            if not isinstance(batch, dict):
+                continue
+            if 'direct' in batch:
+                if binding and batch.get('run') == binding and isinstance(batch['direct'], dict):
+                    direct.update(batch['direct'])
                 continue
             for name, entry in batch.items():
                 old = cache.get(name)
@@ -191,6 +367,7 @@ def restore_journal(path, cache):
                          old[2] not in ('unchecked', 'nonempty', 'no-commits'))):
                     continue
                 cache[name] = entry
+    return direct
 
 STUDY = re.compile(r'\b(?:algorithms?|classifiers?|artificial intelligence|AI[- ](?:based|model)|'
                    r'vision[- ]language|supervised (?:learning|segmentation)|(?:image|MRI|CT) (?:reconstruction|registration)|'
@@ -394,9 +571,9 @@ def infer_links(papers, projects, seen, data):
             (v['repository'] in projects or v['url'] == GITHUB_BASE + v['repository'])}
 
 
-def audit(papers, projects, xml, previous, maximum, journal, availability=False, data=None, priority=()):
+def audit(papers, projects, xml, previous, maximum, journal, availability=False, data=None, priority=(),
+          binding=None):
     cache = dict(previous.get('repositories', {}))
-    restore_journal(journal, cache)
     seen, linked = {}, set()
     for row in papers:
         key = row['id']
@@ -408,7 +585,7 @@ def audit(papers, projects, xml, previous, maximum, journal, availability=False,
         linked.update(info[3])
     matches = infer_links(papers, projects, seen, data)
     inferred = {entry['repository'] for entry in matches.values()}
-    requests = scan_remote(projects, linked | inferred, cache, maximum, journal, availability, priority) if maximum else 0
+    requests = scan_remote(projects, linked | inferred, cache, maximum, journal, availability, priority, binding)
     # Never reuse a stale response for changed catalog material.
     observed = {name: cache[name] for name in linked | inferred | set(projects)
                 if name in cache and cache[name][1] == (projects[name][0] if name in projects else 'linked')
@@ -466,6 +643,10 @@ def audit(papers, projects, xml, previous, maximum, journal, availability=False,
                        v['repository'] in observed and observed[v['repository']][2] not in
                        ('unchecked', 'nonempty', 'no-commits') for v in matches.values()),
                    requests=requests, issues=dict(Counter(r['rule'] for r in findings)))
+    required = required_projects(projects, priority)
+    if required:
+        summary['priorityProjects'] = len(required)
+        summary['priorityUnavailable'] = sum(observed[k][2] == 'unavailable' for k in required)
     return dict(version=1, checked=TODAY, summary=summary, findings=findings, inferred=matches,
                 articles={k:v for k,v in seen.items() if v[1]=='full'}, repositories=observed)
 
@@ -476,10 +657,10 @@ def main(argv=None):
     parser.add_argument('--xml', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--previous', type=Path)
-    parser.add_argument('--priority', type=Path, help='JSON array of new or changed record IDs')
-    parser.add_argument('--offline', action='store_true')
+    parser.add_argument('--priority', type=Path, help='JSON array of changed IDs. GitHub entries require live checks.')
+    parser.add_argument('--offline', action='store_true', help='Resume required checks only from this run’s journal')
     parser.add_argument('--availability-only', action='store_true',
-                        help='Batch public visibility and empty status checks without root filenames')
+                        help='Skip root filenames only for background checks')
     parser.add_argument('--max-requests', type=int, default=20)
     args = parser.parse_args(argv)
     if not 0 <= args.max_requests <= 2000:
@@ -497,9 +678,14 @@ def main(argv=None):
         parser.error('Unsupported code review cache')
     projects = inventory(args.data)
     papers = list(archive_rows(args.data, 'papers'))
-    result = audit(papers, projects, args.xml, previous, 0 if args.offline else args.max_requests, journal,
-                   args.availability_only, args.data, read_priority(args.priority))
-    if hashes() != original:
+    priority = read_priority(args.priority)
+    binding = priority_binding(args.priority, original, priority)
+    try:
+        result = audit(papers, projects, args.xml, previous, 0 if args.offline else args.max_requests, journal,
+                       args.availability_only, args.data, priority, binding)
+    except RetryableChecks as exc:
+        parser.exit(75, f'{exc}\n')
+    if hashes() != original or binding != priority_binding(args.priority, original, read_priority(args.priority)):
         raise ValueError('Changed input during audit')
     result['sourceHashes'] = original
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=args.output.parent, delete=False) as target:

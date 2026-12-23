@@ -24,7 +24,11 @@ export function identityHash(rows: { id: string; doi?: string | null; pmid?: str
 }
 
 const reports = ["references", "images", "repro"] as const;
+const fieldFiles = ["repository-pass", "confirmed-empty", "priority-reviews"].map(
+  (k) => "integrity/" + k + ".json",
+);
 const files = [
+  ...fieldFiles,
   "publication-updates.json",
   "integrity-reviews.json",
   ...["pubmed", "ledger", "runs", ...reports, ...auditFiles].map((name) => "integrity/" + name + ".json"),
@@ -48,6 +52,8 @@ const file = "data/integrity/admission.json";
 export async function requireAdmission(firstReview = false) {
   const saved = JSON.parse(await readFile(file, "utf8"));
   const current = await binding();
+  const firstDirectory = firstReview && fieldFiles.every((k) => !Object.hasOwn(saved.binding.hashes, k));
+  if (firstDirectory) for (const k of fieldFiles) delete current.hashes[k];
   if (
     firstReview &&
     !saved.binding.hashes["integrity/deep-reviews.json"] &&
@@ -64,7 +70,8 @@ export async function requireAdmission(firstReview = false) {
     current,
     "Archives or evidence changed since screening. Run the full admission gate.",
   );
-  return { ...saved, firstExpansion } as {
+  return { ...saved, firstExpansion, firstDirectory } as {
+    firstDirectory: boolean;
     firstExpansion: boolean;
     checked: string;
     scanned: { paper: number; github: number };

@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import { adjudicate } from "./integrity-direct";
 import assert from "node:assert/strict";
 import { readFile, writeFile, rename } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -53,6 +55,13 @@ export async function evaluate(papers: Paper[], signals: ResearchSignalsData) {
     new Date().toISOString().slice(0, 10),
     caseList.parse((await optional(root + "deep-reviews.json")) ?? []),
   );
+  const priority = await adjudicate(
+    papers,
+    signals.records.filter((r) => r.kind === "github"),
+    result,
+    ledger,
+    new Date().toISOString().slice(0, 10),
+  );
   const expanded = await expandedAudits(
     new Set([
       ...papers.map((p) => p.id),
@@ -64,7 +73,7 @@ export async function evaluate(papers: Paper[], signals: ResearchSignalsData) {
   for (const id of expanded.flags.keys()) {
     if (result.outcomes.get(id) === "retained") result.outcomes.set(id, "changed");
   }
-  return { publication, raw, evidence, expanded, ...result };
+  return { publication, raw, evidence, expanded, priority, ...result };
 }
 
 export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData) {
@@ -126,6 +135,16 @@ export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData
         list.push({ kind, detail: f.detail, url: f.url, review: true });
     }
   }
+  for (const [id, r] of gate.priority) {
+    if (r.outcome === "removed") continue;
+    const detail = r.outcome === "changed" ? "The source has changed since the priority review." : r.summary;
+    (findings[id] ??= []).push({
+      kind: "repro",
+      detail,
+      url: r.links[0].url,
+      review: r.outcome !== "retained",
+    });
+  }
   const screening = {
     checked: admission.checked,
     threshold: 80,
@@ -133,7 +152,7 @@ export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData
     retracted: gate.ledger.filter((d) => d.reason === "retracted").length,
     withdrawn: gate.ledger.filter((d) => d.reason === "withdrawn-duplicate").length,
     riskPapers: gate.ledger.filter((d) => d.kind === "paper" && d.reason === "high-risk").length,
-    riskProjects: gate.ledger.filter((d) => d.kind === "github").length,
+    riskProjects: gate.ledger.filter((d) => d.kind === "github" && d.reason === "high-risk").length,
     imagePapers: images.records.filter((r) => r.figures && active.has(r.id)).length,
     figures: images.records.reduce((sum, r) => sum + (active.has(r.id) ? r.figures : 0), 0),
     referencePapers: references.records.filter((r) => r.sampled && active.has(r.id)).length,
@@ -165,23 +184,46 @@ async function main() {
   const data = await readSnapshotFile(paperPath);
   monitorDataSchema.parse(data);
   const signals = await readSignalArchiveFile(signalPath);
+  const previous = mode === "--apply-reviewed" ? await requireAdmission(true) : undefined;
+  if (mode === "--apply") {
+    const saved = await optional(root + "admission.json");
+    assert.ok(
+      !saved || saved.binding.hashes["integrity/repository-pass.json"],
+      "Apply the reviewed repository cohort before updating the archive.",
+    );
+  }
+  // The upgrade can only apply to the last verified generation. The cohort
+  // import checks all missing IDs, archive hashes, signatures and Git receipts.
+  if (previous?.firstDirectory) {
+    execFileSync("python3", ["scripts/integrity_directory.py", "install"], { stdio: "inherit" });
+  }
   const gate = await evaluate(data.papers, signals);
   console.log(
     JSON.stringify(
-      { mode, removed: gate.removed, reviews: gate.reviews.size, tracked: gate.ledger.length },
+      {
+        mode,
+        removed: gate.removed.filter((r) => r.reason !== "empty-repository"),
+        emptyRemoved: gate.removed.filter((r) => r.reason === "empty-repository").length,
+        reviews: gate.reviews.size,
+        tracked: gate.ledger.length,
+      },
       null,
       2,
     ),
   );
   if (mode === "--preview") return;
-  const previous = mode === "--apply-reviewed" ? await requireAdmission(true) : undefined;
+
   if (previous) {
     assert.ok(
       gate.deep.size > 0 && [...gate.deep.keys()].every((id) => gate.outcomes.has(id)),
       "Unmatched review entry",
     );
     assert.ok(
-      gate.removed.every((r) => gate.deep.get(r.id)?.outcome === "removed"),
+      gate.removed.every(
+        (r) =>
+          gate.deep.get(r.id)?.outcome === "removed" ||
+          (previous.firstDirectory && (r.reason === "empty-repository" || !!r.reviewSha)),
+      ),
       "New exclusions require a fresh screening",
     );
   }
@@ -193,7 +235,7 @@ async function main() {
     const { originalDoi, originalPmid } = publicationIdentity(p);
     return originalDoi || originalPmid;
   }).length;
-  if (!previous || previous.firstExpansion) {
+  if (!previous || previous.firstExpansion || previous.firstDirectory) {
     requireExpanded(gate.expanded.batches, scanned, await inputs(), new Date().toISOString().slice(0, 10));
   }
   if (!previous) {
@@ -213,8 +255,18 @@ async function main() {
   assert.equal(data.papers.length - papers.length + signals.records.length - records.length, ids.size);
   assert.ok(papers.length && records.length, "Archive would be empty");
   assert.ok(
-    ids.size <= Math.max(20, Math.floor((signals.records.length + data.papers.length) * 0.001)),
+    gate.removed.filter((r) => r.reason !== "empty-repository").length <=
+      Math.max(20, Math.floor((signals.records.length + data.papers.length) * 0.001)),
     "Unexpected volume of exclusions. Check the upstream evidence before publishing.",
+  );
+  // Empty histories have their own source- and identity-bound evidence. A
+  // provider-wide failure must not be able to remove a catalog in bulk.
+  const empty = gate.removed.filter((r) => r.reason === "empty-repository");
+  const frozen = previous?.firstDirectory ? (await read(root + "repository-pass.json")).confirmed : 0;
+  assert.ok(
+    empty.every((r) => !!r.emptyProof) &&
+      empty.length <= Math.max(frozen, Math.floor(scanned.github * 0.05), 20),
+    "Unexpected empty repository volume",
   );
   // Persist only the stable identifiers and reasons first. If interrupted, another run
   // replays the decisions before a build can succeed. Git retains the previous source.

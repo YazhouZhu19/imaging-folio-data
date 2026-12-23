@@ -9,7 +9,8 @@ from integrity_repro import archive_rows
 
 def identities(root, label):
     fields = (('title', 'doi', 'pmid', 'version', 'abstract', 'originalAbstract') if label == 'papers'
-              else ('title', 'summary', 'readmeExcerpt', 'relatedUrls', 'license', 'pushedAt'))
+              else ('title', 'summary', 'readmeExcerpt', 'relatedUrls', 'license', 'pushedAt',
+                    'language', 'releaseUrl', 'publishedAt'))
     for row in archive_rows(root, label):
         if row.get('kind') != 'news':
             yield row['id'], sha256(json.dumps([row.get(k) for k in fields],

@@ -132,8 +132,8 @@ screen_archives() (
   stage 'Check public tables, annotation claims, figure results and code disclosure'
   public_args=(--data data --xml "$cache/articles")
   audit=data/integrity
-  code_budget=(--max-requests 32)
-  if [[ "${DEEP:-false}" == true ]]; then code_budget=(--availability-only --max-requests 110); fi
+  code_budget=(--max-requests 120)
+  if [[ "${DEEP:-false}" == true ]]; then code_budget+=(--availability-only); fi
   (
     python3 scripts/integrity_supplements.py --data data --metadata "$cache/pmc-meta" \
       --cache "$RUNNER_TEMP/public-supplements" --workers 3 \
@@ -144,11 +144,17 @@ screen_archives() (
   tables_pid=$!
   (
     status=0
-    GH_TOKEN="$token" timeout 640 python3 scripts/integrity_code_checks.py "${public_args[@]}" \
-      --previous "$audit/codechecks.json" --output "$audit/codechecks.json" --priority "$priority" "${code_budget[@]}" || status=$?
+    code=(scripts/integrity_code_checks.py "${public_args[@]}" --previous "$audit/codechecks.json"
+          --output "$audit/codechecks.json" --priority "$priority")
+    GH_TOKEN="$token" timeout 640 python3 "${code[@]}" "${code_budget[@]}" || status=$?
+    # An incomplete batch gets one bounded retry with the identical candidate
+    # and journal. A provider quota stop never takes this path.
+    if [[ "$status" == 75 ]]; then
+      status=0
+      GH_TOKEN="$token" timeout 240 python3 "${code[@]}" "${code_budget[@]}" || status=$?
+    fi
     if [[ "$status" == 124 ]]; then
-      python3 scripts/integrity_code_checks.py "${public_args[@]}" --previous "$audit/codechecks.json" \
-        --output "$audit/codechecks.json" --offline
+      python3 "${code[@]}" --offline
     elif [[ "$status" != 0 ]]; then exit "$status"; fi
   ) &
   code_pid=$!
@@ -162,6 +168,14 @@ screen_archives() (
   elif [[ "$status" != 0 ]]; then exit "$status"; fi
   wait "$tables_pid"
   wait "$code_pid"
+  stage 'Independently verify empty Git histories, releases and repository identity'
+  status=0
+  confirm=(scripts/integrity_repository_checks.py confirm --data data --previous "$audit/codechecks.json"
+    --output "$audit/confirmed-empty.json" --priority "$priority")
+  GH_TOKEN="$token" timeout 240 python3 "${confirm[@]}" --max-requests 24 || status=$?
+  if [[ "$status" == 124 ]]; then
+    python3 "${confirm[@]}" --max-requests 0
+  elif [[ "$status" != 0 ]]; then exit "$status"; fi
 )
 
 git config user.name 'github-actions[bot]'
@@ -187,6 +201,11 @@ for attempt in 1 2 3; do
     ' > "$diagnostics/signal-limits.json"
   )
   failed=false
+  if [[ ( "$COLLECT" == true || "${DEEP:-false}" == true ) && -f "$monitor/data/integrity/repository-pass.json" ]] &&
+    ! grep -q '"integrity/repository-pass.json"' "$monitor/data/integrity/admission.json"; then
+    stage 'Install the verified repository cohort before collecting a new generation'
+    (cd "$monitor" && node --import tsx scripts/integrity-gate.ts --apply-reviewed)
+  fi
   if [[ "$COLLECT" == true ]]; then
     collect_archives
     if [[ "$(cat "$RUNNER_TEMP/research-collect-exit")" != 0 ||

@@ -1,0 +1,595 @@
+[
+  {
+    "id": "doi:10.1186/s13014-026-02918-6",
+    "fingerprint": "365c385258ae90d9e1e28b9eeb7aac5e9b3997aa1688bc10234f289f8a9a2b4e",
+    "reviewed": "2026-12-23",
+    "summary": "Figure 6 repeats the RMSE chart from Figure 7. The abdomen linear fit described in the text is missing.",
+    "evidence": "The two PMC WebP files are byte-identical at 44,214 bytes each. Their SHA-256 starts with e2ede9147f0217c6. The neighboring figures have different hashes. Both supplements were checked.",
+    "reproduction": "Read the 23 RMSE markers and compared them with Table A5. Using the population variance of 11 measured CT values per protocol, 1 minus RMSE squared divided by variance reproduces all 23 reported R² values at four decimals. Chart readings are approximate.",
+    "result": "Retain with a figure correction request. The supporting measurements are consistent with the RMSE chart. The missing regression plot remains unverified.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Article",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13835745/"
+      },
+      {
+        "label": "Figure 6",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13835745/figure/Fig6/"
+      },
+      {
+        "label": "Figure 7",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13835745/figure/Fig7/"
+      },
+      {
+        "label": "Supplementary Table A5",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13835745.1/13014_2026_2918_MOESM2_ESM.docx"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "doi:10.1371/journal.pone.0350720",
+    "fingerprint": "595c5091e9ddc0026da8929e95643fc29e6a4118dbf9b1cd687c8a9cc0fa40b8",
+    "reviewed": "2026-12-23",
+    "summary": "The class metrics indicate that the Small and Base labels in the Figure 5 caption are likely reversed.",
+    "evidence": "All nine sensitivities from the three matrices agree with Table 5 after swapping those labels. Under that ordering, all three macro-F1 values agree with Table 4. The linked repository contains only a README, license and dependency list.",
+    "reproduction": "Each panel totals 3,814 predictions. In display order, macro-F1 is 68.09%, 79.63% and 77.47%. The inferred Base accuracy is 3,242/3,814 or 85.00%, versus a reported bootstrap mean of 85.5%.",
+    "result": "Retain with a warning. Confirm the caption, bootstrap estimates and prediction files before comparing models.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Figure 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13533427/figure/pone.0350720.g005/"
+      },
+      {
+        "label": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13533427/#pone.0350720.t004"
+      },
+      {
+        "label": "Table 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13533427/#pone.0350720.t005"
+      },
+      {
+        "label": "Repository snapshot",
+        "url": "https://github.com/hoangducquy93/LENS/tree/341654eac3b08edf109661ce533194ed34cb2408"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "doi:10.1371/journal.pone.0353628",
+    "fingerprint": "a80be022fc026642593a582e7e12bc27631a6df78eceb1cd704ae41c0ea93a32",
+    "reviewed": "2026-12-23",
+    "summary": "The two benign examples in Figure 11 show the same ultrasound field and margin of −8.89, with different masks.",
+    "evidence": "The image comparison found 41 alignment inliers and 0.9657 similarity. A separate study documents repeated BUSI images. The figure does not identify its source files or patients.",
+    "reproduction": "The ambiguous cases sum to 121 + 64 + 33 = 218 of 780 images, or 27.95%, matching the text. The fold assignment and mask provenance cannot be reconstructed from the paper.",
+    "result": "Retain with a warning. Check the original BUSI filenames and subject-level split. A duplicate source image or figure assembly error remains possible.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Full record in PMC",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13585275/"
+      },
+      {
+        "label": "Fig 11",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13585275/figure/pone.0353628.g011/"
+      },
+      {
+        "label": "Independent BUSI dataset analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10293973/"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "doi:10.1371/journal.pone.0362862",
+    "fingerprint": "076f5fa2739a6fe681c3eddfd4ef6b825bf18902b7335e6a9eea7ae8de42f2c2",
+    "reviewed": "2026-12-23",
+    "summary": "Three of the four reported accuracy values disagree with the published confusion matrices.",
+    "evidence": "All four matrices balance at 200 test images per class. Figure 9 gives 693 correct after 2D fusion. The text gives 698, while Table 5 implies 696. Recomputed macro-F1 agrees with all four average F1 values at displayed precision.",
+    "reproduction": "The 3D diagonals give 691/800 and 720/800, or 86.375% and 90%. The 2D diagonals give 645/800 and 693/800, or 80.625% and 86.625%. Tables 4 and 5 list 86.87%, 90%, 81.50% and 87%.",
+    "result": "Retain with a warning. The matrices support the direction of improvement. Resolve which predictions produced the advertised effect sizes.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Full record in PMC",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13777087/"
+      },
+      {
+        "label": "Fig 8",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13777087/figure/pone.0362862.g008/"
+      },
+      {
+        "label": "Fig 9",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13777087/figure/pone.0362862.g009/"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "doi:10.3389/fonc.2026.1843939",
+    "fingerprint": "65ec02182a250dc2d4c237c01978ef85e12ca9df85c2984520fca1e9de6690e4",
+    "reviewed": "2026-12-23",
+    "summary": "A surgical panel appears under two different specimen descriptions.",
+    "evidence": "Figure 3A labels the operative field as bilateral ovarian cysts. Figure 4C describes a resected right adnexa. The tissue, background and gloved hand align. Both panels concern one operation.",
+    "reproduction": "The verified source comparison found 55 alignment inliers and 0.99863 similarity for one pair. The report provides no independent operative originals or acquisition times.",
+    "result": "Retain with a warning. Check the panel selection with the operative photographs. This single pair cannot establish contradictory examinations or intent.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Full record in PMC",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627052/"
+      },
+      {
+        "label": "Figure 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627052/figure/f3/"
+      },
+      {
+        "label": "Figure 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627052/figure/f4/"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "doi:10.3389/fsurg.2026.1840300",
+    "fingerprint": "8a490acc9080ab00a825d665665ce36a9924d0a1b5a154e4bfcaa1c0a47d13d7",
+    "reviewed": "2026-12-23",
+    "summary": "The radiomics and ConvNeXt V2 figures repeat one set of results, while the supplementary tables distinguish the models.",
+    "evidence": "Both displays match Table S3. Radiomics Table S2 gives 87.3% training and 84.2% validation accuracy for LASSO with ViT. Table 5 has 11 of 14 external subgroup rates incompatible with one decision per patient. Eight remain incompatible with a simple mean of 15 equal patient-level trials.",
+    "reproduction": "The external confusion counts give 64/70 correct, sensitivity 90%, specificity 92.5%, and Matthews correlation 0.825. These agree with the report. Patient-level precision and F1 are both 90%, versus 90.8% and 90.4% reported.",
+    "result": "Retain with a warning. The authors also discuss image-level scoring and resampling. Clarify the scoring units, averaging and Figure 4 replacement before using subgroup estimates.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Full record in PMC",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13582240/"
+      },
+      {
+        "label": "Figure 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13582240/figure/F4/"
+      },
+      {
+        "label": "Figure 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13582240/figure/F5/"
+      },
+      {
+        "label": "Tables S2–S3 (DOCX)",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13582240.1/Table1.docx"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "doi:10.3390/bioengineering13080850",
+    "fingerprint": "1a31044c51dacf5b324f91fae7b25718088d25571a93581f4e6908c13b1fc724",
+    "reviewed": "2026-12-23",
+    "summary": "The four Figure 16 matrices reconcile exactly with Table 6 after a consistent axis and class-label correction.",
+    "evidence": "Each column totals 150. Transposing the axes and reversing both class orders recovers all 16 published cell counts. Table 7 still assigns a negative diagnosis to 0.9553 and a positive one to 0.56381 under a stated 0.5 threshold.",
+    "reproduction": "Panel d then has 144 true positives, 103 true negatives, 47 false positives and 6 false negatives. Sensitivity is 144/150 or 96%. Accuracy is 247/300 or 82.33%. Only three held-out patients were reported.",
+    "result": "Retain with a warning. Request corrected axes and the probability class definition. The matrix counts themselves reconcile.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Figure 16",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13509628/figure/bioengineering-13-00850-f016/"
+      },
+      {
+        "label": "Table 6",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13509628/#bioengineering-13-00850-t006"
+      },
+      {
+        "label": "Table 7",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13509628/#bioengineering-13-00850-t007"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "github:shreyanshshakya/brain-tumor-segmentation-using-3d-u-net-architectures",
+    "fingerprint": "725a29e8e03d13061a51b8affca7d6be75739d3050b98b4ec264878509bf9831",
+    "reviewed": "2026-12-23",
+    "summary": "This is the earlier public source of the matching results. The comparison chart disagrees with the CSV and saved training history.",
+    "evidence": "All three notebooks, six PNGs and the CSV match the June 7 tree byte for byte. Of 340 August README lines, 336 match June. Author and citation fields differ. The earlier branch has 14 commits and the later branch one. We found no shared byline in the README files or notebook sources. Both use CC0.",
+    "reproduction": "Chart Dice is 0.82, 0.87 and 0.89 versus CSV 0.8057, 0.8157 and 0.8256. The saved baseline log peaks at 0.8057 in epoch 23 of 31. EfficientNet peaks at 0.7991 in epoch 3 of 11. Attention has no saved epoch output. A literal experiment description in its notebook lists Dice 0.6771 and 20 maximum epochs, while the code specifies 50. This may describe another run. Validation uses random patches. No checkpoint was available.",
+    "result": "Retain with a warning as the earlier documented source. Recover the checkpoint, validation patch IDs and individual run logs before relying on the claimed gains.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "June 7 tree",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/tree/90e07ab1e85facebf6d870c5ea100708e5e6f035"
+      },
+      {
+        "label": "August 21 tree",
+        "url": "https://github.com/Shreeyansh00/Brain-tumor-segmentation/tree/28aa66421a1eabcc800c2c72f10906de31b1b7e9"
+      },
+      {
+        "label": "Comparison chart",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/model_comparison.png"
+      },
+      {
+        "label": "Metrics CSV",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/results/Models%20Comparision.csv"
+      },
+      {
+        "label": "Notebooks",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/tree/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/Notebooks"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/blob/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0/LICENSE"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "github:shreeyansh00/brain-tumor-segmentation",
+    "fingerprint": "61c8817861441e9261cf1263deba381f240968a70ccd05c0d52f63857ea56bc9",
+    "reviewed": "2026-12-23",
+    "summary": "A later catalog entry duplicates the June project’s experimental artifacts and changes the suggested citation.",
+    "evidence": "All three notebooks, six PNGs and the CSV match the June 7 tree byte for byte. Of 340 August README lines, 336 match June. Author and citation fields differ. The earlier branch has 14 commits and the later branch one. We found no shared byline in the README files or notebook sources. Both use CC0.",
+    "reproduction": "Chart Dice is 0.82, 0.87 and 0.89 versus CSV 0.8057, 0.8157 and 0.8256. The saved baseline log peaks at 0.8057 in epoch 23 of 31. EfficientNet peaks at 0.7991 in epoch 3 of 11. Attention has no saved epoch output. A literal experiment description in its notebook lists Dice 0.6771 and 20 maximum epochs, while the code specifies 50. This may describe another run. Validation uses random patches. No checkpoint was available.",
+    "result": "Exclude the later entry as a high-risk catalog duplicate. The record supplies no independent run and repeats inconsistent results under different credit. CC0 permits reuse. This decision makes no finding of misconduct.",
+    "outcome": "removed",
+    "links": [
+      {
+        "label": "June 7 tree",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/tree/90e07ab1e85facebf6d870c5ea100708e5e6f035"
+      },
+      {
+        "label": "August 21 tree",
+        "url": "https://github.com/Shreeyansh00/Brain-tumor-segmentation/tree/28aa66421a1eabcc800c2c72f10906de31b1b7e9"
+      },
+      {
+        "label": "Comparison chart",
+        "url": "https://github.com/Shreeyansh00/Brain-tumor-segmentation/blob/28aa66421a1eabcc800c2c72f10906de31b1b7e9/results/model_comparison.png"
+      },
+      {
+        "label": "Metrics CSV",
+        "url": "https://github.com/Shreeyansh00/Brain-tumor-segmentation/blob/28aa66421a1eabcc800c2c72f10906de31b1b7e9/results/Models%20Comparision.csv"
+      },
+      {
+        "label": "Notebooks",
+        "url": "https://github.com/Shreeyansh00/Brain-tumor-segmentation/tree/28aa66421a1eabcc800c2c72f10906de31b1b7e9/Notebooks"
+      },
+      {
+        "label": "License",
+        "url": "https://github.com/Shreeyansh00/Brain-tumor-segmentation/blob/28aa66421a1eabcc800c2c72f10906de31b1b7e9/LICENSE"
+      }
+    ],
+    "grounds": [
+      {
+        "family": "image",
+        "detail": "Three notebooks, six PNGs and the CSV duplicate the June artifacts under changed attribution. The later repository supplies no separate run.",
+        "url": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/tree/90e07ab1e85facebf6d870c5ea100708e5e6f035",
+        "points": 0
+      },
+      {
+        "family": "repro",
+        "detail": "Reported Dice values of 0.82, 0.87 and 0.89 differ from the repository CSV values of 0.8057, 0.8157 and 0.8256. Reuse is permitted. This entry is excluded as unreliable independent evidence.",
+        "url": "https://github.com/Shreeyansh00/Brain-tumor-segmentation/tree/28aa66421a1eabcc800c2c72f10906de31b1b7e9",
+        "points": 0
+      }
+    ]
+  },
+  {
+    "id": "doi:10.1002/ars2.70124",
+    "fingerprint": "df9892aa3bce4b83e5d24485786b0243186481838e23254112a3386cf2d08183",
+    "reviewed": "2026-12-23",
+    "summary": "The reported 83% aligns with balanced accuracy under the axis labels. Other metrics appear to use a different orientation.",
+    "evidence": "Methods specify a stratified 80/20 split after testing cross-validation. Feature selection optimized balanced accuracy. Evaluation specifies overall accuracy and Results describe 83% as global accuracy on the test split. Separately, seven of 34 Table 1 totals disagree, including 185 + 47 = 232 women versus 230.",
+    "reproduction": "Figure 4 shows rows [50, 6] and [3, 10]. Overall accuracy is 60/69 = 86.96%. The labeled axes give (50/56 + 10/13)/2 = 83.10% balanced accuracy. The caption swaps false positives and negatives. Its convention gives 78.42% balanced accuracy and explains 94% sensitivity, 63% specificity and 91.7% F1 for no surgery.",
+    "result": "Kept under review. Clarify class orientation, accuracy definition and cohort counts. A mix of metric labels and axes plausibly explains the differences.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Full text and Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13684103/#ars270124-tbl-0001"
+      },
+      {
+        "label": "Figure 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13684103/#ars270124-fig-0004"
+      },
+      {
+        "label": "Confusion matrix",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13684103.1/ARS2-9999-e70124-g007.webp"
+      },
+      {
+        "label": "PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42909187/"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "doi:10.3390/diagnostics16182979",
+    "fingerprint": "87ade4cccf2d95bc86fbfc3a75e37e68a33c71d381febb10ad81b5755eda46da",
+    "reviewed": "2026-12-23",
+    "summary": "The binary perfusion effect in the abstract and Table 3 cannot be recovered from the published infarction counts.",
+    "evidence": "Table 1 gives 71 infarctions among patients with deficits and 17 among those without. The percentages imply 116 and 56 evaluable patients. Table 3 reports an unadjusted odds ratio of 8.88 for these 172 patients. Independently, six baseline or treatment totals disagree. For example, the clipping groups add to 51, matching 28.5% of 179, but the total is 52.",
+    "reproduction": "The crude odds ratio is (71 × 39)/(45 × 17) = 3.62. All eight possible exclusion splits across 122 and 57 patients yield 2.70–3.80. Even 120 hypothetical allocations including binary imputations yield only 1.91–4.17. The authors excluded the seven missing outcomes. The continuous score model requires individual data.",
+    "result": "Withheld this version for high reliability risk pending the original contingency table, cohort counts and regression output. Intent is undetermined.",
+    "outcome": "removed",
+    "links": [
+      {
+        "label": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605390/#diagnostics-16-02979-t001"
+      },
+      {
+        "label": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605390/#diagnostics-16-02979-t003"
+      },
+      {
+        "label": "Publisher",
+        "url": "https://www.mdpi.com/2075-4418/16/18/2979"
+      },
+      {
+        "label": "PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42793764/"
+      }
+    ],
+    "grounds": [
+      {
+        "family": "repro",
+        "detail": "Table 1 contains six inconsistent baseline or treatment totals. The two clipping groups add to 51, while the total cell reports 52.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605390/#diagnostics-16-02979-t001",
+        "points": 0
+      },
+      {
+        "family": "repro",
+        "detail": "The univariable odds ratio for new infarction in Table 3 is 8.88. A direct calculation from the published binary groups gives 3.62. Neither missing outcomes nor rounding reconciles the comparison.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13605390/#diagnostics-16-02979-t003",
+        "points": 0
+      }
+    ]
+  },
+  {
+    "id": "doi:10.1016/j.ijcrp.2026.200712",
+    "fingerprint": "086f48bb2664ad1ec2865fc44b9d0cef6c8989ca5119c76cf9b271175a8bd000",
+    "reviewed": "2026-12-23",
+    "summary": "The patient flow and main endpoint reconcile. Baseline counts and mortality displays appear to mix analysis populations.",
+    "evidence": "Supplementary Figure 1 gives 344 − 68 = 276 participants. All 18 categorical totals in Table 1 fit a denominator of 285, and 12 disagree with the subgroup sums. Table 2 lists 31 deaths but 29 + 10 = 39 across groups. Figure 2B starts with 220 + 64 = 284 at risk. Figures 2C and 2D share all 12 risk counts at different thresholds.",
+    "reproduction": "For the primary endpoint, Table 2 and Figure 2A agree on groups of 211 and 65. The 66 + 34 = 100 events give 34/100 = 34.0% sensitivity and (211 − 66)/176 = 82.4% specificity, as reported. The adjusted hazard ratio requires the original follow-up data.",
+    "result": "Kept under review. The secondary results need a corrected event table and a common cohort definition before use.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Tables 1 and 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13628683/#tbl1"
+      },
+      {
+        "label": "Participant flow",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13628683.1/mmcfigs1.webp"
+      },
+      {
+        "label": "Figure 2",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13628683.1/gr2.webp"
+      },
+      {
+        "label": "PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42825024/"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "doi:10.3389/fneur.2026.1848551",
+    "fingerprint": "de0c8e25cb52d846b28d6845e276649411e86d23cb9e9439dd784ec8fcc09a49",
+    "reviewed": "2026-12-23",
+    "summary": "Two medication totals conflict with their diagnostic groups. The main diagnostic split is internally consistent.",
+    "evidence": "Table 3 counts patients within each drug category. Patients may receive multiple therapies, but the two diagnosis groups partition this cohort. Ergot alkaloids total 198 + 155 = 353 versus 349. Neuroleptics total 40 + 8 = 48 versus 12. The other 27 rows reconcile.",
+    "reproduction": "The main split is 5,172 + 5,851 = 11,023 and 5,172/11,023 = 46.9%. The printed 40/5,172 gives 0.8%, whereas 4/5,172 rounds to the printed 0.1% and 4 + 8 = 12. The latter is a possible transcription error. No source count was changed.",
+    "result": "Kept under review. Confirm the two rows against the registry export before using these medication frequencies.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13526660/#tab3"
+      },
+      {
+        "label": "Diagnosis groups",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13526660/#tab2"
+      },
+      {
+        "label": "PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42676519/"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "doi:10.1136/jitc-2026-015224",
+    "fingerprint": "71758a1fd96173a7ca1cfea98f384548b4d8932bfe868cc656d3bdd900677bc9",
+    "reviewed": "2026-12-23",
+    "summary": "The repeated secondary benchmark results require clarification. The selected XGBoost model has distinct results.",
+    "evidence": "Supplementary Table 3 rows 138–161 and 170–193 match in 144 of 144 metric cells for TL1 and TL2 across four algorithms and six cohorts. The XGBoost blocks differ in all 36 cells. Four shared prediction sets or a duplicated export could produce the pattern.",
+    "reproduction": "Using the six cohort class counts from Supplementary Table 1, reconstructed integer confusion counts for 270 rows. All 1,350 threshold metrics fit at printed precision. The 324 XGBoost entries match main Table 1 within rounding. Final validation accuracy is (23 + 93)/137 = 84.67%. AUC, feature selection and training need the original predictions or data.",
+    "result": "Kept under review. Obtain the feature matrices and prediction exports before using the TL1 versus TL2 comparison.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Main Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13548247/#T1"
+      },
+      {
+        "label": "Supplementary Table 1",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13548247.1/jitc-14-9-s002.xlsx"
+      },
+      {
+        "label": "Supplementary Table 3",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13548247.1/jitc-14-9-s006.xlsx"
+      },
+      {
+        "label": "PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42692536/"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "arxiv:2609.23026",
+    "fingerprint": "dff6edb0c985b7eded78348918b925264bc836a2816bdf87eea141a75261e5bf",
+    "reviewed": "2026-12-23",
+    "summary": "The preprint promises code and a 3D Slicer plug-in upon publication.",
+    "evidence": "The 17-page preprint names this repository in the abstract. The arXiv record lists version 1 with no journal reference. On 23 December 2026, GitHub returned an empty Git history (409), an empty root and no branches, tags or releases for WenTXuL/BrainIAC.",
+    "reproduction": "Table 1 reports MSSEG FLAIR Dice of 53.6% without adaptation and 64.7% with it under no prompt. The gain is 11.1 percentage points. With BBox+6 the gain is 72.8 − 68.5 = 4.3 points. No implementation was available to rerun.",
+    "result": "Kept the paper under review for a future release. The stated release condition may still be pending.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Preprint v1",
+        "url": "https://arxiv.org/abs/2609.23026v1"
+      },
+      {
+        "label": "Full text, page 9",
+        "url": "https://arxiv.org/pdf/2609.23026v1#page=9"
+      },
+      {
+        "label": "Repository",
+        "url": "https://github.com/WenTXuL/BrainIAC"
+      },
+      {
+        "label": "GitHub commit history",
+        "url": "https://api.github.com/repos/WenTXuL/BrainIAC/commits?per_page=1"
+      },
+      {
+        "label": "GitHub releases",
+        "url": "https://api.github.com/repos/WenTXuL/BrainIAC/releases?per_page=1"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "arxiv:2611.37515",
+    "fingerprint": "e7a7c1764327eec2d93589eeb2f2eb7084cb6780871fb0e693696c85c0159e79",
+    "reviewed": "2026-12-23",
+    "summary": "The authors schedule code and pretrained weights for publication.",
+    "evidence": "Page 17 of the 26-page preprint specifies the timing. Version 1 on arXiv has no journal reference. On 23 December 2026, GitHub returned an empty Git history (409), an empty root and no branches, tags or releases for aloyspx/GALA-3D.",
+    "reproduction": "The seven one-case Dice values in Table 3a average 34.700% for GALA-S and 34.714% for GALA-B. Both round to the reported 34.7%. Fold-level predictions and training weights were unavailable.",
+    "result": "Kept the paper under review for a future release. The record supplies no evidence of an overdue commitment.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Preprint v1",
+        "url": "https://arxiv.org/abs/2611.37515v1"
+      },
+      {
+        "label": "Full text, page 10",
+        "url": "https://arxiv.org/pdf/2611.37515v1#page=10"
+      },
+      {
+        "label": "Repository",
+        "url": "https://github.com/aloyspx/GALA-3D"
+      },
+      {
+        "label": "GitHub commit history",
+        "url": "https://api.github.com/repos/aloyspx/GALA-3D/commits?per_page=1"
+      },
+      {
+        "label": "GitHub releases",
+        "url": "https://api.github.com/repos/aloyspx/GALA-3D/releases?per_page=1"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "arxiv:2612.24295",
+    "fingerprint": "8d0b882a2c9e531d7d0d76e4d2cd3101ced69f7624ba9ce8b7f46f7cac6a555f",
+    "reviewed": "2026-12-23",
+    "summary": "The abstract describes the code as available. The named repository contained no implementation.",
+    "evidence": "Page 1 of the nine-page preprint and the arXiv abstract give the same link. On 23 December 2026, GitHub returned an empty Git history (409), an empty root and no branches, tags or releases for anaanaa/DHA-Net.",
+    "reproduction": "Table 1 reproduces all seven stated improvements over TIRNet. The four MosMedData+ gains are 0.54, 0.58, 0.36 and 0.51 points. The three highlighted QaTa-COV19 gains are 0.22, 0.40 and 0.67. The segmentation pipeline could not be rerun.",
+    "result": "Kept the paper under review for the unsupported availability claim. The underlying model results remain unverified.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Preprint v1",
+        "url": "https://arxiv.org/abs/2612.24295v1"
+      },
+      {
+        "label": "Full text, page 6",
+        "url": "https://arxiv.org/pdf/2612.24295v1#page=6"
+      },
+      {
+        "label": "Repository",
+        "url": "https://github.com/anaanaa/DHA-Net"
+      },
+      {
+        "label": "GitHub commit history",
+        "url": "https://api.github.com/repos/anaanaa/DHA-Net/commits?per_page=1"
+      },
+      {
+        "label": "GitHub releases",
+        "url": "https://api.github.com/repos/anaanaa/DHA-Net/releases?per_page=1"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "arxiv:2612.35162",
+    "fingerprint": "4d27af06bf9b75ef880906491777bb57ce231e385c8ea2e87fbc8ce74ca7e340",
+    "reviewed": "2026-12-23",
+    "summary": "The linked repository does not substantiate the current code availability claim.",
+    "evidence": "The four-page preprint and the arXiv abstract identify this GitHub repository. On 23 December 2026, GitHub returned an empty Git history (409), an empty root and no branches, tags or releases for mtliba/beyond-dice-petct.",
+    "reproduction": "In Table 1, small-lesion recall differs by 0.538 − 0.306 = 0.232 for inherited versus scratch weights. Taylor versus random selection gives 0.535 − 0.538 = −0.003. Both match the text. No prediction files or evaluation code were available to verify patient-level intervals.",
+    "result": "Kept the paper under review for the availability discrepancy. Timing or release errors remain plausible.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "Preprint v1",
+        "url": "https://arxiv.org/abs/2612.35162v1"
+      },
+      {
+        "label": "Full text, page 3",
+        "url": "https://arxiv.org/pdf/2612.35162v1#page=3"
+      },
+      {
+        "label": "Repository",
+        "url": "https://github.com/mtliba/beyond-dice-petct"
+      },
+      {
+        "label": "GitHub commit history",
+        "url": "https://api.github.com/repos/mtliba/beyond-dice-petct/commits?per_page=1"
+      },
+      {
+        "label": "GitHub releases",
+        "url": "https://api.github.com/repos/mtliba/beyond-dice-petct/releases?per_page=1"
+      }
+    ],
+    "grounds": []
+  },
+  {
+    "id": "doi:10.1109/tmi.2026.3735241",
+    "fingerprint": "ba594346d8ffe12905708571900ec588f0e4d640a6c24d1a797f5e3e6faa3ee0",
+    "reviewed": "2026-12-23",
+    "summary": "The public abstract claims available code. The linked GitHub repository was empty.",
+    "evidence": "IEEE and PubMed identify the same paper and repository. Europe PMC and OpenAlex identify no open full text. On 23 December 2026, GitHub returned an empty Git history (409), an empty root and no branches, tags or releases for hongzezhu/HyCoRG.",
+    "reproduction": "The abstract reports BLEU-4 of 0.136 and clinical F1 of 0.515 on MIMIC-CXR. No implementation, predictions or evaluation script were available from the linked repository. Neither metric could be reproduced.",
+    "result": "Kept the paper under review. A working release and evaluation files are needed to verify the claim.",
+    "outcome": "review",
+    "links": [
+      {
+        "label": "IEEE abstract",
+        "url": "https://ieeexplore.ieee.org/abstract/document/11698668/"
+      },
+      {
+        "label": "PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42758951/"
+      },
+      {
+        "label": "Repository",
+        "url": "https://github.com/hongzezhu/HyCoRG"
+      },
+      {
+        "label": "GitHub commit history",
+        "url": "https://api.github.com/repos/hongzezhu/HyCoRG/commits?per_page=1"
+      },
+      {
+        "label": "GitHub releases",
+        "url": "https://api.github.com/repos/hongzezhu/HyCoRG/releases?per_page=1"
+      }
+    ],
+    "grounds": []
+  }
+]

@@ -1,3 +1,4 @@
+import type { PriorityNote } from "./integrity-direct";
 import assert from "node:assert/strict";
 import { checkIntegrity, publicationIdentity } from "../lib/integrity";
 import type { Paper } from "../lib/types";
@@ -8,6 +9,7 @@ import type { verifiedGate } from "./integrity-gate";
 type Kind = "paper" | "github";
 type Finding = { family: string; detail: string; detailZh?: string; url?: string; points?: number };
 type Decision = {
+  priority?: PriorityNote;
   id: string;
   kind: Kind;
   title: string;
@@ -50,11 +52,13 @@ export function createIntegrityReport(
   collectedAt: string,
 ) {
   const { checked, scanned } = admission;
-  const records: Decision[] = gate.ledger.map(({ fingerprint: _, ...r }) => ({
-    ...r,
-    title: r.title || r.doi || r.id,
-    state: "removed",
-  }));
+  const records: Decision[] = gate.ledger.map(
+    ({ fingerprint: _, emptyProof: _proof, reviewSha: _sha, ...r }) => ({
+      ...r,
+      title: r.title || r.doi || r.id,
+      state: "removed",
+    }),
+  );
   const projects = signals.records.filter((r) => r.kind === "github");
   // Evaluate every paper in the archive, including works outside the visible catalog.
   for (const p of papers) {
@@ -80,7 +84,7 @@ export function createIntegrityReport(
         points: 0,
       });
     }
-    if (!evidence.length && !gate.deep.has(p.id)) continue;
+    if (!evidence.length && !gate.deep.has(p.id) && !gate.priority.has(p.id)) continue;
     const { originalDoi, originalPmid } = publicationIdentity(p);
     const review =
       !!extra?.length ||
@@ -102,7 +106,7 @@ export function createIntegrityReport(
   for (const p of projects) {
     const r = gate.reviews.get(p.id);
     const extra = gate.expanded.flags.get(p.id);
-    if (r || extra || gate.deep.has(p.id))
+    if (r || extra || gate.deep.has(p.id) || gate.priority.has(p.id))
       records.push({
         id: p.id,
         title: p.title,
@@ -110,7 +114,7 @@ export function createIntegrityReport(
         url: p.url,
         date: checked,
         score: r?.score ?? 0,
-        state: r?.score || extra ? "review" : "context",
+        state: r?.score || extra || r?.identityChanged ? "review" : "context",
         evidence: [...(extra ?? []), ...(r?.evidence ?? [])],
       });
   }
@@ -121,6 +125,14 @@ export function createIntegrityReport(
     const { triggers, fingerprint, grounds, id, ...details } = reviewed;
     item.deep = { ...details, outcome };
     if (item.state !== "removed") item.state = outcome === "retained" ? "context" : "review";
+  }
+  for (const item of records) {
+    const priority = gate.priority.get(item.id);
+    if (!priority) continue;
+    item.priority = priority;
+    if (item.state !== "removed")
+      item.state =
+        priority.outcome === "retained" && !gate.expanded.flags.has(item.id) ? "context" : "review";
   }
   const order = { removed: 0, review: 1, context: 2 };
   records.sort((a, b) => order[a.state] - order[b.state] || b.score - a.score || a.id.localeCompare(b.id));

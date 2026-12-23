@@ -2,6 +2,8 @@
 
 [Full-library checks for public data, labels, images and repository disclosure](extended-screening.md)
 
+The [subsequent priority review](repository-review.md) covers 17 papers and two software projects. The original counts below describe the earlier decision date. The public register shows the current decision alongside dated evidence from both rounds.
+
 [Open the case register](https://yazhouzhu19.github.io/research-monitor/integrity/#deep-all) · [Review records](../data/integrity/deep-reviews.json) · [Exclusion ledger](../data/integrity/ledger.json)
 
 On 23 December 2026 the review covered every entry in the previous queue. Of 195 papers, 168 remained without an open flag, 26 remained with a warning and one was withheld. Of six projects, two remained without an open flag, three remained with warnings and one was withheld. The two exclusions concern the reliability of the available evidence. Neither establishes intent. Earlier publication-status exclusions remain in the ledger separately.

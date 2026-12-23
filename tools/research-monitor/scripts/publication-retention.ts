@@ -68,7 +68,22 @@ export async function prunePublishedShards(
   const current = await collectReferences(dataDirectory, false, names);
   const previous = previousDataDirectory ? await collectReferences(previousDataDirectory, true, names) : [];
   const currentPaths = new Set(current.map((r) => r.path));
-  const forbidden = excludedIds.map((id) => Buffer.from(JSON.stringify(id)));
+  const forbidden = new Set(excludedIds);
+  function containsExcluded(body: Buffer) {
+    if (!forbidden.size) return false;
+    // Match entire identifiers in one traversal, including escaped slashes.
+    const pending: unknown[] = [JSON.parse(body.toString("utf8"))];
+    while (pending.length) {
+      const item = pending.pop();
+      if (typeof item === "string" && forbidden.has(item)) return true;
+      if (item && typeof item === "object")
+        for (const [k, v] of Object.entries(item)) {
+          if (forbidden.has(k)) return true;
+          pending.push(v);
+        }
+    }
+    return false;
+  }
   const keep = new Map<string, Reference>();
   for (const reference of [...current, ...previous]) {
     const existing = keep.get(reference.path);
@@ -92,7 +107,7 @@ export async function prunePublishedShards(
     }
     // A withdrawn record must not survive as a separately fetchable previous shard.
     // Verified current shards already passed the record-level gate.
-    if (!currentPaths.has(reference.path) && forbidden.some((key) => body.includes(key))) {
+    if (!currentPaths.has(reference.path) && containsExcluded(body)) {
       keep.delete(reference.path);
       continue;
     }

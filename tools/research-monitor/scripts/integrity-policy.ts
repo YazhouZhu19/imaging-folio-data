@@ -13,7 +13,29 @@ const day = z.iso.date();
 const pmid = z.string().regex(/^[1-9]\d*$/);
 const doi = z.string().regex(/^10\.\d{4,9}\/[^\s]+$/);
 const panel = z.object({ id, label: id, source: z.string() });
-const reason = z.enum(["retracted", "withdrawn-duplicate", "high-risk"]);
+const reason = z.enum(["retracted", "withdrawn-duplicate", "high-risk", "empty-repository"]);
+const slug = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.-]{1,100}$/)
+  .refine((s) => ![".", ".."].includes(s.split("/")[1]));
+export const emptyProof = z
+  .object({
+    name: slug,
+    canonical: slug,
+    nodeId: id,
+    createdAt: z.iso.datetime({ offset: true }),
+    stamp: z.iso.datetime({ offset: true }),
+    sig: z.string().regex(/^[a-f0-9]{16}$/),
+    status: z.literal("empty"),
+    isEmpty: z.literal(true),
+    head: z.null(),
+    defaultBranch: z.null(),
+    release: z.literal(false),
+    branches: z.literal(0),
+    tags: z.literal(0),
+    releases: z.literal(0),
+  })
+  .strict();
 const category = z.enum(["image", "reference", "repro", "publication"]);
 const flag = z.object({ family: category, points: count.max(45), detail: id, url: z.string().max(4096) });
 // Individually adjudicated case records only. Never infer incompatible dates
@@ -45,6 +67,11 @@ function reviewedImages(flags: z.infer<typeof flag>[]) {
   );
 }
 const exclusion = z.object({
+  emptyProof: emptyProof.optional(),
+  reviewSha: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
   panelConflict: panelConflict.optional(),
   id,
   kind: z.enum(["paper", "github"]),
@@ -63,15 +90,40 @@ const exclusion = z.object({
 export const ledgerSchema = z.array(
   exclusion.refine(
     (d) =>
-      d.reason === "high-risk"
-        ? !!d.fingerprint &&
-          (d.panelConflict
-            ? d.kind === "paper" && !!d.doi && d.score === 0 && reviewedImages(d.evidence)
-            : d.score === combine(d.evidence).score && combine(d.evidence).remove)
-        : d.kind === "paper" &&
-          !!(d.doi || d.pmid) &&
+      d.reason === "empty-repository"
+        ? !!d.emptyProof &&
+          !d.reviewSha &&
+          !d.panelConflict &&
+          d.id === "github:" + d.emptyProof.name &&
+          d.kind === "github" &&
+          !!d.fingerprint &&
+          !d.doi &&
+          !d.pmid &&
           d.score === 0 &&
-          d.evidence.every((f) => f.family === "publication" && f.points === 0 && link(f.url)),
+          d.evidence.length === 1 &&
+          d.evidence[0].family === "repro" &&
+          d.evidence[0].points === 0 &&
+          d.evidence[0].url === "https://github.com/" + d.emptyProof.canonical &&
+          d.date === d.emptyProof.stamp.slice(0, 10)
+        : d.emptyProof
+          ? false
+          : d.reviewSha
+            ? d.reason === "high-risk" &&
+              !!d.fingerprint &&
+              !d.panelConflict &&
+              d.score === 0 &&
+              d.evidence.length === 2 &&
+              d.evidence[0].url !== d.evidence[1].url &&
+              d.evidence.every((f) => f.points === 0 && f.family !== "publication" && !!link(f.url))
+            : d.reason === "high-risk"
+              ? !!d.fingerprint &&
+                (d.panelConflict
+                  ? d.kind === "paper" && !!d.doi && d.score === 0 && reviewedImages(d.evidence)
+                  : d.score === combine(d.evidence).score && combine(d.evidence).remove)
+              : d.kind === "paper" &&
+                !!(d.doi || d.pmid) &&
+                d.score === 0 &&
+                d.evidence.every((f) => f.family === "publication" && f.points === 0 && link(f.url)),
     "Invalid source for exclusion",
   ),
 );
@@ -232,7 +284,7 @@ export function triggerDigest(flags: Flag[]) {
     .update(JSON.stringify(flags.map((f) => JSON.stringify([f.family, f.detail, f.url, f.points])).sort()))
     .digest("hex");
 }
-type Entry = { score: number; remove: boolean; evidence: Flag[] };
+type Entry = { score: number; remove: boolean; evidence: Flag[]; identityChanged?: boolean };
 export function combine(flags: Flag[]): Entry {
   const strongest = new Map<string, Flag>();
   for (const f of flags) if ((strongest.get(f.family)?.points ?? -1) < f.points) strongest.set(f.family, f);

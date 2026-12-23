@@ -2,7 +2,7 @@
 
 The [Potential issues](https://yazhouzhu19.github.io/research-monitor/integrity/#signals) panel lists screening leads with evidence and links. A record can appear in more than one category. Total counts use unique catalog identifiers. Multiple versions of a work can have separate identifiers.
 
-These checks run alongside the [existing rules](integrity-policy.md) and [case reviews](deep-review.md). They add zero risk points. A new discrepancy can reopen a reviewed case. Automatic exclusions still require the existing retraction or high-risk criteria. No statistical test here measures a probability of fraud. Judging intent requires additional evidence.
+These checks run alongside the [existing rules](integrity-policy.md) and [case reviews](deep-review.md). They add zero risk points. A new discrepancy can reopen a reviewed case. A separate [repository check](repository-review.md) removes confirmed empty projects for lack of content. Publication status, high-risk evidence and project availability have separate decisions. No statistical test here measures a probability of fraud. Judging intent requires additional evidence.
 
 ## What the evidence supports
 
@@ -23,6 +23,8 @@ Two examples from the initial scan illustrate the need for context. A [threshold
 The hourly publication job starts at minute 23 UTC. The 03:23 UTC job uses a wider request budget. Scheduling can be delayed. Each candidate generation is screened before publication. The gate checks the count of all papers and GitHub projects, dates and both input-manifest digests for all four reports. It rejects absent, stale or mismatched reports. An unchanged release can reuse its bound evidence. The initial upgrade also verifies the prior admission before accepting the four additional reports.
 
 Every metadata record participates. Some methods require additional material. New or changed works and linked repositories receive priority. External limits can leave checks pending. Subsequent runs resume outstanding work and refresh expired observations. Coverage counts refer to their own method. A successful partial assessment does not certify a record. Raw article text, downloaded spreadsheets and pixels are excluded from the public report.
+
+New or materially changed GitHub projects require a direct response before this candidate edition can replace the published one. The same rule applies to timeout recovery. A GitHub response that identifies an inaccessible project is a review finding. Missing responses and transient errors leave the previous edition in place.
 
 To repeat the table pass, run these commands from the research monitor directory with a dedicated local scratch directory.
 

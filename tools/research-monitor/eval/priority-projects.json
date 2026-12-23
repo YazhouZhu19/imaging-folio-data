@@ -1,0 +1,139 @@
+{
+  "license": "CC0-1.0",
+  "matches": [
+    {
+      "path": "Notebooks/AttentionEfficientNet.ipynb",
+      "sha256": "7671ba4aff8812ae201bfd3d767f770d8796f75e85bdc5feb96b1be0863c1028",
+      "size": 34811,
+      "gitBlob": "ff16fbb20bb0fea384a9198aa825e498717c4ff2"
+    },
+    {
+      "path": "Notebooks/EfficientNet.ipynb",
+      "sha256": "1b00995bfa840932f3b70c82d8bed6cef0dd7526d086b0234cb80d0815011aa3",
+      "size": 229941,
+      "gitBlob": "e463c7693f389b17bbd745e84a8602d73cba85b2"
+    },
+    {
+      "path": "Notebooks/baseline.ipynb",
+      "sha256": "49878cc73100255fe60dbb114286722af8ecff3d245b8efda0a717e929cbe143",
+      "size": 409995,
+      "gitBlob": "a4015c4efa9f2f16ece56ba361ff968158e84c51"
+    },
+    {
+      "path": "results/Models Comparision.csv",
+      "sha256": "5ba24bd5d881df1003e2968a98101bf0dfa4d2bc9e0975d202a1fb1e9c93f5dd",
+      "size": 125,
+      "gitBlob": "97395958108c71d7234bc9abe676234c341d5b0a"
+    },
+    {
+      "path": "results/model_comparison.png",
+      "sha256": "2d8d072d1fbb8531b4fc2c12cb97e135eca02ccec780e40faf96a2fbcfa13b51",
+      "size": 32199,
+      "gitBlob": "04185fa6d1096b858e3b73b4f6a697680fd021fc"
+    },
+    {
+      "path": "results/patient1_results.png",
+      "sha256": "f4d0e6ace411d2c054e87436e21826b3344aeef7538c4a4d63d0597737fc63c9",
+      "size": 67406,
+      "gitBlob": "ff88e65ab235aa4e1eb0aa246e9983198976bfe5"
+    },
+    {
+      "path": "results/patient2_results.png",
+      "sha256": "6f27e966ac21d76146df77408573ca1d1176f61f09d768c8c94a3acd0499df30",
+      "size": 53552,
+      "gitBlob": "bff44e1cb4345b97cf175bb2a1ab064d073fdd0a"
+    },
+    {
+      "path": "results/training_curves/dice_comparison.png",
+      "sha256": "6b80cd94cb2a1b0135ed9fef6924675a95ab3555d56539c7b7914bf424b4b09b",
+      "size": 363213,
+      "gitBlob": "eec95bc65a42f1fa19c4743fd62e0958818a5c66"
+    },
+    {
+      "path": "results/training_curves/iou_comparison.png",
+      "sha256": "94d7b88a9299bf3ca8948d0852f6595fc28c3ffe3e4429336e920482181ac229",
+      "size": 360940,
+      "gitBlob": "a1a622836be9c0fde894f5bee21883fd182b3655"
+    },
+    {
+      "path": "results/training_curves/loss_comparison.png",
+      "sha256": "6fbe8f7d00d50d998e94ccce69e707aa62981a8ece47caab11dec7cff00dd450",
+      "size": 188520,
+      "gitBlob": "cbe2feb8e4334b20b827b68804b6607138a4d993"
+    }
+  ],
+  "versions": {
+    "ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures": {
+      "commit": "f78ff6c8257f2fbc08ea78906a34786bde6eb8c0",
+      "heads": {
+        "LICENSE": "354f1e04f1247b3ddcbfc83b7519594d0f1ba261",
+        "Notebooks": "af9ae8c2036a2bb3cc1e0ce4b393c4d6817cdaee",
+        "README.md": "440d4cd41f3ca97da27fab298073883646fc6834",
+        "results": "3da20f14a634941665b90f0dd4c1d4094f2d3153"
+      },
+      "commits": 14,
+      "initial": "c9fdafdf7f5428470c93088808461afe5fd7964a",
+      "initialCommitDate": "2026-06-06T07:28:25Z",
+      "publicFork": false,
+      "source": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/tree/f78ff6c8257f2fbc08ea78906a34786bde6eb8c0",
+      "branches": [
+        "main"
+      ],
+      "tags": 0,
+      "releases": 0
+    },
+    "Shreeyansh00/Brain-tumor-segmentation": {
+      "commit": "28aa66421a1eabcc800c2c72f10906de31b1b7e9",
+      "heads": {
+        "LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+        "Notebooks": "af9ae8c2036a2bb3cc1e0ce4b393c4d6817cdaee",
+        "README.md": "d44b3fd8f49572d82015b4b33f7418298a05829e",
+        "results": "3da20f14a634941665b90f0dd4c1d4094f2d3153"
+      },
+      "commits": 1,
+      "initial": "28aa66421a1eabcc800c2c72f10906de31b1b7e9",
+      "initialCommitDate": "2026-08-21T19:49:45Z",
+      "publicFork": false,
+      "source": "https://github.com/Shreeyansh00/Brain-tumor-segmentation/tree/28aa66421a1eabcc800c2c72f10906de31b1b7e9",
+      "branches": [
+        "main"
+      ],
+      "tags": 0,
+      "releases": 0
+    }
+  },
+  "earlierSnapshot": {
+    "source": "https://github.com/ShreyanshShakya/Brain-Tumor-Segmentation-using-3D-U-Net-Architectures/tree/90e07ab1e85facebf6d870c5ea100708e5e6f035",
+    "commitDate": "2026-06-07T10:21:38Z",
+    "commit": "90e07ab1e85facebf6d870c5ea100708e5e6f035",
+    "readmeGitBlob": "28a42ac09de49320fc9fdf634f5acd4f64cc4803"
+  },
+  "chart": {
+    "Dice": [
+      0.82,
+      0.87,
+      0.89
+    ],
+    "IoU": [
+      0.71,
+      0.78,
+      0.8
+    ]
+  },
+  "csv": {
+    "Dice": [
+      0.8057,
+      0.8157,
+      0.8256
+    ],
+    "IoU": [
+      0.7349,
+      0.7427,
+      0.7575
+    ]
+  },
+  "method": "Verified each file against its Git blob at the two pinned default branches. Compared ten SHA-256 digests with one another and Git blob IDs with the June 7 tree. A separate comparison of the June 7 and August 21 README files found 336 matching lines after normalizing line endings. Author and citation details differ. The CC0 release permits reuse. This review concerns duplicate catalog evidence and conflicting values only.",
+  "history": "Checked both complete public main-branch histories from their initial commits. All 14 commits in the earlier project were attributed to its account. The later project has a single initial commit under a different account. No reciprocal attribution or joint byline appeared in the two README files or the notebook source.",
+  "matchedReadmeLines": 336,
+  "laterReadmeLines": 340
+}

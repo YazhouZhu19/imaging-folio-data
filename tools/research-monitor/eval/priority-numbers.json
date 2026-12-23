@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "checked": "2026-12-23",
+  "countOrder": "Conflicts give total, first group and second group in original row order.",
+  "codeObservation": "All five linked public repositories returned empty-history status 409, an empty root, and no branches, tags or releases. Repository IDs identify the checked projects.",
+  "records": {
+    "doi:10.1002/ars2.70124": {
+      "outcome": "review",
+      "sources": [{"file": "PMC13684103.xml", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13684103.1/PMC13684103.1.xml", "sha256": "17aebcb310291abdccd252ad7f170193335912e3d077fc550d249682d560f074"}, {"file": "ARS2-9999-e70124-g007.webp", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13684103.1/ARS2-9999-e70124-g007.webp", "sha256": "3c08d8511f43acb08b0fefb9ce38696c38e43ad9012785219230e58925158cf6"}],
+      "doi": "10.1002/ars2.70124",
+      "url": "https://doi.org/10.1002/ars2.70124",
+      "pmcid": "PMC13684103",
+      "location": "Figure 4, results and Table 1",
+      "assessment": "Feature selection optimized balanced accuracy. The authors chose a single test split over cross-validation. The figure axes and caption support different conventions. Metric labeling is a plausible explanation.",
+      "inputs": {"matrix": [[50, 6], [3, 10]], "reportedGlobalPct": 83, "reportedSensitivityPct": 94, "reportedSpecificityPct": 63, "reportedF1Pct": 91.7, "conflicts": [[230, 185, 47], [234, 186, 50], [169, 132, 39], [190, 158, 33], [160, 126, 31], [69, 58, 10], [42, 28, 8]]}
+    },
+    "doi:10.3390/diagnostics16182979": {
+      "outcome": "removed",
+      "sources": [{"file": "PMC13605390.xml", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13605390.1/PMC13605390.1.xml", "sha256": "2b8547a7070f8721518a5117a9307b9b3d1f1569ef7a452245e53a6fb04e9080"}],
+      "doi": "10.3390/diagnostics16182979",
+      "url": "https://doi.org/10.3390/diagnostics16182979",
+      "pmcid": "PMC13605390",
+      "location": "Table 1, Table 3 univariable binary predictor, methods and abstract",
+      "assessment": "The unadjusted infarction comparison contradicts every feasible exclusion split. Imputation cannot bridge the gap. Baseline and treatment counts independently fail to reconcile. Withhold this version for reliability pending correction. Intent is undetermined.",
+      "inputs": {"groups": [122, 57], "evaluated": 172, "events": [71, 17], "ratesPct": [61.2, 30.4], "reportedUnadjustedOR": 8.88, "conflicts": [[145, 101, 45], [75, 54, 20], [30, 13, 15], [26, 17, 8], [34, 21, 12], [52, 25, 26]]}
+    },
+    "doi:10.1016/j.ijcrp.2026.200712": {
+      "outcome": "review",
+      "sources": [{"file": "PMC13628683.xml", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13628683.1/PMC13628683.1.xml", "sha256": "c9cbc91b1520640f08194b4ed45bfcda101b50dcfc0fa0fd41a83efe1141098d"}, {"file": "mmcfigs1.webp", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13628683.1/mmcfigs1.webp", "sha256": "a92327edb7593ddcdad8bd049bbd6a5aef78f55adec4e3f68b10cf060e0a545f"}, {"file": "gr2.webp", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13628683.1/gr2.webp", "sha256": "5f93426fbb7127b746204892520873ca83581cd74729686bc262b0fe5ed66405"}],
+      "doi": "10.1016/j.ijcrp.2026.200712",
+      "url": "https://doi.org/10.1016/j.ijcrp.2026.200712",
+      "pmcid": "PMC13628683",
+      "location": "Table 1, Table 2, Figure 2B–D and Supplementary Figure 1",
+      "assessment": "Secondary displays may reflect multiple cohort versions. The primary event split reproduces the reported operating point.",
+      "inputs": {"flow": [344, 68], "totalGroup1Group2TotalPct": [[228, 144, 79, 80.0], [42, 16, 26, 14.7], [133, 70, 58, 46.7], [221, 132, 84, 77.5], [214, 136, 72, 75.1], [62, 36, 25, 21.8], [172, 99, 68, 60.4], [145, 72, 67, 50.9], [40, 24, 15, 14.0], [11, 7, 4, 3.9], [109, 68, 37, 38.2], [143, 88, 49, 50.2], [13, 10, 3, 4.6], [71, 40, 28, 24.9], [20, 13, 7, 7.0], [8, 4, 4, 2.8], [8, 3, 5, 2.8], [67, 31, 34, 23.5]], "deathCounts": [31, 29, 10], "figureDeathGroups": [220, 64], "endpointGroups": [211, 65], "primaryEvents": [66, 34]}
+    },
+    "doi:10.3389/fneur.2026.1848551": {
+      "outcome": "review",
+      "sources": [{"file": "PMC13526660.xml", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13526660.1/PMC13526660.1.xml", "sha256": "d33c95f73946d18e6b5e1bdd1cc49a22c0612a8b282dc5f50e1f4a4357f2c529"}],
+      "doi": "10.3389/fneur.2026.1848551",
+      "url": "https://doi.org/10.3389/fneur.2026.1848551",
+      "pmcid": "PMC13526660",
+      "location": "Table 3, ergot alkaloids and neuroleptics",
+      "assessment": "The reported percentage suggests a possible transcription error in the first diagnosis group. No counts were corrected.",
+      "inputs": {"groups": [5172, 5851], "conflicts": [[349, 198, 155], [12, 40, 8]], "reportedNeurolepticsPct": 0.1}
+    },
+    "doi:10.1136/jitc-2026-015224": {
+      "outcome": "review",
+      "sources": [{"file": "PMC13548247.xml", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13548247.1/PMC13548247.1.xml", "sha256": "75b8218aabf3676957fad64ab1d8a424e34ab358e4adc6c100e5553ef1841141"}, {"file": "jitc-14-9-s002.xlsx", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13548247.1/jitc-14-9-s002.xlsx", "sha256": "0cd4d525535d24f440079e313c8aab88132f3cd4b17f19294cf065fde85d8880"}, {"file": "jitc-14-9-s006.xlsx", "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13548247.1/jitc-14-9-s006.xlsx", "sha256": "482713e2cac0a803976fd59e1e24be383f915a4907f63fc678611a7377971cc9"}],
+      "doi": "10.1136/jitc-2026-015224",
+      "url": "https://doi.org/10.1136/jitc-2026-015224",
+      "pmcid": "PMC13548247",
+      "location": "Supplementary Tables 1 and 3, main Table 1",
+      "assessment": "Same predictions or a duplicated export could explain matching benchmark blocks. The selected XGBoost rows differ. Integer metric consistency does not reproduce AUC.",
+      "inputs": {"negativePositive": [[129, 52], [104, 33], [418, 321], [214, 89], [668, 316], [18, 42]], "repeatRows": [[138, 161], [170, 193]], "metrics": ["AUC", "sensitivity", "specificity", "accuracy", "PPV", "NPV"], "finalValidation": [0.825, 0.69697, 0.89423, 0.84672, 0.67647, 0.90291]}
+    },
+    "arxiv:2609.23026": {
+      "outcome": "review",
+      "sources": [{"file": "2609.23026.pdf", "url": "https://arxiv.org/pdf/2609.23026", "sha256": "1391ea2671937edd351f8eab9c2bd217232bc30854cae7a41014d1afaa64c045"}],
+      "url": "https://arxiv.org/abs/2609.23026v1",
+      "repository": "https://github.com/WenTXuL/BrainIAC",
+      "repoId": 1376928244,
+      "location": "Pages 1 and 9, Table 1, MSSEG FLAIR",
+      "assessment": "Release promised on publication. The preprint lists no journal reference.",
+      "inputs": {"noOnline": [53.6, 68.5], "online": [64.7, 72.8]}
+    },
+    "arxiv:2611.37515": {
+      "outcome": "review",
+      "sources": [{"file": "2611.37515.pdf", "url": "https://arxiv.org/pdf/2611.37515", "sha256": "3c7b3019fa395b0e4f7d4e9793688f845e3eb2913226ec7deb0d058bab94c0db"}],
+      "url": "https://arxiv.org/abs/2611.37515v1",
+      "repository": "https://github.com/aloyspx/GALA-3D",
+      "repoId": 1435953330,
+      "location": "Pages 10 and 17, Table 3a",
+      "assessment": "Publication is the stated trigger for releasing code and weights.",
+      "inputs": {"galaS": [44.4, 31.4, 34.2, 34.0, 9.3, 37.8, 51.8], "galaB": [45.2, 32.2, 36.0, 32.9, 8.7, 36.5, 51.5]}
+    },
+    "arxiv:2612.24295": {
+      "outcome": "review",
+      "sources": [{"file": "2612.24295.pdf", "url": "https://arxiv.org/pdf/2612.24295", "sha256": "63c332a094be71c5b6064e36d6bf06a886db019061de84e409d9e28148ba7b73"}],
+      "url": "https://arxiv.org/abs/2612.24295v1",
+      "repository": "https://github.com/anaanaa/DHA-Net",
+      "repoId": 1496244816,
+      "location": "Pages 1 and 6, Table 1",
+      "assessment": "The public availability claim was unsupported. Seven highlighted differences can be recomputed.",
+      "inputs": {"dha": [75.95, 63.35, 81.74, 69.12, 76.69, 91.63, 84.55], "tir": [75.41, 62.77, 81.38, 68.61, 76.47, 91.23, 83.88]}
+    },
+    "arxiv:2612.35162": {
+      "outcome": "review",
+      "sources": [{"file": "2612.35162.pdf", "url": "https://arxiv.org/pdf/2612.35162", "sha256": "2b36deb8a4c662eca50fd67c6e775bdd0cab8097c474d3d107570d29274d8f7f"}],
+      "url": "https://arxiv.org/abs/2612.35162v1",
+      "repository": "https://github.com/mtliba/beyond-dice-petct",
+      "repoId": 1443801183,
+      "location": "Pages 1 and 3, Table 1",
+      "assessment": "The public availability claim was unsupported. These are differences in small-lesion recall.",
+      "inputs": {"randomInherited": 0.538, "randomScratch": 0.306, "taylor": 0.535}
+    },
+    "doi:10.1109/tmi.2026.3735241": {
+      "outcome": "review",
+      "sources": [{"file": "tmi-epmc.json", "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42758951%20AND%20SRC:MED&format=json&resultType=core", "sha256": "ca06b241d7fd8dccd585fe8adbe5816dd6e213213f0114fbe37ccff98d257260"}],
+      "doi": "10.1109/tmi.2026.3735241",
+      "url": "https://doi.org/10.1109/tmi.2026.3735241",
+      "repository": "https://github.com/hongzezhu/HyCoRG",
+      "repoId": 1365528404,
+      "location": "PubMed 42758951 abstract",
+      "assessment": "No open full text or model outputs were available. The reported scores could not be independently reproduced.",
+      "inputs": {"bleu4": 0.136, "clinicalF1": 0.515}
+    }
+  }
+}
