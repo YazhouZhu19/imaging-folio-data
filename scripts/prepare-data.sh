@@ -84,6 +84,15 @@ screen_archives() (
   "$RUNNER_TEMP/figures/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: -r scripts/integrity-images-requirements.txt
   cache="$RUNNER_TEMP/integrity-cache"
   mkdir -p "$cache"
+  # Public PMC objects are verified against publisher checksums. Only derived
+  # counts and findings enter source control or Pages.
+  mkdir -p "$cache/articles" "$cache/pmc-meta"
+  touch "$cache/articles/.ephemeral"
+  (
+    timeout 750 python3 scripts/integrity_fulltext.py --xml "$cache/articles" --metadata "$cache/pmc-meta" \
+      --priority "$priority" --workers 16 || [[ "$?" == 124 ]]
+  ) &
+  articles_pid=$!
   budget=(--max-papers 200)
   requests=32
   if [[ "${DEEP:-false}" == true ]]; then
@@ -119,6 +128,40 @@ screen_archives() (
     exit "$status"
   fi
   wait "$references_pid"
+  wait "$articles_pid"
+  stage 'Check public tables, annotation claims, figure results and code disclosure'
+  public_args=(--data data --xml "$cache/articles")
+  audit=data/integrity
+  code_budget=(--max-requests 32)
+  if [[ "${DEEP:-false}" == true ]]; then code_budget=(--availability-only --max-requests 110); fi
+  (
+    python3 scripts/integrity_supplements.py --data data --metadata "$cache/pmc-meta" \
+      --cache "$RUNNER_TEMP/public-supplements" --workers 3 \
+      --previous "$audit/supplements.json" --output "$audit/supplements.json"
+    python3 scripts/integrity_data_checks.py "${public_args[@]}" --workers 2 \
+      --previous "$audit/datachecks.json" --output "$audit/datachecks.json" --offline
+  ) &
+  tables_pid=$!
+  (
+    status=0
+    GH_TOKEN="$token" timeout 640 python3 scripts/integrity_code_checks.py "${public_args[@]}" \
+      --previous "$audit/codechecks.json" --output "$audit/codechecks.json" --priority "$priority" "${code_budget[@]}" || status=$?
+    if [[ "$status" == 124 ]]; then
+      python3 scripts/integrity_code_checks.py "${public_args[@]}" --previous "$audit/codechecks.json" \
+        --output "$audit/codechecks.json" --offline
+    elif [[ "$status" != 0 ]]; then exit "$status"; fi
+  ) &
+  code_pid=$!
+  visual=(scripts/integrity_visual.py "${public_args[@]}" --metadata "$cache/pmc-meta"
+          --pixel-cache "$audit/visual-pixels.jsonl" --pixel-seconds 370 --workers 12
+          --previous "$audit/visual.json" --output "$audit/visual.json")
+  status=0
+  timeout 700 "$RUNNER_TEMP/figures/bin/python" "${visual[@]}" || status=$?
+  if [[ "$status" == 124 ]]; then
+    "$RUNNER_TEMP/figures/bin/python" "${visual[@]}" --offline
+  elif [[ "$status" != 0 ]]; then exit "$status"; fi
+  wait "$tables_pid"
+  wait "$code_pid"
 )
 
 git config user.name 'github-actions[bot]'

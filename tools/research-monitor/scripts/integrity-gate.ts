@@ -18,6 +18,7 @@ import type { ResearchSignalsData } from "../lib/research-signals";
 import { readSnapshotFile } from "./snapshot-files";
 import { writePublicSnapshotV3 } from "./public-snapshot";
 import { readSignalArchiveFile, writeSignalArchiveFile, compactSignalArchive } from "./signal-archive";
+import { expandedAudits, requireExpanded } from "./integrity-expanded";
 import { monitorDataSchema } from "../lib/public-data-schema";
 
 const root = "data/integrity/";
@@ -52,7 +53,18 @@ export async function evaluate(papers: Paper[], signals: ResearchSignalsData) {
     new Date().toISOString().slice(0, 10),
     caseList.parse((await optional(root + "deep-reviews.json")) ?? []),
   );
-  return { publication, raw, evidence, ...result };
+  const expanded = await expandedAudits(
+    new Set([
+      ...papers.map((p) => p.id),
+      ...signals.records.filter((r) => r.kind === "github").map((r) => r.id),
+    ]),
+    new Set(result.ledger.map((r) => r.id)),
+    new Date().toISOString().slice(0, 10),
+  );
+  for (const id of expanded.flags.keys()) {
+    if (result.outcomes.get(id) === "retained") result.outcomes.set(id, "changed");
+  }
+  return { publication, raw, evidence, expanded, ...result };
 }
 
 export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData) {
@@ -105,6 +117,14 @@ export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData
     };
     if (first && first.kind !== "publication") findings[id][0] = finding;
     else (findings[id] ??= []).push(finding);
+  }
+  for (const [id, items] of gate.expanded.flags) {
+    for (const f of items) {
+      const kind = f.family.startsWith("image-") ? "image" : "repro";
+      const list = (findings[id] ??= []);
+      if (!list.some((v) => v.kind === kind && v.detail === f.detail))
+        list.push({ kind, detail: f.detail, url: f.url, review: true });
+    }
   }
   const screening = {
     checked: admission.checked,
@@ -173,6 +193,9 @@ async function main() {
     const { originalDoi, originalPmid } = publicationIdentity(p);
     return originalDoi || originalPmid;
   }).length;
+  if (!previous || previous.firstExpansion) {
+    requireExpanded(gate.expanded.batches, scanned, await inputs(), new Date().toISOString().slice(0, 10));
+  }
   if (!previous) {
     requireComplete(scanned, await inputs(), gate.raw);
     const snapshot = identityHash(data.papers);

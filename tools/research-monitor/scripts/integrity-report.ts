@@ -64,7 +64,8 @@ export function createIntegrityReport(
       gate.publication,
     );
     const entry = gate.reviews.get(p.id);
-    const evidence: Finding[] = [...(entry?.evidence ?? [])];
+    const extra = gate.expanded.flags.get(p.id);
+    const evidence: Finding[] = [...(extra ?? []), ...(entry?.evidence ?? [])];
     for (const f of cues.findings) {
       if (f.status === "unknown") continue;
       const source = cues.references.find((r) =>
@@ -82,7 +83,9 @@ export function createIntegrityReport(
     if (!evidence.length && !gate.deep.has(p.id)) continue;
     const { originalDoi, originalPmid } = publicationIdentity(p);
     const review =
-      cues.state === "review" || entry?.evidence.some((f) => f.points || f.family === "publication");
+      !!extra?.length ||
+      cues.state === "review" ||
+      entry?.evidence.some((f) => f.points || f.family === "publication");
     records.push({
       id: p.id,
       title: p.title,
@@ -98,7 +101,8 @@ export function createIntegrityReport(
   }
   for (const p of projects) {
     const r = gate.reviews.get(p.id);
-    if (r || gate.deep.has(p.id))
+    const extra = gate.expanded.flags.get(p.id);
+    if (r || extra || gate.deep.has(p.id))
       records.push({
         id: p.id,
         title: p.title,
@@ -106,8 +110,8 @@ export function createIntegrityReport(
         url: p.url,
         date: checked,
         score: r?.score ?? 0,
-        state: r?.score ? "review" : "context",
-        evidence: r?.evidence ?? [],
+        state: r?.score || extra ? "review" : "context",
+        evidence: [...(extra ?? []), ...(r?.evidence ?? [])],
       });
   }
   for (const item of records) {
@@ -275,8 +279,40 @@ export function createIntegrityReport(
         " records had metrics. Only actual recalculations are counted.",
     });
   }
+  const extension = gate.expanded;
+  const { papers: expandedPapers, projects: expandedProjects } = extension.batches.datachecks.summary;
+  for (const c of extension.coverage) {
+    const total = c.kind === "paper" ? expandedPapers : expandedProjects;
+    checks.push(
+      integrityCoverage({
+        id: c.id,
+        kind: c.kind,
+        total,
+        checked: c.checked,
+        units: c.units,
+        pending: c.id === "code-repo" ? total - c.checked : 0,
+        failed: 0,
+        labelZh: c.label,
+        labelEn: c.label,
+        noteZh: c.note,
+        noteEn: c.note,
+      }),
+    );
+  }
+  const listed = new Set(records.map((r) => r.id));
+  const context = [...papers, ...projects]
+    .filter((r) => !listed.has(r.id) && Object.hasOwn(extension.profiles, r.id))
+    .map((r) => [r.id, r.title, r.url]);
   return {
     schemaVersion: 1,
+    expanded: {
+      checked: extension.checked,
+      papers: expandedPapers,
+      projects: expandedProjects,
+      records: extension.flags.size,
+      profiles: extension.profiles,
+      context,
+    },
     screeningFindings: publication.screening.findings,
     checked,
     collectedAt,

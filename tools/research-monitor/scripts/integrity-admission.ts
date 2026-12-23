@@ -1,3 +1,4 @@
+import { auditFiles } from "./integrity-expanded";
 import { publicationIdentity } from "../lib/integrity";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -21,11 +22,12 @@ export function identityHash(rows: { id: string; doi?: string | null; pmid?: str
     .sort((a, b) => Buffer.compare(Buffer.from(a[0]), Buffer.from(b[0])));
   return createHash("sha256").update(JSON.stringify(ids)).digest("hex");
 }
+
 const reports = ["references", "images", "repro"] as const;
 const files = [
   "publication-updates.json",
   "integrity-reviews.json",
-  ...["pubmed", "ledger", "runs", ...reports].map((name) => "integrity/" + name + ".json"),
+  ...["pubmed", "ledger", "runs", ...reports, ...auditFiles].map((name) => "integrity/" + name + ".json"),
 ];
 async function binding() {
   const hashes: Record<string, string> = {};
@@ -52,12 +54,22 @@ export async function requireAdmission(firstReview = false) {
     current.hashes["integrity/deep-reviews.json"]
   )
     delete current.hashes["integrity/deep-reviews.json"];
+  // On the first expanded run, the old admission binds every original input.
+  // The gate independently requires the new files to match those exact source hashes.
+  const expanded = auditFiles.map((k) => "integrity/" + k + ".json");
+  const firstExpansion = firstReview && expanded.every((k) => !Object.hasOwn(saved.binding.hashes, k));
+  if (firstExpansion) for (const key of expanded) delete current.hashes[key];
   assert.deepEqual(
     saved.binding,
     current,
     "Archives or evidence changed since screening. Run the full admission gate.",
   );
-  return saved as { checked: string; scanned: { paper: number; github: number }; publicationIds: number };
+  return { ...saved, firstExpansion } as {
+    firstExpansion: boolean;
+    checked: string;
+    scanned: { paper: number; github: number };
+    publicationIds: number;
+  };
 }
 export async function saveAdmission(
   scanned: { paper: number; github: number },
