@@ -223,6 +223,8 @@ test("Folio publication hashes the exact catalog and abstract bytes for matching
   const target = await mkdtemp(join(tmpdir(), "folio-edition-"));
   t.after(() => rm(target, { recursive: true, force: true }));
   const papers = Array.from({ length: 8 }, (_, i) => paper(i === 0 ? "__proto__" : String(i)));
+  papers[2].abstract = "The CT segmentation algorithm reported Dice of 107%.";
+  papers[3].abstract = "";
   const relevance = { level: "direct" as const, reasons: ["medical-imaging"] };
   const repos = papers.map((p, i) => ({
     ...repo,
@@ -255,11 +257,28 @@ test("Folio publication hashes the exact catalog and abstract bytes for matching
   };
   const sha = (body: Buffer) => createHash("sha256").update(body).digest("hex");
   const read = (name: string) => readFile(join(target, "data", name));
-  const hash = await writeFolioEdition(target, analysis, papers, signals);
+  const index = {
+    checked: asOf,
+    total: 1,
+    events: [
+      {
+        record: "55",
+        doi: "10.1000/1",
+        pmid: "",
+        noticeDoi: "10.1000/4",
+        noticePmid: "",
+        date: "2027-01-01",
+        type: "retraction" as const,
+      },
+    ],
+  };
+  const hash = await writeFolioEdition(target, analysis, papers, signals, index);
   const raw = await read("folio-edition.json");
   assert.equal(sha(raw), hash);
   assert.deepEqual(raw, await readFile(join(target, "folio-edition.json")));
   const edition = JSON.parse(raw.toString());
+  assert.equal(edition.integrityVersion, 1);
+  assert.deepEqual(edition.publicationIndex, index);
   assert.equal(edition.archive.papers, papers.length);
   assert.equal(edition.archive.signals, signals.length);
   assert.equal(edition.archive.github, 9);
@@ -279,6 +298,13 @@ test("Folio publication hashes the exact catalog and abstract bytes for matching
     assert.equal(rows.length, edition.counts[name]);
     assert.deepEqual(edition[name], rows.slice(0, 5));
     if (name === "papers") {
+      const flags = new Map<string, string>(
+        rows.map((row: { id: string; integrity?: { state: string } }) => [row.id, row.integrity?.state]),
+      );
+      assert.equal(flags.get("1"), "retracted");
+      assert.equal(flags.get("2"), "review");
+      assert.equal(flags.get("3"), "unknown");
+      assert.equal(flags.get("4"), undefined);
       for (const row of rows) {
         assert.equal("abstract" in row, false);
         assert.match(row.abstractFile, /^folio-abstracts\/[0-3][a-f0-9]\.json$/);

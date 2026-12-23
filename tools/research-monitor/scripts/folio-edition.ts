@@ -5,6 +5,13 @@ import { join } from "node:path";
 import type { AnalysisSnapshot } from "../lib/analysis-snapshot";
 import { folioDirections, folioPapers, folioSignals } from "../lib/folio-adapter";
 import type { GitHubSignal, ResearchSignal } from "../lib/research-signals";
+import {
+  catalogIntegrity,
+  publicationIdentity,
+  checkIntegrity,
+  validPublicationIndex,
+  type PublicationIndex,
+} from "../lib/integrity";
 import type { Paper } from "../lib/types";
 
 const digest = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -92,6 +99,9 @@ export async function writeFolioEdition(
   analysis: AnalysisSnapshot,
   papers: readonly Paper[],
   signals: readonly ResearchSignal[],
+  publicationIndex?: PublicationIndex,
+  samples?: ReadonlyMap<string, { figures?: number; sampled?: number; verified?: number }>,
+  integrityReportSha256?: string,
 ) {
   const { sources, result, generatedAt } = analysis;
   assert.equal(papers.length, sources.papers.totalStored, "Folio paper archive does not match the analysis");
@@ -101,6 +111,11 @@ export async function writeFolioEdition(
     "Folio signal archive does not match the analysis",
   );
 
+  if (publicationIndex) {
+    assert.ok(validPublicationIndex(publicationIndex), "Invalid publication index");
+    assert.ok(publicationIndex.checked <= result.asOf, "Publication index is newer than this edition");
+  }
+  const byId = new Map(papers.map((p) => [p.id, p]));
   const works = folioPapers(papers, result.asOf);
   assert.equal(works.length, result.historyTotal, "Folio history differs from the analysis");
   const directions = folioDirections(result, works);
@@ -126,7 +141,17 @@ export async function writeFolioEdition(
     const shard = buckets.get(abstractFile) ?? Object.create(null);
     shard[paper.id] = abstract;
     buckets.set(abstractFile, shard);
-    return { ...paper, abstractFile };
+    // Screen only the displayed version. No propagation to papers merged by relatedDoi.
+    const pmid = byId.get(paper.id)?.pmid;
+    const identity = publicationIdentity({ ...paper, pmid });
+    const result = checkIntegrity({ ...paper, abstract, pmid }, analysis.result.asOf, publicationIndex);
+    return {
+      ...paper,
+      abstractFile,
+      integrity: catalogIntegrity(result),
+      sample: samples?.get(paper.id),
+      ...(!identity.originalDoi && !identity.originalPmid ? { noPublicationId: true } : {}),
+    };
   });
   const abstracts: Record<string, string> = {};
   for (const [path, shard] of buckets) abstracts[path] = await publish(path, shard);
@@ -148,10 +173,29 @@ export async function writeFolioEdition(
     repos: await publish("folio-github.json", repos),
     news: await publish("folio-news.json", news),
   };
+  // Paper findings are already in the on-demand catalog. The advanced
+  // workspace resolves the complete report by hash only when requested.
+  const startupIndex =
+    integrityReportSha256 && publicationIndex?.screening
+      ? {
+          ...publicationIndex,
+          screening: {
+            ...publicationIndex.screening,
+            findings: Object.fromEntries(
+              Object.entries(publicationIndex.screening.findings)
+                .filter(([id, rows]) => id.startsWith("github:") && rows.some((r) => r.review))
+                .slice(0, 20),
+            ),
+          },
+        }
+      : publicationIndex;
   const edition = JSON.stringify({
     asOf: result.asOf,
     generatedAt,
     windowStart: result.windowStart,
+    integrityVersion: 1,
+    publicationIndex: startupIndex,
+    integrityReportSha256,
     totals: result.totals,
     compare: result.comparison,
     directions,

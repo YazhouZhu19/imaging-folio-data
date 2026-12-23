@@ -9,6 +9,8 @@
     "build": "npm run build:data",
     "build:data": "tsc --noEmit && tsx scripts/copy-data.ts && tsx scripts/measure-budget.ts && tsx scripts/check-analysis-publication.ts",
     "measure": "tsx scripts/measure-budget.ts",
+    "integrity:preview": "tsx scripts/integrity-gate.ts --preview",
+    "integrity:apply": "python3 scripts/integrity_repro.py --data data --runs data/integrity/runs.json --output data/integrity/repro.json && tsx scripts/integrity-gate.ts --apply",
     "collect": "tsx scripts/collect.ts",
     "collect:signals": "tsx scripts/collect-signals.ts",
     "test": "node --import tsx --test tests/*.test.ts",

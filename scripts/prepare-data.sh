@@ -53,6 +53,74 @@ collect_archives() (
   node --import tsx scripts/signal-archive-cli.ts compact data/research-signals.json "$signals"
 )
 
+# A candidate snapshot stays on the runner until the checks, rewritten source,
+# publication and resource budgets all validate. The cache is never committed.
+screen_archives() (
+  cd "$monitor"
+  snapshot="$RUNNER_TEMP/research-integrity-input.json"
+  priority="$RUNNER_TEMP/integrity-priority.json"
+  stage 'Bind full-library screening to the candidate archives'
+  node --import tsx scripts/snapshot-cli.ts export data/papers.json "$snapshot"
+  if [[ "$COLLECT" == true ]]; then
+    python3 scripts/integrity_priority.py --data data --output "$priority" \
+      --papers "$RUNNER_TEMP/archive-before" --signals "$RUNNER_TEMP/signals-before"
+  else
+    printf '[]\n' > "$priority"
+  fi
+  # A first, precomputed publication audit already binds both registries to
+  # this snapshot. Subsequent admissions always retrieve both indexes.
+  if [[ "$COLLECT" == true || -f data/integrity/admission.json ]]; then
+    stage 'Check all original identifiers against Retraction Watch and PubMed'
+    curl --fail --silent --show-error --location --proto '=https' --retry 3 \
+      --max-time 150 --max-filesize 209715200 --output "$RUNNER_TEMP/retraction-watch.csv" \
+      'https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv'
+    python3 scripts/publication_updates.py --csv "$RUNNER_TEMP/retraction-watch.csv" \
+      --papers "$snapshot" --ledger data/integrity/ledger.json --output data/publication-updates.json
+    timeout 300 python3 scripts/integrity_pubmed.py --papers "$snapshot" --output data/integrity/pubmed.json
+
+  fi
+  stage 'Examine all local evidence and prioritize new or changed works'
+  python3 -m venv "$RUNNER_TEMP/figures"
+  "$RUNNER_TEMP/figures/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: -r scripts/integrity-images-requirements.txt
+  cache="$RUNNER_TEMP/integrity-cache"
+  mkdir -p "$cache"
+  budget=(--max-papers 200)
+  requests=32
+  if [[ "${DEEP:-false}" == true ]]; then
+    budget=()
+    requests=120
+  fi
+  # Network limits apply to older outstanding work. Every local record is
+  # checked regardless of the number of available registry requests.
+  (
+    if [[ ! -f data/integrity/admission.json && "$COLLECT" == false ]]; then
+      # Keep the externally verified full bibliography results for this
+      # initial, unchanged snapshot. The gate checks their manifest hashes.
+      exit 0
+    fi
+    args=(--papers "$snapshot" --data data --full --priority "$priority" --cache "$cache/refs.json"
+          --previous data/integrity/references.json --output data/integrity/references.json)
+    status=0
+    timeout 900 python3 scripts/integrity_references.py "${args[@]}" --max-requests "$requests" || status=$?
+    if [[ "$status" == 124 ]]; then
+      python3 scripts/integrity_references.py "${args[@]}" --max-requests 0
+    else
+      exit "$status"
+    fi
+  ) &
+  references_pid=$!
+  args=(--papers "$snapshot" --data data --all --new-only --priority "$priority" --workers 16
+        --previous data/integrity/images.json --output data/integrity/images.json)
+  status=0
+  timeout 1000 "$RUNNER_TEMP/figures/bin/python" scripts/integrity_images.py "${args[@]}" "${budget[@]}" || status=$?
+  if [[ "$status" == 124 ]]; then
+    "$RUNNER_TEMP/figures/bin/python" scripts/integrity_images.py "${args[@]}" --offline
+  elif [[ "$status" != 0 ]]; then
+    exit "$status"
+  fi
+  wait "$references_pid"
+)
+
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 export MONITOR_PREVIOUS_DATA_DIR="$GITHUB_WORKSPACE/published/data"
@@ -83,11 +151,20 @@ for attempt in 1 2 3; do
       failed=true
     fi
 
+  fi
+  if [[ "$COLLECT" == true || "${DEEP:-false}" == true ]]; then
+    screen_archives
+  fi
+  if [[ "$COLLECT" == true || "${DEEP:-false}" == true || ! -f "$monitor/data/integrity/admission.json" ]]; then
+    # On first deployment a complete precomputed scan can be admitted only
+    # when every source digest matches this checkout.
+    stage 'Recompute results and reject ineligible records before admission'
+    (cd "$monitor" && npm run integrity:apply)
     # Create a local source revision first so deployment.json describes the
     # exact archive used for analysis. Nothing is pushed before validation.
     stage 'Prepare source commit'
     git diff --cached --quiet
-    git add -- "$monitor/data/papers.json" "$monitor/data/papers/" \
+    git add -- "$monitor/data/papers.json" "$monitor/data/papers/" "$monitor/data/publication-updates.json" "$monitor/data/integrity/" \
                "$monitor/data/research-signals.json" "$monitor/data/research-signals/"
     node "$monitor/scripts/check-file-sizes.mjs"
     if ! git diff --cached --quiet; then
@@ -101,7 +178,7 @@ for attempt in 1 2 3; do
   git diff --exit-code --quiet HEAD -- "$monitor/data"
   test -s "$monitor/dist/data/atlas-index.json"
   python3 scripts/verify_publication.py --local "$monitor/dist"
-  if [[ "$COLLECT" == false ]] || git push origin HEAD:main; then
+  if git push origin HEAD:main; then
     echo "collector_failed=$failed" >> "$GITHUB_OUTPUT"
     break
   fi

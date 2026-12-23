@@ -1,0 +1,46 @@
+[
+  {
+    "doi": "10.1007/s00464-026-13561-3",
+    "checked": "2026-12-23",
+    "kind": "split",
+    "quote": "Images were randomly assigned to training and internal test sets (7:3).",
+    "url": "https://link.springer.com/article/10.1007/s00464-026-13561-3",
+    "note": {
+      "zh": "方法的 Image datasets 小节说明按患者分组，485 人用于训练，218 人用于内部测试。该说明回应了摘要中的划分单位疑问。",
+      "en": "The Image datasets section reports assignment by patient, with 485 patients for training and 218 for internal testing."
+    }
+  },
+  {
+    "doi": "10.3390/diagnostics16213682",
+    "checked": "2026-12-23",
+    "kind": "split",
+    "quote": "After image-quality screening, each view underwent an approximately 8:2 image-level training-validation split; no independent test set was used.",
+    "url": "https://www.mdpi.com/2075-4418/16/21/3682",
+    "note": {
+      "zh": "第 3.2 节说明每人每个视角提供一张原图，分视角训练，各视角内部患者互斥。跨视角未统一分组，仍缺少独立测试集。",
+      "en": "Section 3.2 reports one original image per patient per view and separate models, preserving patient separation within each view. Assignments differed across views and there was no independent test set."
+    }
+  },
+  {
+    "doi": "10.2147/idr.s623033",
+    "checked": "2026-12-23",
+    "kind": "split",
+    "quote": "The US images were randomly split into training and validation cohorts at a 7:3 ratio.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13633769/",
+    "note": {
+      "zh": "图 2 的队列流程将 287 名患者分为训练组 200 人和验证组 87 人。分组说明来自论文，未复核患者级数据。",
+      "en": "The cohort flow in Figure 2 assigns 287 patients to training (200) and validation (87). Individual patient records were not audited."
+    }
+  },
+  {
+    "doi": "10.1016/j.identj.2026.109812",
+    "checked": "2026-12-23",
+    "kind": "consistency",
+    "quote": "specificity of 98.4% (95% CI, 76.0-82.4)",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0020653926004053",
+    "note": {
+      "zh": "正文结果将牙齿层面特异度 98.4% 的 95% 置信区间列为 98.1%–98.7%。摘要中的区间与敏感度的区间相同。引用前请核对最新版和勘误。",
+      "en": "The results give a 95% CI of 98.1%–98.7% for tooth-level specificity of 98.4%. The abstract repeats the sensitivity interval. Check the latest version and any corrections before citing."
+    }
+  }
+]

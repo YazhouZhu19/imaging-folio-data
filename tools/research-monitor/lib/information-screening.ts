@@ -1,3 +1,4 @@
+import { checkIntegrity, type PublicationIndex } from "./integrity";
 import { groupWorks } from "./paper-works";
 import { explicitEvidenceKeys } from "./signal-evidence";
 import type { ResearchSignal } from "./research-signals";
@@ -30,6 +31,11 @@ export type PaperScreening = {
     references: ScreeningReference[];
   };
   logic: { state: "review" | "insufficient" | "cues-found"; findings: ScreeningFinding[] };
+  integrity: {
+    state: ReturnType<typeof checkIntegrity>["state"];
+    findings: ScreeningFinding[];
+    references: ScreeningReference[];
+  };
 };
 
 type Input = {
@@ -39,6 +45,7 @@ type Input = {
   loaded: { github: boolean; news: boolean };
   since: string;
   asOf: string;
+  publicationIndex?: PublicationIndex;
 };
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const text = (zh: string, en: string): ScreeningText => ({ zh, en });
@@ -653,6 +660,7 @@ export function screenInformation(input: Input): PaperScreening[] {
         crossSource: { state: "incomplete", findings: [unavailable], references: [] },
         priorWork: { state: "none", findings: [unavailable], references: [] },
         logic: { state: "insufficient", findings: [unavailable] },
+        integrity: { state: "unknown", findings: [unavailable], references: [] },
       };
     }
     return {
@@ -661,6 +669,17 @@ export function screenInformation(input: Input): PaperScreening[] {
       crossSource: crossSourceFor(paper, signals, input.loaded),
       priorWork: priorWorkFor(paper, prior, workIds),
       logic: logicFor(paper),
+      integrity: checkIntegrity(
+        {
+          id: paper.id,
+          title: paper.title,
+          abstract: paper.originalAbstract?.trim() || paper.abstract,
+          doi: paper.doi,
+          pmid: paper.pmid,
+        },
+        input.asOf,
+        input.publicationIndex,
+      ),
     };
   });
 }

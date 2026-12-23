@@ -61,10 +61,14 @@ export async function prunePublishedShards(
   dataDirectory: string,
   previousDataDirectory?: string,
   names = paperManifests,
+  excludedIds: readonly string[] = [],
+  budget?: { directory: string; limit: number },
 ) {
   if (names.some((name) => !paperManifests.includes(name))) throw new Error("Unknown publication format");
   const current = await collectReferences(dataDirectory, false, names);
   const previous = previousDataDirectory ? await collectReferences(previousDataDirectory, true, names) : [];
+  const currentPaths = new Set(current.map((r) => r.path));
+  const forbidden = excludedIds.map((id) => Buffer.from(JSON.stringify(id)));
   const keep = new Map<string, Reference>();
   for (const reference of [...current, ...previous]) {
     const existing = keep.get(reference.path);
@@ -85,6 +89,12 @@ export async function prunePublishedShards(
       createHash("sha256").update(body).digest("hex") !== reference.sha256
     ) {
       throw new Error(`Retained publication shard failed integrity: ${reference.path}`);
+    }
+    // A withdrawn record must not survive as a separately fetchable previous shard.
+    // Verified current shards already passed the record-level gate.
+    if (!currentPaths.has(reference.path) && forbidden.some((key) => body.includes(key))) {
+      keep.delete(reference.path);
+      continue;
     }
     if (!existing) {
       await mkdir(dirname(target), { recursive: true });
@@ -108,6 +118,21 @@ export async function prunePublishedShards(
       removedBytes += info.size;
       await rm(join(dataDirectory, path));
       removed.push(path);
+    }
+  }
+  if (budget) {
+    let total = (await publicationSize(budget.directory)).bytes;
+    // Only drop compatibility copies. Never evict a shard in a current manifest.
+    const optional = [...keep.values()]
+      .filter((r) => !currentPaths.has(r.path))
+      .sort((a, b) => b.bytes - a.bytes || a.path.localeCompare(b.path));
+    for (const r of optional) {
+      if (total <= budget.limit) break;
+      await rm(join(dataDirectory, r.path));
+      total -= r.bytes;
+      removedBytes += r.bytes;
+      removed.push(r.path);
+      keep.delete(r.path);
     }
   }
   return { retained: keep.size, removed, removedBytes };

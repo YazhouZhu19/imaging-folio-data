@@ -35,6 +35,9 @@ jobs:
           npm test
           npm run format:check
           python3 -m unittest discover -s tests -p '*_test.py'
+          python3 -m venv "$RUNNER_TEMP/figures"
+          "$RUNNER_TEMP/figures/bin/python" -m pip install --only-binary=:all: -r scripts/integrity-images-requirements.txt
+          "$RUNNER_TEMP/figures/bin/python" -m unittest discover -s scripts -p 'test_integrity_*.py'
       - name: Rebuild and verify every source record and analysis projection
         env:
           MONITOR_PREVIOUS_DATA_DIR: ${{ github.workspace }}/published/data

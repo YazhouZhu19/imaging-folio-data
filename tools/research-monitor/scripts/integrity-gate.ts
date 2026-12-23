@@ -1,0 +1,188 @@
+import assert from "node:assert/strict";
+import { readFile, writeFile, rename } from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { compactArchive } from "./compact-archive";
+import { randomUUID } from "node:crypto";
+import { decide, ledgerSchema, evidenceSchema } from "./integrity-policy";
+import {
+  identityHash,
+  inputs,
+  requireComplete,
+  saveAdmission,
+  requireAdmission,
+} from "./integrity-admission";
+import { publicationIdentity, type PublicationIndex } from "../lib/integrity";
+import type { Paper } from "../lib/types";
+import type { ResearchSignalsData } from "../lib/research-signals";
+import { readSnapshotFile } from "./snapshot-files";
+import { writePublicSnapshotV3 } from "./public-snapshot";
+import { readSignalArchiveFile, writeSignalArchiveFile, compactSignalArchive } from "./signal-archive";
+import { monitorDataSchema } from "../lib/public-data-schema";
+
+const root = "data/integrity/";
+const read = async (name: string) => JSON.parse(await readFile(name, "utf8"));
+const optional = async (name: string) => {
+  try {
+    return await read(name);
+  } catch (e: any) {
+    if (e.code !== "ENOENT") throw e;
+  }
+};
+export async function evaluate(papers: Paper[], signals: ResearchSignalsData) {
+  const publication: PublicationIndex = {
+    ...(await read("data/publication-updates.json")),
+    reviews: await read("data/integrity-reviews.json"),
+  };
+  const raw = {
+    pubmed: await read(root + "pubmed.json"),
+    references: await read(root + "references.json"),
+    images: await read(root + "images.json"),
+    repro: await read(root + "repro.json"),
+    localImages: await optional(root + "local-images.json"),
+  };
+  const evidence = evidenceSchema.parse(raw);
+  const ledger = ledgerSchema.parse(await read(root + "ledger.json"));
+  const result = decide(
+    papers,
+    signals.records,
+    publication,
+    evidence,
+    ledger,
+    new Date().toISOString().slice(0, 10),
+  );
+  return { publication, raw, evidence, ...result };
+}
+
+export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData) {
+  const admission = await requireAdmission();
+  const gate = await evaluate(papers, signals);
+  assert.equal(
+    gate.removed.length,
+    0,
+    "Unsafe records remain in source archives. Run npm run integrity:apply before publishing.",
+  );
+  const { repro, images, references, pubmed } = gate.evidence;
+  // Keep third-party records, fingerprints and the removal ledger out of the public edition.
+  const active = new Set(papers.map((p) => p.id));
+  const events = gate.publication.events.filter((e) =>
+    papers.some(
+      (p) =>
+        !/^arxiv:/i.test(p.id) &&
+        ((e.pmid && e.pmid === p.pmid) || (e.doi && e.doi === p.doi?.toLowerCase())),
+    ),
+  );
+  // The catalog shows the strongest signal per family. Every finding remains in the report.
+  const findings = Object.fromEntries(
+    [...gate.reviews].map(([id, r]) => [
+      id,
+      [
+        ...new Map([...r.evidence].sort((a, b) => a.points - b.points).map((f) => [f.family, f])).values(),
+      ].map((f) => ({
+        kind: f.family,
+        detail: f.detail,
+        url: f.url,
+        review: f.points > 0 || f.family === "publication",
+      })),
+    ]),
+  );
+  const screening = {
+    checked: admission.checked,
+    threshold: 80,
+    pubmed: pubmed.checked,
+    retracted: gate.ledger.filter((d) => d.reason === "retracted").length,
+    withdrawn: gate.ledger.filter((d) => d.reason === "withdrawn-duplicate").length,
+    riskPapers: gate.ledger.filter((d) => d.kind === "paper" && d.reason === "high-risk").length,
+    riskProjects: gate.ledger.filter((d) => d.kind === "github").length,
+    imagePapers: images.records.filter((r) => r.figures && active.has(r.id)).length,
+    figures: images.records.reduce((sum, r) => sum + (active.has(r.id) ? r.figures : 0), 0),
+    referencePapers: references.records.filter((r) => r.sampled && active.has(r.id)).length,
+    references: references.records.reduce((sum, r) => sum + (active.has(r.id) ? r.sampled : 0), 0),
+    projectReferences: references.records.reduce(
+      (sum, r) => sum + (r.id.startsWith("github:") && gate.coverage.has(r.id) ? r.sampled : 0),
+      0,
+    ),
+    metrics: repro.summary.fractionChecks + repro.summary.f1Checks + repro.summary.matrixChecks,
+    artifacts: repro.summary.artifactChecks,
+    independent: repro.summary.independentChecks,
+    projects: repro.summary.projects,
+    findings,
+  };
+  return {
+    publication: { ...gate.publication, events, screening },
+    excluded: gate.ledger.map((d) => d.id),
+    coverage: gate.coverage,
+    admission,
+    gate,
+  };
+}
+
+async function main() {
+  const mode = process.argv[2] ?? "--preview";
+  assert.ok(["--preview", "--apply"].includes(mode));
+  const paperPath = "data/papers.json",
+    signalPath = "data/research-signals.json";
+  const data = await readSnapshotFile(paperPath);
+  monitorDataSchema.parse(data);
+  const signals = await readSignalArchiveFile(signalPath);
+  const gate = await evaluate(data.papers, signals);
+  console.log(
+    JSON.stringify(
+      { mode, removed: gate.removed, reviews: gate.reviews.size, tracked: gate.ledger.length },
+      null,
+      2,
+    ),
+  );
+  if (mode !== "--apply") return;
+  const scanned = {
+    paper: data.papers.length,
+    github: signals.records.filter((r) => r.kind === "github").length,
+  };
+  const publicationIds = data.papers.filter((p: Paper) => {
+    const { originalDoi, originalPmid } = publicationIdentity(p);
+    return originalDoi || originalPmid;
+  }).length;
+  requireComplete(scanned, await inputs(), gate.raw);
+  const snapshot = identityHash(data.papers);
+  for (const notice of [gate.raw.pubmed, await read("data/publication-updates.json")]) {
+    assert.equal(notice.identityHash, snapshot, "Missing publication checks on new identifiers");
+    assert.ok(
+      Date.now() - Date.parse(notice.checked) < 2 * 86400000,
+      "Refresh publication status before admission",
+    );
+  }
+  const ids = new Set(gate.removed.map((d) => d.id));
+  const papers = data.papers.filter((p: Paper) => !ids.has(p.id));
+  const records = signals.records.filter((r) => !ids.has(r.id));
+  assert.equal(data.papers.length - papers.length + signals.records.length - records.length, ids.size);
+  assert.ok(papers.length && records.length, "Archive would be empty");
+  assert.ok(
+    ids.size <= Math.max(20, Math.floor((signals.records.length + data.papers.length) * 0.001)),
+    "Unexpected volume of exclusions. Check the upstream evidence before publishing.",
+  );
+  // Persist only the stable identifiers and reasons first. If interrupted, another run
+  // replays the decisions before a build can succeed. Git retains the previous source.
+  const pending = root + randomUUID() + ".tmp";
+  await writeFile(pending, JSON.stringify(gate.ledger, null, 2) + "\n");
+  await rename(pending, root + "ledger.json");
+  if (data.papers.length !== papers.length) {
+    const next = { ...data, papers, totalStored: papers.length };
+    await writePublicSnapshotV3(paperPath, next, undefined, undefined, data.collectedAt);
+    assert.deepEqual(await readSnapshotFile(paperPath), next);
+    await compactArchive(paperPath);
+    assert.deepEqual(await readSnapshotFile(paperPath), next);
+  }
+  if (records.length !== signals.records.length) {
+    const sources = signals.sources.map((s) => {
+      const delta = signals.records.filter((r) => ids.has(r.id) && r.sourceId === s.id).length;
+      return delta ? { ...s, retained: Math.max(0, s.retained - delta) } : s;
+    });
+    const next = { ...signals, sources, records };
+    await writeSignalArchiveFile(signalPath, next);
+    assert.deepEqual(await readSignalArchiveFile(signalPath), next);
+    await compactSignalArchive(signalPath);
+  }
+  await saveAdmission(scanned, publicationIds);
+  console.log(`Active archive · ${papers.length} papers · ${records.length} signals`);
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

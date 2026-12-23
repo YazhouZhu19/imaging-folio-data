@@ -90,6 +90,17 @@ def verify(expected, read, *, local=False):
         if name == 'folio-edition.json':
             edition = json.loads(body)
     archive = edition['archive']
+    if 'integrityReportSha256' in expected:
+        report = json.loads(checked('integrity-report.json', expected['integrityReportSha256']))
+        if (edition['integrityReportSha256'] != expected['integrityReportSha256']
+                or report['schemaVersion'] != 1 or report['collectedAt'] != expected['collectedAt']
+                or report['counts']['paper']['retained'] != expected['paperCount']
+                or report['counts']['github']['retained'] != archive['github']
+                or report['signalsGeneratedAt'] != expected['signalsGeneratedAt']):
+            raise ValueError('Screening report does not match the published archive')
+        for row in report['checks']:
+            if sum(row[field] for field in ('checked', 'failed', 'pending', 'missing')) != row['total']:
+                raise ValueError('Inconsistent integrity check coverage')
     for k, field in [('papers', 'paperCount'), ('signals', 'signalCount'),
                      ('collectedAt', 'collectedAt'), ('signalsGeneratedAt', 'signalsGeneratedAt')]:
         if archive[k] != expected[field]:

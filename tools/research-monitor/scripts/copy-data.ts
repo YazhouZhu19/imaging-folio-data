@@ -1,6 +1,8 @@
 import { createAnalysisManifest, createAnalysisSnapshot } from "./analysis-snapshot";
 import { encodeAnalysisTransport } from "../lib/analysis-transport";
 import { createAnalysisManifestV2 } from "./analysis-transport";
+import { createIntegrityReport } from "./integrity-report";
+import { verifiedGate } from "./integrity-gate";
 import { writeFolioEdition } from "./folio-edition";
 import { writeAtlas } from "./atlas-build";
 import { createPaperOverview } from "./paper-overview";
@@ -13,7 +15,7 @@ import { monitorDataSchema } from "../lib/public-data-schema";
 import { writePublicSnapshotV3 } from "./public-snapshot";
 import { readSignalArchiveFile } from "./signal-archive";
 import { writeSignalsSnapshot, readSignalsSnapshot } from "./signals-snapshot";
-import { checkPublicationSize, prunePublishedShards } from "./publication-retention";
+import { checkPublicationSize, prunePublishedShards, PUBLICATION_MAX_BYTES } from "./publication-retention";
 
 // Clean only build output. The preceding generation lives outside dist and
 // must remain available for shard retention and dictionary stability.
@@ -23,6 +25,8 @@ await cp("public/folio", "dist/folio", { recursive: true });
 const previous = process.env.MONITOR_PREVIOUS_DATA_DIR ?? "../../published/data";
 const data = await readSnapshotFile("data/papers.json");
 monitorDataSchema.parse(data);
+const signals = await readSignalArchiveFile("data/research-signals.json");
+const gate = await verifiedGate(data.papers, signals);
 const compact = await writePublicSnapshotV3(
   "dist/data/public-papers-v3.json",
   data,
@@ -30,7 +34,6 @@ const compact = await writePublicSnapshotV3(
 );
 assert.deepEqual(await readSnapshotFile("dist/data/public-papers-v3.json"), data);
 await writeFile("dist/data/paper-overview.json", JSON.stringify(createPaperOverview(data)));
-const signals = await readSignalArchiveFile("data/research-signals.json");
 await writeSignalsSnapshot(
   "dist/data/signals-v2/manifest.json",
   signals,
@@ -40,7 +43,10 @@ assert.deepEqual(await readSignalsSnapshot("dist/data/signals-v2/manifest.json")
   ...signals,
   records: [...signals.records].sort((a, b) => a.id.localeCompare(b.id)),
 });
-const retention = await prunePublishedShards("dist/data", previous, ["public-papers-v3.json"]);
+await writeFile(
+  "dist/data/integrity-report.json",
+  JSON.stringify(createIntegrityReport(gate, data.papers, signals, data.collectedAt)) + "\n",
+);
 const hash = async (path: string) =>
   createHash("sha256")
     .update(await readFile(path))
@@ -67,7 +73,15 @@ await writeFile("dist/data/analysis-summary-v2.json", analysisV2Text);
 await writeFile("dist/data/analysis-manifest-v2.json", analysisV2ManifestText);
 await writeFile("dist/analysis-bootstrap-v2.json", analysisV2Text);
 await writeFile("dist/analysis-bootstrap-manifest-v2.json", analysisV2ManifestText);
-const folioEditionSha256 = await writeFolioEdition("dist", analysis, data.papers, signals.records);
+const folioEditionSha256 = await writeFolioEdition(
+  "dist",
+  analysis,
+  data.papers,
+  signals.records,
+  gate.publication,
+  gate.coverage,
+  await hash("dist/data/integrity-report.json"),
+);
 const atlasSha256 = await writeAtlas("dist", folioEditionSha256);
 assert.equal(atlasSha256, await hash("dist/data/atlas-index.json"), "Atlas index checksum mismatch");
 await writeFile(
@@ -81,6 +95,7 @@ await writeFile(
       signalCount: signals.records.length,
       collectedAt: data.collectedAt,
       signalsGeneratedAt: signals.generatedAt,
+      integrityReportSha256: await hash("dist/data/integrity-report.json"),
       compactPapersSha256,
       folioEditionSha256,
       atlasSha256,
@@ -95,6 +110,13 @@ await writeFile(
     null,
     2,
   ) + "\n",
+);
+const retention = await prunePublishedShards(
+  "dist/data",
+  previous,
+  ["public-papers-v3.json"],
+  gate.excluded,
+  { directory: "dist", limit: PUBLICATION_MAX_BYTES - 1_000_000 },
 );
 const publication = await checkPublicationSize("dist");
 console.log(

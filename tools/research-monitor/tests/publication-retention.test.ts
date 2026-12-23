@@ -159,3 +159,38 @@ test("modern data publication retains current and previous v3/signals without co
   for (const shard of oldV1.shards) await assert.rejects(readFile(join(current, shard.path)));
   await assert.rejects(prunePublishedShards(current, previous, ["../unsafe.json"]));
 });
+
+test("preceding paper and project shards cannot republish exclusions", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "monitor-gate-retention-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const old = join(dir, "previous"),
+    current = join(dir, "current");
+  await generation(old, "withdrawn");
+  const { data, signals } = await generation(current, "kept");
+  const list = (folder: string) => readdir(join(current, folder));
+  const before = [await list("papers"), await list("signals-v2/shards")];
+  await prunePublishedShards(current, old);
+  assert.ok((await list("papers")).length > before[0].length);
+  assert.ok((await list("signals-v2/shards")).length > before[1].length);
+  await prunePublishedShards(current, old, undefined, ["withdrawn", "github:lab/withdrawn"]);
+  assert.deepEqual([await list("papers"), await list("signals-v2/shards")], before);
+  assert.deepEqual(await readSnapshotFile(join(current, "public-papers-v3.json")), data);
+  assert.deepEqual(await readSignalsSnapshot(join(current, "signals-v2/manifest.json")), signals);
+});
+
+test("a tight publication budget evicts only previous-only compatible copies", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "monitor-retention-cap-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const previous = join(dir, "previous"),
+    current = join(dir, "current");
+  await generation(previous, "old");
+  const live = await generation(current, "live");
+  const limit = (await publicationSize(current)).bytes;
+  const result = await prunePublishedShards(current, previous, undefined, [], { directory: current, limit });
+  assert.ok(result.removedBytes > 0);
+  assert.equal((await checkPublicationSize(current, limit)).bytes, limit);
+  for (const name of ["papers.json", "public-papers-v2.json", "public-papers-v3.json"]) {
+    assert.deepEqual(await readSnapshotFile(join(current, name)), live.data);
+  }
+  assert.deepEqual(await readSignalsSnapshot(join(current, "signals-v2/manifest.json")), live.signals);
+});

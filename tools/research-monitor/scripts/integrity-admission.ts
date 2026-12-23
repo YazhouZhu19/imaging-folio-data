@@ -1,0 +1,70 @@
+import { publicationIdentity } from "../lib/integrity";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile, rename, writeFile } from "node:fs/promises";
+
+async function digest(name: string) {
+  return createHash("sha256")
+    .update(await readFile("data/" + name))
+    .digest("hex");
+}
+export async function inputs() {
+  return { papers: await digest("papers.json"), signals: await digest("research-signals.json") };
+}
+export function identityHash(rows: { id: string; doi?: string | null; pmid?: string | null }[]) {
+  const ids = rows
+    .filter((p) => !/^arxiv:/i.test(p.id))
+    .map((p) => {
+      const { originalDoi, originalPmid } = publicationIdentity(p);
+      return [p.id, originalDoi, originalPmid];
+    })
+    .sort((a, b) => Buffer.compare(Buffer.from(a[0]), Buffer.from(b[0])));
+  return createHash("sha256").update(JSON.stringify(ids)).digest("hex");
+}
+const reports = ["references", "images", "repro"] as const;
+const files = [
+  "publication-updates.json",
+  "integrity-reviews.json",
+  ...["pubmed", "ledger", "runs", ...reports].map((name) => "integrity/" + name + ".json"),
+];
+async function binding() {
+  const hashes: Record<string, string> = {};
+  for (const file of files) hashes[file] = await digest(file);
+  try {
+    hashes.localImages = await digest("integrity/local-images.json");
+  } catch (e: any) {
+    if (e.code !== "ENOENT") throw e;
+  }
+  return { source: await inputs(), hashes };
+}
+const file = "data/integrity/admission.json";
+export async function requireAdmission() {
+  const saved = JSON.parse(await readFile(file, "utf8"));
+  assert.deepEqual(
+    saved.binding,
+    await binding(),
+    "Archives or evidence changed since screening. Run the full admission gate.",
+  );
+  return saved as { checked: string; scanned: { paper: number; github: number }; publicationIds: number };
+}
+export async function saveAdmission(scanned: { paper: number; github: number }, publicationIds: number) {
+  const checked = new Date().toISOString().slice(0, 10);
+  await writeFile(
+    file + ".tmp",
+    JSON.stringify({ checked, scanned, publicationIds, binding: await binding() }) + "\n",
+  );
+  await rename(file + ".tmp", file);
+}
+export function requireComplete(
+  scanned: { paper: number; github: number },
+  hashes: Awaited<ReturnType<typeof inputs>>,
+  raw: Record<(typeof reports)[number], any>,
+) {
+  for (const name of reports) {
+    const audit = raw[name];
+    assert.deepEqual(audit.sourceHashes, hashes, "Outdated " + name + " evidence");
+    const s = name === "references" ? audit.summary.local : audit.summary;
+    const actual = name === "images" ? [s.papers.total, s.projects.total] : [s.papers, s.projects];
+    assert.deepEqual(actual, [scanned.paper, scanned.github], "Partial " + name + " scan");
+  }
+}

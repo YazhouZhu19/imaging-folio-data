@@ -190,13 +190,69 @@ test("candidate records after cutoff are not screened using future current text"
     { dateAnomaly: "future" },
   ];
   for (const patch of patches) {
-    const [result] = screen([paper("future", { abstract: "We outperform all methods.", ...patch })]);
+    const [result] = screen([
+      paper("future", {
+        abstract: "We outperform all methods. The model achieved an AUC of 105%.",
+        ...patch,
+      }),
+    ]);
     assert.equal(result.history.state, "unknown");
     assert.equal(result.crossSource.state, "incomplete");
     assert.equal(result.logic.state, "insufficient");
     assert.deepEqual(result.priorWork.references, []);
     assert.ok(!result.logic.findings.some((f) => f.id === "superiority-review"));
+    assert.equal(result.integrity.state, "unknown");
+    assert.deepEqual(result.integrity.references, []);
+    assert.deepEqual(result.integrity.findings, result.logic.findings);
   }
+});
+
+test("integrity checks use the original abstract, retain notices and distinguish missing evidence", () => {
+  const originalAbstract = "The model achieved an AUC of 105%.";
+  const title = 'Retraction notice to "Retinal vessel segmentation"';
+  const [missing, notice, review, unflagged] = screen([
+    paper("missing", { abstract: "" }),
+    paper("notice", { title, abstract: "" }),
+    paper("review", { originalAbstract }),
+    paper("unflagged", { originalAbstract: "Segmentation was assessed.", abstract: originalAbstract }),
+  ]);
+  assert.equal(missing.integrity.state, "unknown");
+  assert.equal(notice.integrity.state, "notice");
+  assert.ok(notice.integrity.findings.some((f) => f.excerpt === title));
+  assert.equal(review.integrity.state, "review");
+  assert.ok(review.integrity.findings.some((f) => f.excerpt === originalAbstract));
+  assert.equal(unflagged.integrity.state, "unflagged");
+});
+
+test("publication checks use the candidate identifier and inclusive cutoff, never an abstract citation", () => {
+  const doi = "10.1000/example";
+  const noticeDoi = "10.1000/retraction";
+  const records = [
+    paper("a", { doi }),
+    paper("b", { abstract: `We compare our work to https://doi.org/${doi}.` }),
+  ];
+  const publicationIndex = {
+    checked: "2026-10-14",
+    total: 1,
+    events: [
+      {
+        record: "12345",
+        doi,
+        pmid: "",
+        noticeDoi,
+        noticePmid: "",
+        date: "2026-10-14",
+        type: "retraction" as const,
+      },
+    ],
+  };
+  const [target, citation] = screen(records, undefined, [], { publicationIndex });
+  assert.equal(target.integrity.state, "retracted");
+  assert.ok(target.integrity.references.some((ref) => ref.url.includes(noticeDoi)));
+  assert.equal(citation.integrity.state, "unflagged");
+  const [earlier] = screen(records, ["a"], [], { publicationIndex, asOf: "2026-10-13" });
+  assert.notEqual(earlier.integrity.state, "retracted");
+  assert.ok(!earlier.integrity.references.some((ref) => ref.url.includes(noticeDoi)));
 });
 
 test("cross-source links require explicit identifiers or URLs, not topical similarity", () => {
@@ -446,7 +502,13 @@ test("original abstract is preferred and both languages are present on all publi
   ]);
   assert.equal(result.logic.state, "cues-found");
   assert.equal(result.logic.findings.find((f) => f.id === "logic-method")?.excerpt, originalAbstract);
-  for (const section of [result.history, result.crossSource, result.priorWork, result.logic])
+  for (const section of [
+    result.history,
+    result.crossSource,
+    result.priorWork,
+    result.logic,
+    result.integrity,
+  ])
     for (const f of section.findings) {
       assert.ok(f.message.zh.length);
       assert.ok(f.message.en.length);
@@ -472,6 +534,7 @@ test("output ordering is deterministic across shuffled inputs and inputs are not
     ["a", "missing", "z"],
   );
   assert.equal(actual[1].history.state, "unknown");
+  assert.equal(actual[1].integrity.state, "unknown");
   assert.deepEqual({ records, signals }, before);
 });
 

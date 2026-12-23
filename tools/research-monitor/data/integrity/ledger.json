@@ -1,0 +1,59 @@
+[
+  {
+    "id": "doi:10.1093/ajrcmb/aanaf026",
+    "kind": "paper",
+    "date": "2026-12-23",
+    "reason": "withdrawn-duplicate",
+    "doi": "10.1093/ajrcmb/aanaf026",
+    "pmid": "42085489",
+    "score": 0,
+    "evidence": [
+      {
+        "family": "publication",
+        "points": 0,
+        "detail": "PubMed · Retracted Publication",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42085489/"
+      }
+    ]
+  },
+  {
+    "id": "doi:10.7759/cureus.115826",
+    "kind": "paper",
+    "date": "2026-12-23",
+    "reason": "retracted",
+    "doi": "10.7759/cureus.115826",
+    "pmid": "42836207",
+    "score": 0,
+    "evidence": [
+      {
+        "family": "publication",
+        "points": 0,
+        "detail": "PubMed · Retracted Publication",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42985272/"
+      }
+    ]
+  },
+  {
+    "id": "doi:10.1038/s41433-024-03317-5",
+    "kind": "paper",
+    "date": "2026-12-23",
+    "reason": "retracted",
+    "doi": "10.1038/s41433-024-03317-5",
+    "pmid": "39271823",
+    "score": 0,
+    "evidence": [
+      {
+        "family": "publication",
+        "points": 0,
+        "detail": "PubMed · Retracted Publication",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41992028/"
+      },
+      {
+        "family": "publication",
+        "points": 0,
+        "detail": "Retraction Watch #71653 · 2026-04-16",
+        "url": "https://doi.org/10.1038/s41433-026-04458-5"
+      }
+    ]
+  }
+]

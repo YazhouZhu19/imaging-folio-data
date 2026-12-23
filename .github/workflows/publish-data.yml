@@ -10,6 +10,11 @@ on:
         type: boolean
         required: false
         default: false
+      deep:
+        description: Continue all available image comparisons and citation queues
+        type: boolean
+        required: false
+        default: false
 
 # Serialize the whole operation, including the commit retaining the deployed
 # shards. Each queued run checks out the latest main, never a historical ref.
@@ -44,6 +49,13 @@ jobs:
           cache: npm
           cache-dependency-path: tools/research-monitor/package-lock.json
 
+      - name: Resume public citation metadata queues
+        if: github.event_name == 'schedule' || inputs.collect || inputs.deep
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/integrity-cache
+          key: public-bibliographies-v3-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: public-bibliographies-v3-
       - name: Test archive safeguards and publication scripts
         run: python3 -m unittest discover -s tests -p '*_test.py'
 
@@ -51,6 +63,7 @@ jobs:
         id: refresh
         timeout-minutes: 45
         env:
+          DEEP: ${{ inputs.deep == true }}
           COLLECT: ${{ github.event_name == 'schedule' || inputs.collect == true }}
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/prepare-data.sh

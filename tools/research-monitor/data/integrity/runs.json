@@ -1,0 +1,70 @@
+[
+  {
+    "id": "arxiv:2610.23988",
+    "mode": "artifact",
+    "claim": "sensitivity of 0.945",
+    "source": "https://github.com/TruhnLab/llm-threshold-calibration/blob/main/evalOutput/eval_MedGemma27B_CheXpert/eval_MedGemma27B_CheXpert_results.csv",
+    "claimSource": "https://arxiv.org/html/2610.23988v1#S2.SS2",
+    "selector": "norm,no finding,*_score_thr_validOpt",
+    "claimProtocol": {
+      "dataset": "CheXpert",
+      "split": "official test set",
+      "model": "MedGemma-27B",
+      "unit": "image",
+      "aggregation": "binary",
+      "positiveClass": "No Finding",
+      "revision": "8b538b2a81b00ea9faa08f9894da680eefb493f0",
+      "threshold": 0.005220126
+    },
+    "runProtocol": {
+      "dataset": "CheXpert",
+      "split": "official test set",
+      "model": "MedGemma-27B",
+      "unit": "image",
+      "aggregation": "binary",
+      "positiveClass": "No Finding",
+      "revision": "8b538b2a81b00ea9faa08f9894da680eefb493f0",
+      "threshold": 0.005220126
+    },
+    "totals": {
+      "n": 668,
+      "accuracy": "0.736526946107784",
+      "precision": "0.377289377289377",
+      "f1": "0.539267015706806"
+    }
+  },
+  {
+    "id": "arxiv:2610.23988",
+    "mode": "artifact",
+    "claim": "specificity of 0.696",
+    "source": "https://github.com/TruhnLab/llm-threshold-calibration/blob/main/evalOutput/eval_MedGemma27B_CheXpert/eval_MedGemma27B_CheXpert_results.csv",
+    "claimSource": "https://arxiv.org/html/2610.23988v1#S2.SS2",
+    "selector": "norm,no finding,*_score_thr_validOpt",
+    "claimProtocol": {
+      "dataset": "CheXpert",
+      "split": "official test set",
+      "model": "MedGemma-27B",
+      "unit": "image",
+      "aggregation": "binary",
+      "positiveClass": "No Finding",
+      "revision": "8b538b2a81b00ea9faa08f9894da680eefb493f0",
+      "threshold": 0.005220126
+    },
+    "runProtocol": {
+      "dataset": "CheXpert",
+      "split": "official test set",
+      "model": "MedGemma-27B",
+      "unit": "image",
+      "aggregation": "binary",
+      "positiveClass": "No Finding",
+      "revision": "8b538b2a81b00ea9faa08f9894da680eefb493f0",
+      "threshold": 0.005220126
+    },
+    "totals": {
+      "n": 668,
+      "accuracy": "0.736526946107784",
+      "precision": "0.377289377289377",
+      "f1": "0.539267015706806"
+    }
+  }
+]
