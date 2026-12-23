@@ -329,6 +329,25 @@ class Archive(unittest.TestCase):
             path.write_text("p\nq\n")
             self.assertEqual(img._priority(path), {"q", "p"})
 
+    def test_unchanged_pmc_refreshes_after_75_days_from_successful_check(self):
+        entries = {"p": self.p, "q": self.q, "new": dict(self.q, id="new", pmcid="PMC103")}
+        previous = dict(
+            attempts={"p": "2026-10-09", "q": "2026-10-08"},
+            status={"p": dict(sourceKey=img._source_key(self.p), state="checked",
+                              checked="2026-10-09", reason="analyzed"),
+                    "q": dict(sourceKey=img._source_key(self.q), state="partial",
+                              checked="2026-10-08", reason="insufficient-detail")})
+        def queue(day, budget):
+            return img._queue(entries, previous, budget, set(), True, day)
+        self.assertEqual(queue("2026-12-21", None), ["new"])
+        self.assertEqual(queue("2026-12-22", None), ["new", "q"])
+        self.assertEqual(queue("2026-12-23", 0), ["new"])
+        self.assertEqual(queue("2026-12-23", 1), ["new", "q"])
+        self.assertEqual(queue("2026-12-23", None), ["new", "q", "p"])
+        previous["status"]["q"]["reason"] = "image-unavailable"
+        previous["attempts"]["q"] = "2026-12-23"
+        self.assertEqual(queue("2026-12-23", 2), ["new", "p"])
+
     def test_unlimited_resume_retries_same_day_network_failures_but_not_blank_panels(self):
         entries = {"p": self.p, "q": self.q}
         previous = dict(attempts={"p": "2026-12-23", "q": "2026-12-23"},

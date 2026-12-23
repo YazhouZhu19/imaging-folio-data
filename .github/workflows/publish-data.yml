@@ -2,7 +2,8 @@ name: Collect and publish Imaging Folio data
 
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '23 0-2,4-23 * * *'
+    - cron: '23 3 * * *'
   workflow_dispatch:
     inputs:
       collect:
@@ -63,7 +64,7 @@ jobs:
         id: refresh
         timeout-minutes: 45
         env:
-          DEEP: ${{ inputs.deep == true }}
+          DEEP: ${{ inputs.deep == true || github.event.schedule == '23 3 * * *' }}
           COLLECT: ${{ github.event_name == 'schedule' || inputs.collect == true }}
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/prepare-data.sh

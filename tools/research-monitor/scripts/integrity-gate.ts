@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { compactArchive } from "./compact-archive";
 import { randomUUID } from "node:crypto";
-import { decide, ledgerSchema, evidenceSchema } from "./integrity-policy";
+import { caseList, decide, ledgerSchema, evidenceSchema } from "./integrity-policy";
 import {
   identityHash,
   inputs,
@@ -50,6 +50,7 @@ export async function evaluate(papers: Paper[], signals: ResearchSignalsData) {
     evidence,
     ledger,
     new Date().toISOString().slice(0, 10),
+    caseList.parse((await optional(root + "deep-reviews.json")) ?? []),
   );
   return { publication, raw, evidence, ...result };
 }
@@ -82,10 +83,29 @@ export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData
         kind: f.family,
         detail: f.detail,
         url: f.url,
-        review: f.points > 0 || f.family === "publication",
+        review: f.family === "publication" || (gate.outcomes.get(id) !== "retained" && f.points > 0),
       })),
     ]),
   );
+  for (const [id, outcome] of gate.outcomes) {
+    if (outcome === "removed") continue;
+    const record = gate.deep.get(id)!;
+    // Preserve the original evidence in the report. Surface the dated assessment
+    // on the existing catalog badge, including changes that require reopening.
+    const first = findings[id]?.[0];
+    const note =
+      outcome === "changed"
+        ? "The source or its screening evidence changed. Review the current version."
+        : record.summary;
+    const finding = {
+      kind: first?.kind ?? "repro",
+      detail: note,
+      url: record.links[0].url,
+      review: outcome !== "retained",
+    };
+    if (first && first.kind !== "publication") findings[id][0] = finding;
+    else (findings[id] ??= []).push(finding);
+  }
   const screening = {
     checked: admission.checked,
     threshold: 80,
@@ -119,7 +139,7 @@ export async function verifiedGate(papers: Paper[], signals: ResearchSignalsData
 
 async function main() {
   const mode = process.argv[2] ?? "--preview";
-  assert.ok(["--preview", "--apply"].includes(mode));
+  assert.ok(["--preview", "--apply", "--apply-reviewed"].includes(mode));
   const paperPath = "data/papers.json",
     signalPath = "data/research-signals.json";
   const data = await readSnapshotFile(paperPath);
@@ -133,7 +153,18 @@ async function main() {
       2,
     ),
   );
-  if (mode !== "--apply") return;
+  if (mode === "--preview") return;
+  const previous = mode === "--apply-reviewed" ? await requireAdmission(true) : undefined;
+  if (previous) {
+    assert.ok(
+      gate.deep.size > 0 && [...gate.deep.keys()].every((id) => gate.outcomes.has(id)),
+      "Unmatched review entry",
+    );
+    assert.ok(
+      gate.removed.every((r) => gate.deep.get(r.id)?.outcome === "removed"),
+      "New exclusions require a fresh screening",
+    );
+  }
   const scanned = {
     paper: data.papers.length,
     github: signals.records.filter((r) => r.kind === "github").length,
@@ -142,14 +173,16 @@ async function main() {
     const { originalDoi, originalPmid } = publicationIdentity(p);
     return originalDoi || originalPmid;
   }).length;
-  requireComplete(scanned, await inputs(), gate.raw);
-  const snapshot = identityHash(data.papers);
-  for (const notice of [gate.raw.pubmed, await read("data/publication-updates.json")]) {
-    assert.equal(notice.identityHash, snapshot, "Missing publication checks on new identifiers");
-    assert.ok(
-      Date.now() - Date.parse(notice.checked) < 2 * 86400000,
-      "Refresh publication status before admission",
-    );
+  if (!previous) {
+    requireComplete(scanned, await inputs(), gate.raw);
+    const snapshot = identityHash(data.papers);
+    for (const notice of [gate.raw.pubmed, await read("data/publication-updates.json")]) {
+      assert.equal(notice.identityHash, snapshot, "Missing publication checks on new identifiers");
+      assert.ok(
+        Date.now() - Date.parse(notice.checked) < 2 * 86400000,
+        "Refresh publication status before admission",
+      );
+    }
   }
   const ids = new Set(gate.removed.map((d) => d.id));
   const papers = data.papers.filter((p: Paper) => !ids.has(p.id));
@@ -182,7 +215,11 @@ async function main() {
     assert.deepEqual(await readSignalArchiveFile(signalPath), next);
     await compactSignalArchive(signalPath);
   }
-  await saveAdmission(scanned, publicationIds);
+  await saveAdmission(
+    previous?.scanned ?? scanned,
+    previous?.publicationIds ?? publicationIds,
+    previous?.checked,
+  );
   console.log(`Active archive · ${papers.length} papers · ${records.length} signals`);
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

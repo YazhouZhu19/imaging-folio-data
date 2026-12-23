@@ -313,6 +313,33 @@ class FullTests(unittest.TestCase):
         self.assertEqual(report['summary']['unresolved'], 1)
         self.assertEqual(report['summary']['mismatches'], 0)
 
+    def test_newer_publisher_correction_clears_only_reverified_disputes(self):
+        def register(ref, target):
+            self.store.add('refs', [PAPER['doi']], {PAPER['doi']: dict(title=TITLE, refs=[ref], total=1)})
+            self.store.add('work', [ref['doi']], {ref['doi']: target})
+        register(REF, TARGET)
+        prior = self.run_full([PAPER])
+        old = prior['records'][0]
+        self.assertEqual(old['mismatches'], 1)
+        fixed = dict(REF, doi=ALT['doi'])
+        register(fixed, ALT)
+        # A same-day result cannot establish which observation is newer.
+        self.assertEqual(self.run_full([PAPER], prior)['summary']['mismatches'], 1)
+        old['checked'] = (DAY - timedelta(days=1)).isoformat()
+        for ref, target in (
+            (fixed, {}),
+            (fixed, dict(ALT, authors=[])),
+            (dict(fixed, index=2), ALT),
+            (dict(fixed, title=TARGET['title']), dict(ALT, title=TARGET['title'])),
+        ):
+            register(ref, target)
+            self.assertEqual(self.run_full([PAPER], prior)['summary']['mismatches'], 1)
+        for ref, target in ((fixed, ALT), (dict(REF, title=TARGET['title'], author='Wu'), TARGET)):
+            register(ref, target)
+            new = self.run_full([PAPER], prior)['records'][0]
+            self.assertEqual((new['mismatches'], new['verified'], new['evidence']), (0, 1, []))
+            self.assertEqual(new['checked'], DAY.isoformat())
+
     def test_prior_results_survive_upstream_outage(self):
         a = dict(PAPER, id='a')
         previous = dict(version=1, records=[dict(id='a', doi=PAPER['doi'], pmid='', source='crossref',

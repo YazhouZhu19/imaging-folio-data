@@ -753,7 +753,8 @@ def uncertain_byline(ref, actual):
         for x in left for y in right))
 
 
-def source_result(paper, source, total, refs, client, store, known, local, mapped, allow_search=False):
+def source_result(paper, source, total, refs, client, store, known, local, mapped, allow_search=False,
+                  confirmed=None):
     identifier, med = identifiers(paper)
     result = dict(id=paper['id'], checked=client.day.isoformat(), doi=identifier, pmid=med, source=source,
                   total=total, usableTitles=0, evidence=[], localChecks=0, identifierMatches=0,
@@ -847,6 +848,10 @@ def source_result(paper, source, total, refs, client, store, known, local, mappe
             if pair & used:
                 category, evidence['kind'] = 'mismatches', 'shared-identifier'
             used.update(pair)
+        if (confirmed is not None and category == 'verified' and actual and key
+                and actual.get('_checked') and not in_index
+                and author_match(ref['author'], actual.get('authors', []))):
+            confirmed[ref['index']] = (key, title)
         result[category] += 1
         result['sampled'] += 1
         result['localChecks'] += int(in_index)
@@ -868,6 +873,26 @@ def current_evidence(item):
     n = min(len(dropped), item['mismatches'])
     return dict(item, mismatches=item['mismatches'] - n, unresolved=item['unresolved'] + n,
                 evidence=[e for e in item['evidence'] if e not in dropped])
+
+
+def publisher_correction(old, new, confirmed):
+    """Require a newer registry match for each disappearing publisher discrepancy."""
+    if (not confirmed or old['source'] != 'crossref' or new['source'] != 'crossref'
+            or new['checked'] <= old['checked'] or new['total'] < old['total']
+            or new['sampled'] < old['sampled'] or new['verified'] <= old['verified']):
+        return False
+    def disputed(row):
+        return {(e.get('index'), clean_id(e['doi']), norm(e['title']), e['kind'])
+                for e in row['evidence'] if e['kind'] in
+                ('conflict', 'metadata', 'author', 'shared-identifier', 'arxiv-identifier')}
+    prior = disputed(old)
+    if len(prior) != old['mismatches'] + old['conflicts']:
+        return False
+    cleared = prior - disputed(new)
+    # Reordering, a different bibliography, or a failed lookup is insufficient.
+    return bool(cleared) and all(
+        i in confirmed and (confirmed[i][0] == key or confirmed[i][1] == title)
+        for i, key, title, _ in cleared)
 
 
 def reference_status(rows, eligible, deferred):
@@ -954,9 +979,11 @@ def run_full(papers, previous, client, store, data=None, priority=()):
             except Unavailable:
                 deferred[key] = today
         options = []
+        confirmed = {} if old and (old['conflicts'] or old['mismatches']) else None
         for source, total, refs in available:
             count_sources[source] += len(refs)
             row = source_result(paper, source, total, refs, client, store, known, local, mapped,
+                                confirmed=confirmed if source == 'crossref' and identifier in known['refs'] else None,
                                 allow_search=(key in projects or key in priority or
                                               not client.stopped and client.requests < client.limit))
             options.append(row)
@@ -970,8 +997,9 @@ def run_full(papers, previous, client, store, data=None, priority=()):
             return (item['conflicts'], item['mismatches'], item['sampled'], item['usableTitles'],
                     item['total'], item['source'] != 'not-indexed')
         best = max(options, key=quality)
-        if old and quality(old) > quality(best) and not any(
-                r['source'] == 'identity-uncertain' for r in options):
+        if (old and quality(old) > quality(best)
+                and not any(r['source'] == 'identity-uncertain' or publisher_correction(old, r, confirmed)
+                            for r in options)):
             best = dict(old)
         best['sources'] = sorted(set([best['source']] + [r['source'] for r in options]))
         results[key] = best

@@ -16,7 +16,9 @@ from verify_publication import CATALOGS, FILES, verify
 class PipelinePolicyTests(unittest.TestCase):
     def test_one_serialized_source_and_publication_pipeline(self):
         text = (ROOT / '.github/workflows/publish-data.yml').read_text()
-        self.assertIn("cron: '23 * * * *'", text)
+        self.assertIn("cron: '23 0-2,4-23 * * *'", text)
+        self.assertIn("cron: '23 3 * * *'", text)
+        self.assertIn("github.event.schedule == '23 3 * * *'", text)
         self.assertIn("github.event_name == 'schedule' || inputs.collect == true", text)
         self.assertIn('  workflow_dispatch:', text)
         self.assertIn('default: false', text)

@@ -16,7 +16,36 @@ const panel = z.object({ id, label: id, source: z.string() });
 const reason = z.enum(["retracted", "withdrawn-duplicate", "high-risk"]);
 const category = z.enum(["image", "reference", "repro", "publication"]);
 const flag = z.object({ family: category, points: count.max(45), detail: id, url: z.string().max(4096) });
+// Individually adjudicated case records only. Never infer incompatible dates
+// from similarity alone or count the same conflict twice toward the score.
+const panelConflict = z
+  .object({
+    firstLabel: id,
+    secondLabel: id,
+    finding: id,
+    source: z.string().refine((s) => !!link(s)),
+    matches: z
+      .array(
+        z.object({ left: id, right: id, correlation: z.number().min(0.995).max(1), inliers: count.min(100) }),
+      )
+      .min(3),
+  })
+  .strict()
+  .refine(
+    (r) =>
+      r.firstLabel !== r.secondLabel &&
+      new Set(r.matches.map((m) => m.left)).size === r.matches.length &&
+      new Set(r.matches.map((m) => m.right)).size === r.matches.length,
+  );
+function reviewedImages(flags: z.infer<typeof flag>[]) {
+  return (
+    flags.length === 2 &&
+    flags.every((f) => f.family === "image" && f.points === 0 && link(f.url)) &&
+    flags[0].url !== flags[1].url
+  );
+}
 const exclusion = z.object({
+  panelConflict: panelConflict.optional(),
   id,
   kind: z.enum(["paper", "github"]),
   date: day,
@@ -35,7 +64,10 @@ export const ledgerSchema = z.array(
   exclusion.refine(
     (d) =>
       d.reason === "high-risk"
-        ? !!d.fingerprint && d.score === combine(d.evidence).score && combine(d.evidence).remove
+        ? !!d.fingerprint &&
+          (d.panelConflict
+            ? d.kind === "paper" && !!d.doi && d.score === 0 && reviewedImages(d.evidence)
+            : d.score === combine(d.evidence).score && combine(d.evidence).remove)
         : d.kind === "paper" &&
           !!(d.doi || d.pmid) &&
           d.score === 0 &&
@@ -122,13 +154,14 @@ type Row = {
   summary?: string | null;
   readmeExcerpt?: string;
   version?: string | number | null;
+  pushedAt?: string | null;
   id: string;
   title: string;
   doi?: string | null;
   pmid?: string | null;
   kind?: "github" | "news";
 };
-function fingerprint(row: Row) {
+export function fingerprint(row: Row) {
   return createHash("sha256")
     .update(
       JSON.stringify([
@@ -138,8 +171,65 @@ function fingerprint(row: Row) {
         row.abstract,
         row.summary,
         row.readmeExcerpt,
+        row.pushedAt,
+        row.doi,
+        row.pmid,
       ]),
     )
+    .digest("hex");
+}
+const digest = z.string().regex(/^[0-9a-f]{64}$/);
+const sourceLink = z.string().refine((s) => !!link(s));
+const caseSchema = z
+  .object({
+    id,
+    fingerprint: digest,
+    triggers: digest,
+    reviewed: day,
+    outcome: z.enum(["retained", "review", "removed"]),
+    summary: id,
+    fullText: id,
+    figures: id,
+    citations: id,
+    code: id,
+    reproduction: id,
+    links: z.array(z.object({ label: id, url: sourceLink })).min(1),
+    assets: count,
+    calculations: count,
+    referenceCount: count,
+    resolved: count,
+    fullTextAvailable: z.boolean(),
+    revision: z
+      .string()
+      .regex(/^[a-f0-9]{40}$/)
+      .optional(),
+    grounds: z.array(flag).default([]),
+    panelConflict: panelConflict.optional(),
+  })
+  .strict()
+  .refine(
+    (r) =>
+      r.resolved <= r.referenceCount &&
+      (r.panelConflict
+        ? r.id.startsWith("doi:") &&
+          r.outcome === "removed" &&
+          r.assets >= 2 &&
+          r.fullTextAvailable &&
+          reviewedImages(r.grounds)
+        : r.outcome === "removed"
+          ? combine(r.grounds).remove && r.grounds.every((f) => f.family !== "publication" && link(f.url))
+          : r.grounds.length === 0) &&
+      (!r.id.startsWith("github:") ||
+        (!!r.revision && r.links.some((l) => l.url.includes("/" + r.revision + "/")))),
+    "Invalid review evidence or missing revision",
+  );
+export const caseList = z
+  .array(caseSchema)
+  .refine((rows) => new Set(rows.map((r) => r.id)).size === rows.length, "Duplicate review");
+export type DeepCase = z.infer<typeof caseSchema>;
+export function triggerDigest(flags: Flag[]) {
+  return createHash("sha256")
+    .update(JSON.stringify(flags.map((f) => JSON.stringify([f.family, f.detail, f.url, f.points])).sort()))
     .digest("hex");
 }
 type Entry = { score: number; remove: boolean; evidence: Flag[] };
@@ -262,6 +352,7 @@ export function decide(
   input: Evidence,
   old: Exclusion[],
   asOf: string,
+  cases: DeepCase[] = [],
 ) {
   if (
     !validPublicationIndex(index) ||
@@ -277,10 +368,7 @@ export function decide(
     items.set(row.id, row);
   }
   const ledger = new Map(old.map((d) => [d.id, d]));
-  if (
-    ledger.size !== old.length ||
-    old.some((d) => d.date > asOf || (d.reason === "high-risk" && !combine(d.evidence).remove))
-  )
+  if (ledger.size !== old.length || old.some((d) => d.date > asOf) || !ledgerSchema.safeParse(old).success)
     throw Error("Invalid exclusion ledger");
   const flags = new Map<string, Flag[]>();
   const add = (id: string, f: Flag) => {
@@ -354,6 +442,9 @@ export function decide(
       url: link(f.source),
     });
   }
+  const deep = new Map(cases.map((r) => [r.id, r]));
+  if (cases.some((r) => r.reviewed > asOf)) throw Error("Review is dated in the future");
+  const outcomes = new Map<string, DeepCase["outcome"] | "changed">();
   const removed: Exclusion[] = [];
   const reviews = new Map<string, Entry>();
   const pubmed = new Map(input.pubmed.events.map((e) => [e.pmid, e]));
@@ -399,6 +490,20 @@ export function decide(
         url: nlm ? "https://pubmed.ncbi.nlm.nih.gov/" + nlm.pmid + "/" : "",
       });
     }
+    const review = deep.get(row.id);
+    if (review) {
+      const same = fingerprint(row) === review.fingerprint;
+      const current =
+        same &&
+        rw?.state !== "review" &&
+        !found &&
+        !conflict &&
+        review.triggers === triggerDigest(flags.get(row.id) ?? []);
+      outcomes.set(row.id, current ? review.outcome : "changed");
+      // Only the exact source version can inherit an evidence-based exclusion.
+      // Retention never suppresses new findings or publication actions.
+      if (same && review.outcome === "removed") for (const f of review.grounds) add(row.id, f);
+    }
     const decision = combine(flags.get(row.id) ?? []);
     let deletion: Exclusion | undefined;
     if (!conflict && found && !reinstated) {
@@ -433,6 +538,26 @@ export function decide(
             : []),
         ],
       };
+    } else if (
+      !conflict &&
+      review?.panelConflict &&
+      kind === "paper" &&
+      doi &&
+      row.id === "doi:" + doi &&
+      review.fingerprint === fingerprint(row)
+    ) {
+      deletion = {
+        id: row.id,
+        kind,
+        doi,
+        pmid,
+        date: asOf,
+        reason: "high-risk",
+        fingerprint: review.fingerprint,
+        score: 0,
+        evidence: review.grounds,
+        panelConflict: review.panelConflict,
+      };
     } else if (!conflict && decision.remove)
       deletion = {
         id: row.id,
@@ -462,5 +587,6 @@ export function decide(
       if (decision.evidence.length) reviews.set(row.id, { ...decision, evidence: flags.get(row.id)! });
     }
   }
-  return { removed, ledger: ledgerSchema.parse([...ledger.values()]), reviews, coverage };
+  for (const item of ledger.values()) if (deep.has(item.id)) outcomes.set(item.id, "removed");
+  return { removed, ledger: ledgerSchema.parse([...ledger.values()]), reviews, coverage, deep, outcomes };
 }

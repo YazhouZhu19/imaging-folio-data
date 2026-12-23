@@ -430,3 +430,109 @@ test("PMC derivatives cannot turn one figure into two independent duplication fi
       ?.evidence.some((f) => f.family === "image" && f.detail.includes("50%")),
   );
 });
+
+import { caseList, fingerprint, triggerDigest } from "../scripts/integrity-policy";
+
+const revision = "e".repeat(40);
+const sourceReview = {
+  id: project.id,
+  fingerprint: fingerprint(project),
+  triggers: triggerDigest([]),
+  revision,
+  links: [{ label: "Snapshot", url: source + "/" + revision + "/tree" }],
+  summary: "Double check",
+  figures: "Train and test files",
+  citations: "No bibliography",
+  code: "Evaluation script",
+  fullText: "README",
+  reproduction: "Independent calculation",
+  fullTextAvailable: false,
+  assets: 2,
+  referenceCount: 0,
+  resolved: 0,
+  calculations: 1,
+  reviewed: day,
+  outcome: "removed",
+  grounds: [
+    { family: "image", points: 35, detail: "Identical source files in different splits", url: source },
+    { family: "repro", points: 45, detail: "Wrong denominator in evaluation", url: source },
+  ],
+};
+test("a case requires independent evidence and a source revision", () => {
+  for (const invalid of [
+    { ...sourceReview, grounds: [sourceReview.grounds[0]] },
+    { ...sourceReview, revision: undefined },
+    { ...sourceReview, links: [{ label: "Snapshot", url: "javascript:void(0)" }] },
+    { ...sourceReview, grounds: [sourceReview.grounds[1], sourceReview.grounds[1]] },
+    { ...sourceReview, outcome: "retained" },
+  ])
+    assert.throws(() => caseList.parse([invalid]));
+  assert.throws(() => caseList.parse([sourceReview, sourceReview]));
+});
+test("remove and replay only the reviewed revision, reopen a changed project", () => {
+  const cases = caseList.parse([sourceReview]);
+  const first = decide([], [project], index(), evidence(), [], day, cases);
+  assert.equal(first.ledger[0].score, 80);
+  assert.equal(first.outcomes.get(project.id), "removed");
+  const next = decide(
+    [],
+    [{ ...project, pushedAt: "2026-12-23T00:00:00Z" }],
+    index(),
+    evidence(),
+    first.ledger,
+    day,
+    cases,
+  );
+  assert.equal(next.removed.length, 0);
+  assert.equal(next.outcomes.get(project.id), "changed");
+  assert.equal(next.ledger.length, 0);
+});
+test("reviewed retention cannot mask later evidence or a retraction", () => {
+  const cases = caseList.parse([
+    { ...sourceReview, id: paper.id, fingerprint: fingerprint(paper), outcome: "retained", grounds: [] },
+  ]);
+  assert.equal(decide([paper], [], index(), evidence(), [], day, cases).outcomes.get(paper.id), "retained");
+  const audit = evidence();
+  audit.images.matches.push(pair(paper.id, "a", "b"));
+  audit.images.records.push({ id: paper.id, checked: day, figures: 2 });
+  assert.equal(decide([paper], [], index(), audit, [], day, cases).outcomes.get(paper.id), "changed");
+  assert.equal(decide([paper], [], index(event), audit, [], day, cases).outcomes.get(paper.id), "removed");
+});
+
+test("withhold an adjudicated timeline conflict without converting one image issue into two scores", () => {
+  const panelConflict = {
+    firstLabel: "Day 3",
+    secondLabel: "Week 1",
+    finding: "Conflicting device status",
+    source,
+    matches: [1, 2, 3].map((n) => ({ left: "A" + n, right: "B" + n, correlation: 0.998, inliers: 350 })),
+  };
+  const special = {
+    ...sourceReview,
+    id: paper.id,
+    fingerprint: fingerprint(paper),
+    fullTextAvailable: true,
+    panelConflict,
+    grounds: [1, 2].map((n) => ({ family: "image", points: 0, detail: "View " + n, url: source + "/" + n })),
+  };
+  const cases = caseList.parse([special]);
+  const result = decide([paper], [], index(), evidence(), [], day, cases);
+  assert.equal(result.removed[0].reason, "high-risk");
+  assert.equal(result.removed[0].score, 0);
+  assert.equal(
+    decide([{ ...paper, abstract: "Updated version" }], [], index(), evidence(), result.ledger, day, cases)
+      .removed.length,
+    0,
+  );
+  assert.throws(() => caseList.parse([{ ...special, panelConflict: undefined }]));
+  assert.throws(() =>
+    caseList.parse([
+      { ...special, panelConflict: { ...panelConflict, secondLabel: panelConflict.firstLabel } },
+    ]),
+  );
+  assert.throws(() =>
+    caseList.parse([
+      { ...special, panelConflict: { ...panelConflict, matches: panelConflict.matches.slice(0, 1) } },
+    ]),
+  );
+});

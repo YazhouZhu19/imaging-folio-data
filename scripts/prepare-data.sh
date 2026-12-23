@@ -155,11 +155,16 @@ for attempt in 1 2 3; do
   if [[ "$COLLECT" == true || "${DEEP:-false}" == true ]]; then
     screen_archives
   fi
-  if [[ "$COLLECT" == true || "${DEEP:-false}" == true || ! -f "$monitor/data/integrity/admission.json" ]]; then
+  if [[ "$COLLECT" == false && "${DEEP:-false}" == false && -f "$monitor/data/integrity/admission.json" && -f "$monitor/data/integrity/deep-reviews.json" ]]; then
+    stage 'Apply version-bound adjudications to the verified archives'
+    (cd "$monitor" && node --import tsx scripts/integrity-gate.ts --apply-reviewed)
+  elif [[ "$COLLECT" == true || "${DEEP:-false}" == true || ! -f "$monitor/data/integrity/admission.json" ]]; then
     # On first deployment a complete precomputed scan can be admitted only
     # when every source digest matches this checkout.
     stage 'Recompute results and reject ineligible records before admission'
     (cd "$monitor" && npm run integrity:apply)
+  fi
+  if [[ -f "$monitor/data/integrity/admission.json" ]]; then
     # Create a local source revision first so deployment.json describes the
     # exact archive used for analysis. Nothing is pushed before validation.
     stage 'Prepare source commit'

@@ -35,20 +35,35 @@ async function binding() {
   } catch (e: any) {
     if (e.code !== "ENOENT") throw e;
   }
+  try {
+    hashes["integrity/deep-reviews.json"] = await digest("integrity/deep-reviews.json");
+  } catch (e: any) {
+    if (e.code !== "ENOENT") throw e;
+  }
   return { source: await inputs(), hashes };
 }
 const file = "data/integrity/admission.json";
-export async function requireAdmission() {
+export async function requireAdmission(firstReview = false) {
   const saved = JSON.parse(await readFile(file, "utf8"));
+  const current = await binding();
+  if (
+    firstReview &&
+    !saved.binding.hashes["integrity/deep-reviews.json"] &&
+    current.hashes["integrity/deep-reviews.json"]
+  )
+    delete current.hashes["integrity/deep-reviews.json"];
   assert.deepEqual(
     saved.binding,
-    await binding(),
+    current,
     "Archives or evidence changed since screening. Run the full admission gate.",
   );
   return saved as { checked: string; scanned: { paper: number; github: number }; publicationIds: number };
 }
-export async function saveAdmission(scanned: { paper: number; github: number }, publicationIds: number) {
-  const checked = new Date().toISOString().slice(0, 10);
+export async function saveAdmission(
+  scanned: { paper: number; github: number },
+  publicationIds: number,
+  checked = new Date().toISOString().slice(0, 10),
+) {
   await writeFile(
     file + ".tmp",
     JSON.stringify({ checked, scanned, publicationIds, binding: await binding() }) + "\n",

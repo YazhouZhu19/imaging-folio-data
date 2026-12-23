@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from functools import cached_property
 import hashlib
 import itertools
@@ -743,6 +743,9 @@ def _merge(eligible, previous, rows, totals, stamp, hashes, pool=None):
 
 def _queue(eligible, previous, maximum, priority, new_only, day):
     attempts, status = previous.get("attempts", {}), previous.get("status", {})
+    # A PMC correction can replace images without changing the article identifier.
+    # Leave a 15-day margin before the gate's 90-day evidence cutoff.
+    refresh_before = (date.fromisoformat(day) - timedelta(days=75)).isoformat()
     def rank(k):
         s = status.get(k, {})
         if k in priority:
@@ -756,6 +759,9 @@ def _queue(eligible, previous, maximum, priority, new_only, day):
                 return 1
             if attempts.get(k, "")[:10] < day:
                 return 3
+        elif (eligible[k].get("pmcid") and s.get("state") in ("checked", "partial")
+              and s.get("checked") and s["checked"] <= refresh_before):
+            return 3
         return 4
     ordered = sorted(eligible, key=lambda k: (rank(k), attempts.get(k, ""),
                      eligible[k].get("scope") != "core", k))

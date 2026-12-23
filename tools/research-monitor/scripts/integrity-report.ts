@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { checkIntegrity, publicationIdentity } from "../lib/integrity";
 import type { Paper } from "../lib/types";
 import type { ResearchSignalsData } from "../lib/research-signals";
+import type { DeepCase } from "./integrity-policy";
 import type { verifiedGate } from "./integrity-gate";
 
 type Kind = "paper" | "github";
@@ -13,6 +14,9 @@ type Decision = {
   doi?: string;
   pmid?: string;
   url?: string;
+  deep?: Omit<DeepCase, "triggers" | "fingerprint" | "grounds" | "id" | "outcome"> & {
+    outcome: DeepCase["outcome"] | "changed";
+  };
   state: "removed" | "review" | "context";
   reason?: string;
   date: string;
@@ -75,7 +79,7 @@ export function createIntegrityReport(
         points: 0,
       });
     }
-    if (!evidence.length) continue;
+    if (!evidence.length && !gate.deep.has(p.id)) continue;
     const { originalDoi, originalPmid } = publicationIdentity(p);
     const review =
       cues.state === "review" || entry?.evidence.some((f) => f.points || f.family === "publication");
@@ -94,17 +98,25 @@ export function createIntegrityReport(
   }
   for (const p of projects) {
     const r = gate.reviews.get(p.id);
-    if (r)
+    if (r || gate.deep.has(p.id))
       records.push({
         id: p.id,
         title: p.title,
         kind: "github",
         url: p.url,
         date: checked,
-        score: r.score,
-        state: r.score ? "review" : "context",
-        evidence: r.evidence,
+        score: r?.score ?? 0,
+        state: r?.score ? "review" : "context",
+        evidence: r?.evidence ?? [],
       });
+  }
+  for (const item of records) {
+    const reviewed = gate.deep.get(item.id);
+    const outcome = gate.outcomes.get(item.id);
+    if (!reviewed || !outcome) continue;
+    const { triggers, fingerprint, grounds, id, ...details } = reviewed;
+    item.deep = { ...details, outcome };
+    if (item.state !== "removed") item.state = outcome === "retained" ? "context" : "review";
   }
   const order = { removed: 0, review: 1, context: 2 };
   records.sort((a, b) => order[a.state] - order[b.state] || b.score - a.score || a.id.localeCompare(b.id));
