@@ -3655,41 +3655,6 @@
   },
   {
     "emptyProof": {
-      "name": "ahmed-end/dental_x_ray",
-      "canonical": "ahmed-end/dental_x_ray",
-      "nodeId": "R_kgDOQKRH8w",
-      "createdAt": "2025-10-27T19:19:58Z",
-      "stamp": "2026-12-23T16:59:17+00:00",
-      "sig": "d1dc853e7b1056a7",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:ahmed-end/dental_x_ray",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "Ahmed-end/dental_x_ray",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "97cae717406ad0cdcc098c5ef69ea775604ee87233dc81c36458297157a586ed",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:17+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-10-27T19:19:58Z. Removed for lack of project content.",
-        "url": "https://github.com/ahmed-end/dental_x_ray"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "ahmed171102/brain-tumor-segmentation-with-u-net",
       "canonical": "ahmed171102/brain-tumor-segmentation-with-u-net",
       "nodeId": "R_kgDOQjbXlg",
@@ -4525,41 +4490,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:17+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-08-10T19:11:46Z. Removed for lack of project content.",
         "url": "https://github.com/akankshathalla-24/detection-of-diabetic-retinopathy-using-machine-learning-"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "akankxh/vesselsegmentationrossadataset",
-      "canonical": "akankxh/vesselsegmentationrossadataset",
-      "nodeId": "R_kgDOOI3BIQ",
-      "createdAt": "2025-03-15T02:41:50Z",
-      "stamp": "2026-12-23T16:59:17+00:00",
-      "sig": "922116d03ff04a24",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:akankxh/vesselsegmentationrossadataset",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "Akankxh/VesselSegmentationROSSADataset",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "1cda39f39a78548439a375d94460a8f10992be73c44cd3216e291455aace90dd",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:17+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-03-15T02:41:50Z. Removed for lack of project content.",
-        "url": "https://github.com/akankxh/vesselsegmentationrossadataset"
       }
     ]
   },
@@ -7575,41 +7505,6 @@
   },
   {
     "emptyProof": {
-      "name": "anila-ali/deep-learning-project-fall-2026",
-      "canonical": "anila-ali/deep-learning-project-fall-2026",
-      "nodeId": "R_kgDOUvv6rA",
-      "createdAt": "2026-09-28T08:44:27Z",
-      "stamp": "2026-12-23T16:59:27+00:00",
-      "sig": "bc00290f82328325",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:anila-ali/deep-learning-project-fall-2026",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "Anila-Ali/Deep-Learning-Project-Fall-2026",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "840ef4e8f2b3dee3f3e8f367592060f7a122f21c562748257ba2a905d718df8b",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:27+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-09-28T08:44:27Z. Removed for lack of project content.",
-        "url": "https://github.com/anila-ali/deep-learning-project-fall-2026"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "anishkkaa/endoscopy",
       "canonical": "anishkkaa/endoscopy",
       "nodeId": "R_kgDORrP8nw",
@@ -8060,41 +7955,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:27+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2018-05-07T23:37:14Z. Removed for lack of project content.",
         "url": "https://github.com/antunezmatias/dicom"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "anu-kap/bloodvessels",
-      "canonical": "anu-kap/bloodvessels",
-      "nodeId": "R_kgDONmrlwg",
-      "createdAt": "2025-01-06T19:21:33Z",
-      "stamp": "2026-12-23T16:59:27+00:00",
-      "sig": "d91f8b7940d621ae",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:anu-kap/bloodvessels",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "anu-kap/bloodVessels",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "e32cc011a1e1c5dcc2173e6c78a03cce5293e61ee6dd6aebe9dedd9a20a58c29",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:27+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-01-06T19:21:33Z. Removed for lack of project content.",
-        "url": "https://github.com/anu-kap/bloodvessels"
       }
     ]
   },
@@ -9075,41 +8935,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:27+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-05-12T13:52:12Z. Removed for lack of project content.",
         "url": "https://github.com/asdasdxaaa/skin-lesion-classifier"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "asfiya30/kidney_stone_prediction",
-      "canonical": "asfiya30/kidney_stone_prediction",
-      "nodeId": "R_kgDOURFsUQ",
-      "createdAt": "2026-09-07T10:37:39Z",
-      "stamp": "2026-12-23T16:59:27+00:00",
-      "sig": "76ac31fb105cf189",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:asfiya30/kidney_stone_prediction",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "Asfiya30/Kidney_Stone_Prediction",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "11c9a11d624a4480a42588df732f67ad891ad3613385d9ffc430331d9b53b0a6",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:27+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-09-07T10:37:39Z. Removed for lack of project content.",
-        "url": "https://github.com/asfiya30/kidney_stone_prediction"
       }
     ]
   },
@@ -12300,41 +12125,6 @@
   },
   {
     "emptyProof": {
-      "name": "bioarray123/radiotherapy-related-disease-models",
-      "canonical": "bioarray123/radiotherapy-related-disease-models",
-      "nodeId": "R_kgDOV7PIQA",
-      "createdAt": "2026-11-25T07:05:33Z",
-      "stamp": "2026-12-23T16:59:32+00:00",
-      "sig": "2628f1615f188d89",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:bioarray123/radiotherapy-related-disease-models",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "bioarray123/Radiotherapy-Related-Disease-Models",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "1f311bd1c1ac1ffa7a4602d39294004f4077f3ed3f1cc6c8b8d33457ec01e88b",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:32+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-25T07:05:33Z. Removed for lack of project content.",
-        "url": "https://github.com/bioarray123/radiotherapy-related-disease-models"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "bioimage-io/collection-bioimage-io-cache",
       "canonical": "bioimage-io/collection-bioimage-io-cache",
       "nodeId": "R_kgDOKiyvXw",
@@ -15275,41 +15065,6 @@
   },
   {
     "emptyProof": {
-      "name": "chintusharma5157/breast-cancer-detection",
-      "canonical": "chintusharma5157/breast-cancer-detection",
-      "nodeId": "R_kgDOSi3TmQ",
-      "createdAt": "2026-05-20T10:41:39Z",
-      "stamp": "2026-12-23T16:59:42+00:00",
-      "sig": "e987fa59b8330a5a",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:chintusharma5157/breast-cancer-detection",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "chintusharma5157/breast-cancer-detection",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "1a317da368e4a17d5261e3e996ecfbbc42ea0a683ce0f44ced87033a251eb65e",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:42+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-05-20T10:41:39Z. Removed for lack of project content.",
-        "url": "https://github.com/chintusharma5157/breast-cancer-detection"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "chiranjeevi-ai-dev/explainable-multimodal-diagnosis-using-medical-images-and-clinical-text",
       "canonical": "chiranjeevi-ai-dev/explainable-multimodal-diagnosis-using-medical-images-and-clinical-text",
       "nodeId": "R_kgDOSnL4pg",
@@ -17090,41 +16845,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:42+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-06-05T20:11:39Z. Removed for lack of project content.",
         "url": "https://github.com/crispies-cas/dicom"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "crt412/lung-nodule-segmentation",
-      "canonical": "crt412/lung-nodule-segmentation",
-      "nodeId": "R_kgDOS3iUGg",
-      "createdAt": "2026-06-11T11:57:56Z",
-      "stamp": "2026-12-23T16:59:42+00:00",
-      "sig": "fd25976a36d20c28",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:crt412/lung-nodule-segmentation",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "crt412/Lung-nodule-segmentation",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "cfb2386dadcf13f8af6dea5e7b3e20b1382124354d6ba55e8aa18294976fd72c",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:42+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-06-11T11:57:56Z. Removed for lack of project content.",
-        "url": "https://github.com/crt412/lung-nodule-segmentation"
       }
     ]
   },
@@ -23850,41 +23570,6 @@
   },
   {
     "emptyProof": {
-      "name": "fahad7983/breast-cancer-prediction",
-      "canonical": "fahad7983/breast-cancer-prediction",
-      "nodeId": "R_kgDON8wI3A",
-      "createdAt": "2025-02-20T15:00:36Z",
-      "stamp": "2026-12-23T16:59:59+00:00",
-      "sig": "a84ad1288f4a6001",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:fahad7983/breast-cancer-prediction",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "Fahad7983/Breast-cancer-prediction",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "4a3e8c998b625cd9f98effbb25ebf17862add348b533bca5ee5fcbc783139f6d",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T16:59:59+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-02-20T15:00:36Z. Removed for lack of project content.",
-        "url": "https://github.com/fahad7983/breast-cancer-prediction"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "fahertyt/mtbi-predict",
       "canonical": "fahertyt/mtbi-predict",
       "nodeId": "R_kgDOReKkgw",
@@ -25665,41 +25350,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:04+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-08-20T18:27:08Z. Removed for lack of project content.",
         "url": "https://github.com/gauravjoshi10/retinal_disease_prediction"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "gdz123321/dicom-3d-view-web",
-      "canonical": "gdz123321/dicom-3d-view-web",
-      "nodeId": "R_kgDOVu2wlA",
-      "createdAt": "2026-11-15T03:47:28Z",
-      "stamp": "2026-12-23T17:00:04+00:00",
-      "sig": "fa15136ab1dcb1c8",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:gdz123321/dicom-3d-view-web",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "GDZ123321/DICOM-3D-View-Web",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "02c9116d07754268f4f74169c3bed465043a5e045e72bb7da418a845971922ba",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:04+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-15T03:47:28Z. Removed for lack of project content.",
-        "url": "https://github.com/gdz123321/dicom-3d-view-web"
       }
     ]
   },
@@ -29165,41 +28815,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:10+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-02-17T09:10:06Z. Removed for lack of project content.",
         "url": "https://github.com/hicharanhere-hub/dental-ai-app"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "hiliex1/medical-displays",
-      "canonical": "hiliex1/medical-displays",
-      "nodeId": "MDEwOlJlcG9zaXRvcnkxNTU5MDcwNzM=",
-      "createdAt": "2018-11-02T18:33:06Z",
-      "stamp": "2026-12-23T17:00:10+00:00",
-      "sig": "68c58a35429f2e57",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:hiliex1/medical-displays",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "hiliex1/Medical-Displays",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "fc7e3eca2dba2d7129645d4451336cb459971ec63e98a82ffe9c31311250ee9f",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:10+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2018-11-02T18:33:06Z. Removed for lack of project content.",
-        "url": "https://github.com/hiliex1/medical-displays"
       }
     ]
   },
@@ -35540,41 +35155,6 @@
   },
   {
     "emptyProof": {
-      "name": "joannarenedo/cardiac-atlas",
-      "canonical": "joannarenedo/cardiac-atlas",
-      "nodeId": "R_kgDOPDAZzA",
-      "createdAt": "2025-06-27T17:53:10Z",
-      "stamp": "2026-12-23T17:00:25+00:00",
-      "sig": "877611379edf8946",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:joannarenedo/cardiac-atlas",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "JoannaRenedo/Cardiac-Atlas",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "6a77b90c5d92466bc6a30277efff12896b1fe75964f27774e0a57e9d6f2dbe19",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:25+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-06-27T17:53:10Z. Removed for lack of project content.",
-        "url": "https://github.com/joannarenedo/cardiac-atlas"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "jodihans/dicomwatcher",
       "canonical": "jodihans/dicomwatcher",
       "nodeId": "MDEwOlJlcG9zaXRvcnkxMDc2NTQ5MTA=",
@@ -37670,41 +37250,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:25+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-07-23T10:04:34Z. Removed for lack of project content.",
         "url": "https://github.com/kapilrahtor/unet-cell-segmentation-in-histopathology-images-"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "kaplymurali9018/kidneyproject",
-      "canonical": "kaplymurali9018/kidneyproject",
-      "nodeId": "R_kgDOV4viSA",
-      "createdAt": "2026-11-23T13:13:03Z",
-      "stamp": "2026-12-23T17:00:25+00:00",
-      "sig": "c55c6d3d4952f00b",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:kaplymurali9018/kidneyproject",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "kaplymurali9018/Kidneyproject",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "10bb0217ea111e64fb9f13f2770fd0708ccb8d42e315b140ea80aa2c70dbc510",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:25+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-23T13:13:03Z. Removed for lack of project content.",
-        "url": "https://github.com/kaplymurali9018/kidneyproject"
       }
     ]
   },
@@ -40890,41 +40435,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:37+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-04-05T18:07:40Z. Removed for lack of project content.",
         "url": "https://github.com/kunalchaturvedi28/mri-brain-image-segmentation"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "kunikhil/med-imaging",
-      "canonical": "kunikhil/med-imaging",
-      "nodeId": "MDEwOlJlcG9zaXRvcnkyMzA1ODIxNjc=",
-      "createdAt": "2019-12-28T08:33:11Z",
-      "stamp": "2026-12-23T17:00:37+00:00",
-      "sig": "524c5ffcab69c704",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:kunikhil/med-imaging",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "kunikhil/Med-Imaging",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "0619f73e95a4ff81d240ede213436ed44a7ac5244e62effe089546448a6c9cb7",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:37+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-12-28T08:33:11Z. Removed for lack of project content.",
-        "url": "https://github.com/kunikhil/med-imaging"
       }
     ]
   },
@@ -46075,41 +45585,6 @@
   },
   {
     "emptyProof": {
-      "name": "matt3o/sliding-window-based-interactive-segmentation-of-volumetric-medical-images",
-      "canonical": "matt3o/sliding-window-based-interactive-segmentation-of-volumetric-medical-images",
-      "nodeId": "R_kgDOKQiTSw",
-      "createdAt": "2023-09-07T10:26:16Z",
-      "stamp": "2026-12-23T17:00:47+00:00",
-      "sig": "11b7d461c3c88418",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:matt3o/sliding-window-based-interactive-segmentation-of-volumetric-medical-images",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "matt3o/Sliding-Window-Based-Interactive-Segmentation-of-Volumetric-Medical-Images",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "71e688e8631e8a509c24cc798d59a1183919cc140452b7df17f64ea0cefb267e",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:47+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-09-07T10:26:16Z. Removed for lack of project content.",
-        "url": "https://github.com/matt3o/sliding-window-based-interactive-segmentation-of-volumetric-medical-images"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "mattam301/lung-nodule-detection",
       "canonical": "mattam301/lung-nodule-detection",
       "nodeId": "R_kgDORt0C3Q",
@@ -47755,41 +47230,6 @@
   },
   {
     "emptyProof": {
-      "name": "mia-laboratory/surgicalvideoanalysis",
-      "canonical": "mia-laboratory/surgicalvideoanalysis",
-      "nodeId": "R_kgDOOA1BDA",
-      "createdAt": "2025-02-28T05:07:08Z",
-      "stamp": "2026-12-23T17:00:47+00:00",
-      "sig": "b6c6e145775f18eb",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:mia-laboratory/surgicalvideoanalysis",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "MIA-laboratory/SurgicalVideoAnalysis",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "a90c2a0306dc4fec0949079a6c19250eabcc717fabd18e86320654c20aa1afaf",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:47+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-02-28T05:07:08Z. Removed for lack of project content.",
-        "url": "https://github.com/mia-laboratory/surgicalvideoanalysis"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "miaaaawwwww/mouse-fmri-traveling-waves",
       "canonical": "miaaaawwwww/mouse-fmri-traveling-waves",
       "nodeId": "R_kgDOQ6w35Q",
@@ -48870,41 +48310,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:52+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2017-11-14T12:27:19Z. Removed for lack of project content.",
         "url": "https://github.com/mohamed200a/matlab-radiotherapy"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "mohammadmahdigiahi/busi-resnet18-breast-ultrasound-classification",
-      "canonical": "mohammadmahdigiahi/busi-resnet18-breast-ultrasound-classification",
-      "nodeId": "R_kgDOT3x_5A",
-      "createdAt": "2026-08-13T21:41:06Z",
-      "stamp": "2026-12-23T17:00:52+00:00",
-      "sig": "15e2c10705401e7a",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:mohammadmahdigiahi/busi-resnet18-breast-ultrasound-classification",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "MohammadMahdiGiahi/BUSI-ResNet18-Breast-Ultrasound-Classification",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "8689755e9c6ca90427ab98113bafcd8bbf535577ddb03d3753be6e70a4bad145",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:52+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-08-13T21:41:06Z. Removed for lack of project content.",
-        "url": "https://github.com/mohammadmahdigiahi/busi-resnet18-breast-ultrasound-classification"
       }
     ]
   },
@@ -50970,41 +50375,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:58+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-05-21T00:05:20Z. Removed for lack of project content.",
         "url": "https://github.com/namle02/monai_lung"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "namrathamurugan/colonsight-ai",
-      "canonical": "namrathamurugan/colonsight-ai",
-      "nodeId": "R_kgDOVekQMw",
-      "createdAt": "2026-10-31T23:32:14Z",
-      "stamp": "2026-12-23T17:00:58+00:00",
-      "sig": "dea5ab06991305b7",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:namrathamurugan/colonsight-ai",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "NAMRATHAMURUGAN/ColonSight-AI",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "a14a55f742da9dd613e69349d0e28965fecefdae798ef395089d3d2a2c3a402f",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:00:58+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-10-31T23:32:14Z. Removed for lack of project content.",
-        "url": "https://github.com/namrathamurugan/colonsight-ai"
       }
     ]
   },
@@ -58500,76 +57870,6 @@
   },
   {
     "emptyProof": {
-      "name": "priyanka26012004/cardiac-attack-prediction-using-retinal-image-machine-learning-",
-      "canonical": "priyanka26012004/cardiac-attack-prediction-using-retinal-image-machine-learning-",
-      "nodeId": "R_kgDON1VO_Q",
-      "createdAt": "2025-02-06T13:24:25Z",
-      "stamp": "2026-12-23T17:01:15+00:00",
-      "sig": "fe1831093e2a508b",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:priyanka26012004/cardiac-attack-prediction-using-retinal-image-machine-learning-",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "priyanka26012004/Cardiac-attack-prediction-using-retinal-image-machine-learning-",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "a1ca42508fe24a05aac4da72b7e9a8cde08157a645ca7e89d3b46e4325012bed",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:15+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-02-06T13:24:25Z. Removed for lack of project content.",
-        "url": "https://github.com/priyanka26012004/cardiac-attack-prediction-using-retinal-image-machine-learning-"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "priyanka26012004/cardiac-attack-risk-prediction-using-retinal-image",
-      "canonical": "priyanka26012004/cardiac-attack-risk-prediction-using-retinal-image",
-      "nodeId": "R_kgDON1WL7Q",
-      "createdAt": "2025-02-06T13:53:36Z",
-      "stamp": "2026-12-23T17:01:15+00:00",
-      "sig": "7829cd67698f2cfd",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:priyanka26012004/cardiac-attack-risk-prediction-using-retinal-image",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "priyanka26012004/cardiac-attack-risk-prediction-using-retinal-image",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "5acfc07f6ebd2d5918f42d058cb011118861eb5a7166dba1001a5c1e2e1d564d",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:15+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-02-06T13:53:36Z. Removed for lack of project content.",
-        "url": "https://github.com/priyanka26012004/cardiac-attack-risk-prediction-using-retinal-image"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "proencaj/dicom-multiple-dicomweb-proxy",
       "canonical": "proencaj/dicom-multiple-dicomweb-proxy",
       "nodeId": "R_kgDOOemFZQ",
@@ -59515,41 +58815,6 @@
   },
   {
     "emptyProof": {
-      "name": "qunaa0101/fyp-relabel140",
-      "canonical": "qunaa0101/fyp-relabel140",
-      "nodeId": "R_kgDOQBNLPg",
-      "createdAt": "2025-10-12T22:05:11Z",
-      "stamp": "2026-12-23T17:01:15+00:00",
-      "sig": "8892af5eab25b508",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:qunaa0101/fyp-relabel140",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "qunaa0101/FYP-Relabel140",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "5afbe9df736dcf410f576849f0163cfbad99137055f50e3bf469fbf9b6132e35",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:15+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-10-12T22:05:11Z. Removed for lack of project content.",
-        "url": "https://github.com/qunaa0101/fyp-relabel140"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "qunaa0101/lung-nodule-segmentation-study411",
       "canonical": "qunaa0101/lung-nodule-segmentation-study411",
       "nodeId": "R_kgDOQBREXw",
@@ -59650,41 +58915,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:15+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-10-12T20:51:21Z. Removed for lack of project content.",
         "url": "https://github.com/qunaa0101/tooth-segmentation44"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "quzichun785-byte/-ai-",
-      "canonical": "quzichun785-byte/-ai-",
-      "nodeId": "R_kgDOSqB_JQ",
-      "createdAt": "2026-05-28T06:07:06Z",
-      "stamp": "2026-12-23T17:01:15+00:00",
-      "sig": "29a4c34840399f62",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:quzichun785-byte/-ai-",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "quzichun785-byte/-ai-",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "aa371636dabb28b357b5b5b0a1e6d91cd7730ba96ba9a5158d01cf872e94f919",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:15+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-05-28T06:07:06Z. Removed for lack of project content.",
-        "url": "https://github.com/quzichun785-byte/-ai-"
       }
     ]
   },
@@ -65780,41 +65010,6 @@
   },
   {
     "emptyProof": {
-      "name": "sanskrutitayade/game_theory",
-      "canonical": "sanskrutitayade/game_theory",
-      "nodeId": "R_kgDOManopg",
-      "createdAt": "2024-07-24T15:31:28Z",
-      "stamp": "2026-12-23T17:01:30+00:00",
-      "sig": "be32dd671729f9cd",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:sanskrutitayade/game_theory",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "Sanskrutitayade/game_theory",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "b5dcf4b2086c40ac461f50ca5de808b5d01231ec4b288de1affdc90dd1d92897",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:30+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2024-07-24T15:31:28Z. Removed for lack of project content.",
-        "url": "https://github.com/sanskrutitayade/game_theory"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "santanuray1983/retfound_cfp_retinal_age_project",
       "canonical": "santanuray1983/retfound_cfp_retinal_age_project",
       "nodeId": "R_kgDORGfpDg",
@@ -66440,41 +65635,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:30+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-09-02T05:27:03Z. Removed for lack of project content.",
         "url": "https://github.com/sathwikakatla/lvit-language-meets-vision-transformers"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "sathwikanibbaragandla/breast-cancer-classification",
-      "canonical": "sathwikanibbaragandla/breast-cancer-classification",
-      "nodeId": "R_kgDOTfxIGg",
-      "createdAt": "2026-07-22T04:32:19Z",
-      "stamp": "2026-12-23T17:01:30+00:00",
-      "sig": "201d85cc4a3ad5ca",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:sathwikanibbaragandla/breast-cancer-classification",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "sathwikanibbaragandla/Breast-Cancer-Classification",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "91d58e68267794dee614e86f12bf08f13daa321ae8cf1f690d5ed3d81a1a3243",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:30+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-22T04:32:19Z. Removed for lack of project content.",
-        "url": "https://github.com/sathwikanibbaragandla/breast-cancer-classification"
       }
     ]
   },
@@ -68085,41 +67245,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:30+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-06-01T04:45:37Z. Removed for lack of project content.",
         "url": "https://github.com/shashankgaur3/dku_nvidia-monai"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "shashidvdg/breast_cancer_detection",
-      "canonical": "shashidvdg/breast_cancer_detection",
-      "nodeId": "R_kgDOQ3R5tQ",
-      "createdAt": "2026-01-10T14:42:31Z",
-      "stamp": "2026-12-23T17:01:30+00:00",
-      "sig": "8e2b98fbc42ded71",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:shashidvdg/breast_cancer_detection",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "Shashidvdg/Breast_cancer_detection",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "9ad14eea47a5b34fe658e0732abafae2b926cd06588415d5554b0313f6b30677",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:30+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-01-10T14:42:31Z. Removed for lack of project content.",
-        "url": "https://github.com/shashidvdg/breast_cancer_detection"
       }
     ]
   },
@@ -71905,41 +71030,6 @@
   },
   {
     "emptyProof": {
-      "name": "souparnikaus/kidney-stone-detection-using-matlab",
-      "canonical": "souparnikaus/kidney-stone-detection-using-matlab",
-      "nodeId": "R_kgDOJ-NrKg",
-      "createdAt": "2023-07-21T16:17:07Z",
-      "stamp": "2026-12-23T17:01:41+00:00",
-      "sig": "ea0858a92aaeafb0",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:souparnikaus/kidney-stone-detection-using-matlab",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "SouparnikaUS/Kidney-Stone-Detection-using-Matlab",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "a5f8d7d2618b992037a19d733946e2054918a428d5a360777a836b5c6e193cb3",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:41+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-07-21T16:17:07Z. Removed for lack of project content.",
-        "url": "https://github.com/souparnikaus/kidney-stone-detection-using-matlab"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "souryasengupta/funsynnet-residual-variational-auto-encoderand-image-to-image-translationnetwork-for-fundus-images",
       "canonical": "souryasengupta/funsynnet-residual-variational-auto-encoderand-image-to-image-translationnetwork-for-fundus-images",
       "nodeId": "MDEwOlJlcG9zaXRvcnkyNzAyNDExNjM=",
@@ -72320,41 +71410,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:41+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-11-03T17:43:24Z. Removed for lack of project content.",
         "url": "https://github.com/sreerajaravindhan/dicom-web-ahi"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "sreesnigdha1217/lung-segmentation",
-      "canonical": "sreesnigdha1217/lung-segmentation",
-      "nodeId": "R_kgDOKiyjLA",
-      "createdAt": "2023-10-20T07:28:43Z",
-      "stamp": "2026-12-23T17:01:41+00:00",
-      "sig": "8b199c7a656e2880",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:sreesnigdha1217/lung-segmentation",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "SreeSnigdha1217/Lung-Segmentation",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "936d5a2de6c1287d2d92033d484830e5effebcdc894229724dc186f13866d8e0",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:41+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-10-20T07:28:43Z. Removed for lack of project content.",
-        "url": "https://github.com/sreesnigdha1217/lung-segmentation"
       }
     ]
   },
@@ -76065,41 +75120,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:52+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2016-07-31T10:12:06Z. Removed for lack of project content.",
         "url": "https://github.com/tengfeilab/brain_tengfeilab"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "tervoert/project-orthanc-postgresql-docker",
-      "canonical": "tervoert/project-orthanc-postgresql-docker",
-      "nodeId": "R_kgDOWC1pMQ",
-      "createdAt": "2026-12-01T13:44:10Z",
-      "stamp": "2026-12-23T17:01:52+00:00",
-      "sig": "68406f75488b1bdd",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:tervoert/project-orthanc-postgresql-docker",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "tervoert/Project-Orthanc-PostgreSQL-Docker",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "931c4618acf164cfec9e7f7ac77fcea38f8d39d80bab5fe5473969b7cd519dc8",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:52+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-12-01T13:44:10Z. Removed for lack of project content.",
-        "url": "https://github.com/tervoert/project-orthanc-postgresql-docker"
       }
     ]
   },
@@ -80795,41 +79815,6 @@
   },
   {
     "emptyProof": {
-      "name": "vs2026-git/ficient-global-local-learning-for-lung-infection-segmentation-and-severity-assessment-in-ct-imaging",
-      "canonical": "vs2026-git/ficient-global-local-learning-for-lung-infection-segmentation-and-severity-assessment-in-ct-imaging",
-      "nodeId": "R_kgDOTh8ebA",
-      "createdAt": "2026-07-24T05:27:03Z",
-      "stamp": "2026-12-23T17:01:58+00:00",
-      "sig": "86b8e03af6b82cfe",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:vs2026-git/ficient-global-local-learning-for-lung-infection-segmentation-and-severity-assessment-in-ct-imaging",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "VS2026-git/ficient-Global-Local-Learning-for-Lung-Infection-Segmentation-and-Severity-Assessment-in-CT-Imaging",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "bbc7af130624eee4a419e350f7c061f329623bd3b1a8dc7bb54afab823a519c4",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:01:58+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-24T05:27:03Z. Removed for lack of project content.",
-        "url": "https://github.com/vs2026-git/ficient-global-local-learning-for-lung-infection-segmentation-and-severity-assessment-in-ct-imaging"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "vsravanthi2024-alt/medirav-adaptive-reliability-aware-cross-modal-retrieval-for-multimodal-lung-disease-screening",
       "canonical": "vsravanthi2024-alt/medirav-adaptive-reliability-aware-cross-modal-retrieval-for-multimodal-lung-disease-screening",
       "nodeId": "R_kgDOVDXOOA",
@@ -82050,41 +81035,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-23T17:02:03+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2022-03-04T13:20:53Z. Removed for lack of project content.",
         "url": "https://github.com/xiangxiang0901/brain-tumor-segmentation-system"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "xiaogounaix/lungsegmentsegmentation",
-      "canonical": "xiaogounaix/lungsegmentsegmentation",
-      "nodeId": "R_kgDOToFVwQ",
-      "createdAt": "2026-07-30T09:39:37Z",
-      "stamp": "2026-12-23T17:02:03+00:00",
-      "sig": "d305c615ba030804",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:xiaogounaix/lungsegmentsegmentation",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "XiaogouNaix/LungSegmentSegmentation",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "a665fe34d6ec7eae99d1d2e7ac1d16e32794649cd814982c8e35607d80567876",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:02:03+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-30T09:39:37Z. Removed for lack of project content.",
-        "url": "https://github.com/xiaogounaix/lungsegmentsegmentation"
       }
     ]
   },
@@ -85519,41 +84469,6 @@
     ]
   },
   {
-    "emptyProof": {
-      "name": "zzy245328021/dctmir",
-      "canonical": "zzy245328021/dctmir",
-      "nodeId": "R_kgDOQ_iDEg",
-      "createdAt": "2026-01-23T07:03:32Z",
-      "stamp": "2026-12-23T17:02:14+00:00",
-      "sig": "1bfd9f2dcf2a77be",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:zzy245328021/dctmir",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "zzy245328021/DCTMIR",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "8eb79c795f7b6278e9af540664d74e319176579a4d04130a95ff115757861b4b",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-23T17:02:14+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-01-23T07:03:32Z. Removed for lack of project content.",
-        "url": "https://github.com/zzy245328021/dctmir"
-      }
-    ]
-  },
-  {
     "reviewSha": "a691980afff1be8ed3968082c26912b652ccc1ca40abc62053ae4e3d6cc0bc19",
     "id": "github:shreeyansh00/brain-tumor-segmentation",
     "kind": "github",
@@ -86278,32 +85193,6 @@
         "points": 0,
         "detail": "Complete tree at 947768ccbdfbc77f6a49c82dbb78842c8e7f81fc. Repository creation time matches. A separate GitHub check at 2026-12-23T18:32:16+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
         "url": "https://github.com/himasara02/brain-tumor-segmentation-resunet/releases"
-      }
-    ]
-  },
-  {
-    "sourceSha": "ca8720c0fab0f7cf30d567a375f628e80eb644e47353155960ac08534697727f",
-    "id": "github:jainparyul21/video-frame-analysis-in-medicinal-surgeries",
-    "kind": "github",
-    "date": "2026-12-23",
-    "title": "jainparyul21/video-frame-analysis-in-medicinal-surgeries",
-    "reason": "no-implementation",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "d3c7008c506b2c625d80b9354343bde2742260b115b1901a82be4b8a3b258653",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "The README names U-Net and LSTM video analysis. All four Python files, including unet_model.py and lstm_temporal.py, contain one print statement each. The dependency list names TensorFlow and OpenCV, but there is no model, video processing or inference code. No other branch, tag or release.",
-        "url": "https://github.com/jainparyul21/video-frame-analysis-in-medicinal-surgeries/blob/cf20e8961f6f069207e64b37acca1cd3fc06a65c/src/main.py"
-      },
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "Complete tree at cf20e8961f6f069207e64b37acca1cd3fc06a65c. Repository creation time matches. A separate GitHub check at 2026-12-23T18:35:21+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
-        "url": "https://github.com/jainparyul21/video-frame-analysis-in-medicinal-surgeries/releases"
       }
     ]
   },
@@ -88947,41 +87836,6 @@
   },
   {
     "emptyProof": {
-      "name": "deepbagul/machine_learning_project",
-      "canonical": "deepbagul/machine_learning_project",
-      "nodeId": "R_kgDOLHnv8g",
-      "createdAt": "2024-01-21T10:39:34Z",
-      "stamp": "2026-12-24T11:06:14+00:00",
-      "sig": "9554b470b17c603d",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:deepbagul/machine_learning_project",
-    "kind": "github",
-    "date": "2026-12-24",
-    "title": "deepbagul/Machine_learning_project",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "9ef7ca9f6efda5d8a8d228c6e7af9dae5fd16e9658a023dea754974777a21335",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-24T11:06:14+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2024-01-21T10:39:34Z. Removed for lack of project content.",
-        "url": "https://github.com/deepbagul/machine_learning_project"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "deepshikham/lung-segmentation-using-pytorch",
       "canonical": "deepshikham/lung-segmentation-using-pytorch",
       "nodeId": "R_kgDOK2px1w",
@@ -89117,41 +87971,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-24T11:06:14+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2022-10-27T14:05:05Z. Removed for lack of project content.",
         "url": "https://github.com/esraatantawy/convnetwork-breast-cancer-detection"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "faaraan1997/lung-cancer-segmentation",
-      "canonical": "faaraan1997/lung-cancer-segmentation",
-      "nodeId": "R_kgDOK0PEwQ",
-      "createdAt": "2023-12-01T02:46:53Z",
-      "stamp": "2026-12-24T11:06:14+00:00",
-      "sig": "9db61e250f89613b",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:faaraan1997/lung-cancer-segmentation",
-    "kind": "github",
-    "date": "2026-12-24",
-    "title": "faaraan1997/Lung-Cancer-Segmentation",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "a9efad9e041222573e38bc6b3adc7cb26b664e51fac524d8ab268f7179250644",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-24T11:06:14+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-12-01T02:46:53Z. Removed for lack of project content.",
-        "url": "https://github.com/faaraan1997/lung-cancer-segmentation"
       }
     ]
   },
@@ -89432,41 +88251,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-24T11:06:14+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2018-09-20T13:11:44Z. Removed for lack of project content.",
         "url": "https://github.com/hyoung1698/cardiac_imaging"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "ismiletao/lung-segmentation-with-unet-",
-      "canonical": "ismiletao/lung-segmentation-with-unet-",
-      "nodeId": "MDEwOlJlcG9zaXRvcnkyMDg0NTEyNDk=",
-      "createdAt": "2019-09-14T14:22:58Z",
-      "stamp": "2026-12-24T11:06:14+00:00",
-      "sig": "ee9efe28903d7a09",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:ismiletao/lung-segmentation-with-unet-",
-    "kind": "github",
-    "date": "2026-12-24",
-    "title": "ISmileTao/Lung-Segmentation-With-Unet-",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "759ef9467584d00639f95f6bdb30cd63e3f203d27a2fa7a89192dd2209436747",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-24T11:06:14+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-09-14T14:22:58Z. Removed for lack of project content.",
-        "url": "https://github.com/ismiletao/lung-segmentation-with-unet-"
       }
     ]
   },
@@ -90137,41 +88921,6 @@
   },
   {
     "emptyProof": {
-      "name": "roopit13/breast-cancer-prediction",
-      "canonical": "roopit13/breast-cancer-prediction",
-      "nodeId": "R_kgDOPz_lgg",
-      "createdAt": "2025-09-21T10:55:11Z",
-      "stamp": "2026-12-24T11:06:18+00:00",
-      "sig": "f6c6d23020a9de48",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:roopit13/breast-cancer-prediction",
-    "kind": "github",
-    "date": "2026-12-24",
-    "title": "Roopit13/Breast-Cancer-Prediction",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "7bd7bb2082d45edf64288a4635cd94dd38ec0227f7c04ee46dad5eb1b4186327",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-24T11:06:18+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-09-21T10:55:11Z. Removed for lack of project content.",
-        "url": "https://github.com/roopit13/breast-cancer-prediction"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "sadabadiger/breast-cancer-detection-using-machine-learning",
       "canonical": "sadabadiger/breast-cancer-detection-using-machine-learning",
       "nodeId": "R_kgDOGpWclw",
@@ -90552,41 +89301,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-24T11:06:18+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-11-19T09:06:17Z. Removed for lack of project content.",
         "url": "https://github.com/vandanakate/project1"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "vincenzopositano/miot_ai",
-      "canonical": "vincenzopositano/miot_ai",
-      "nodeId": "R_kgDOUlYsxQ",
-      "createdAt": "2026-09-22T11:36:01Z",
-      "stamp": "2026-12-24T11:06:18+00:00",
-      "sig": "c23c0393a7387712",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:vincenzopositano/miot_ai",
-    "kind": "github",
-    "date": "2026-12-24",
-    "title": "vincenzopositano/MIOT_AI",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "77aa8a6bc275e5d82a35b3daf5e50c9bfbb644c9af8b44a1a39396a8822a1ad3",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-24T11:06:18+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-09-22T11:36:01Z. Removed for lack of project content.",
-        "url": "https://github.com/vincenzopositano/miot_ai"
       }
     ]
   },
@@ -92744,41 +91458,6 @@
   },
   {
     "emptyProof": {
-      "name": "oussemachahed/pneumny-and-rethinopathy-detection",
-      "canonical": "oussemachahed/pneumny-and-rethinopathy-detection",
-      "nodeId": "R_kgDOI7Q1iQ",
-      "createdAt": "2023-02-08T09:15:01Z",
-      "stamp": "2026-12-24T19:23:57+00:00",
-      "sig": "740300db047834b7",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:oussemachahed/pneumny-and-rethinopathy-detection",
-    "kind": "github",
-    "date": "2026-12-24",
-    "title": "oussemachahed/pneumny-and-rethinopathy-detection",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "dc8daec41e840ac6e28b542a1124d8e34525508af876b59e46b4ce2b755c84c9",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-24T19:23:57+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-02-08T09:15:01Z. Removed for lack of project content.",
-        "url": "https://github.com/oussemachahed/pneumny-and-rethinopathy-detection"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "ovieimara/medsam2_lund_probe",
       "canonical": "ovieimara/medsam2_lund_probe",
       "nodeId": "R_kgDOPmCmVQ",
@@ -93920,41 +92599,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-24T23:56:37+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-06T12:44:11Z. Removed for lack of project content.",
         "url": "https://github.com/callifronas-eng/dicom-mri-slicer"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "chenzhongchengcode-cmyk/uploaddicom",
-      "canonical": "chenzhongchengcode-cmyk/uploaddicom",
-      "nodeId": "R_kgDOR2x8Mw",
-      "createdAt": "2026-04-01T09:35:15Z",
-      "stamp": "2026-12-24T23:56:37+00:00",
-      "sig": "eaa3e26e59814e67",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:chenzhongchengcode-cmyk/uploaddicom",
-    "kind": "github",
-    "date": "2026-12-24",
-    "title": "chenzhongchengcode-cmyk/UploadDicom",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "6dad7e152061b70f909bc5e5fa3d6343703e8b2e2a21fc6a8073f6d331a1cc5f",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-24T23:56:37+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-04-01T09:35:15Z. Removed for lack of project content.",
-        "url": "https://github.com/chenzhongchengcode-cmyk/uploaddicom"
       }
     ]
   },
@@ -96584,41 +95228,6 @@
   },
   {
     "emptyProof": {
-      "name": "meatharvagosavi/text-conditioned-3d-medical-image-synthesis",
-      "canonical": "meatharvagosavi/text-conditioned-3d-medical-image-synthesis",
-      "nodeId": "R_kgDOV7sRlQ",
-      "createdAt": "2026-11-25T14:15:56Z",
-      "stamp": "2026-12-25T06:52:00+00:00",
-      "sig": "b63bb7b8c8a538c7",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:meatharvagosavi/text-conditioned-3d-medical-image-synthesis",
-    "kind": "github",
-    "date": "2026-12-25",
-    "title": "meatharvagosavi/Text-Conditioned-3D-Medical-Image-Synthesis",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "d906993e6cab97522edcbf5e041a64a686c9adcb0951b55d1304d438f5211f00",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-25T06:52:00+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-25T14:15:56Z. Removed for lack of project content.",
-        "url": "https://github.com/meatharvagosavi/text-conditioned-3d-medical-image-synthesis"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "medicophy/low-dose-ct-image-reconstruction",
       "canonical": "medicophy/low-dose-ct-image-reconstruction",
       "nodeId": "R_kgDOPDgmkQ",
@@ -97721,41 +96330,6 @@
   },
   {
     "emptyProof": {
-      "name": "ahishkh/brain_mri_segmentation",
-      "canonical": "ahishkh/brain_mri_segmentation",
-      "nodeId": "R_kgDORJjoug",
-      "createdAt": "2026-02-05T19:40:10Z",
-      "stamp": "2026-12-25T11:14:11+00:00",
-      "sig": "09c3de043e1ab9ca",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:ahishkh/brain_mri_segmentation",
-    "kind": "github",
-    "date": "2026-12-25",
-    "title": "ahishkh/Brain_MRI_Segmentation",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "55684d0f581cd571a5403667e48745145baff98fb60661f9d3ad444268c217a7",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-25T11:14:11+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-02-05T19:40:10Z. Removed for lack of project content.",
-        "url": "https://github.com/ahishkh/brain_mri_segmentation"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "ahmaxiom/dyssynchrony1",
       "canonical": "ahmaxiom/dyssynchrony1",
       "nodeId": "R_kgDOMbd0AQ",
@@ -98101,41 +96675,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-25T11:14:11+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2024-01-28T07:47:02Z. Removed for lack of project content.",
         "url": "https://github.com/daming876/a-transducer-adaptive-denoising-model-for-medical-ultrasound-imaging"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "dhafer-ml/pre-traind-model",
-      "canonical": "dhafer-ml/pre-traind-model",
-      "nodeId": "R_kgDOL2TmXw",
-      "createdAt": "2024-05-02T17:02:18Z",
-      "stamp": "2026-12-25T11:14:11+00:00",
-      "sig": "f1d64a5eb38197d4",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:dhafer-ml/pre-traind-model",
-    "kind": "github",
-    "date": "2026-12-25",
-    "title": "Dhafer-ML/Pre-traind-Model",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "8dbd19fb4ba6e816f0cd4045f546b04c32a44c16c9a9f605d9b7efccca13afd9",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-25T11:14:11+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2024-05-02T17:02:18Z. Removed for lack of project content.",
-        "url": "https://github.com/dhafer-ml/pre-traind-model"
       }
     ]
   },
@@ -99611,41 +98150,6 @@
   },
   {
     "emptyProof": {
-      "name": "szu-advtech-2024-test/001-nnformer-volumetric-medical-image-segmentation-via-a-3d-transformer",
-      "canonical": "szu-advtech-2024-test/001-nnformer-volumetric-medical-image-segmentation-via-a-3d-transformer",
-      "nodeId": "R_kgDONkhFGA",
-      "createdAt": "2025-01-01T06:14:58Z",
-      "stamp": "2026-12-25T11:14:15+00:00",
-      "sig": "813b2f0df2d148fb",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:szu-advtech-2024-test/001-nnformer-volumetric-medical-image-segmentation-via-a-3d-transformer",
-    "kind": "github",
-    "date": "2026-12-25",
-    "title": "SZU-AdvTech-2024-Test/001-nnFormer-Volumetric-Medical-Image-Segmentation-via-a-3D-Transformer",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "41f7a268bfdfa7642c24042b976c9d4733bcef88d1111763d2c5e110336f0144",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-25T11:14:15+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-01-01T06:14:58Z. Removed for lack of project content.",
-        "url": "https://github.com/szu-advtech-2024-test/001-nnformer-volumetric-medical-image-segmentation-via-a-3d-transformer"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "tanishkas00/busi-breast-ultrasound-app",
       "canonical": "tanishkas00/busi-breast-ultrasound-app",
       "nodeId": "R_kgDOWAi84A",
@@ -100101,41 +98605,6 @@
   },
   {
     "emptyProof": {
-      "name": "346221178/surgical-video-of-patient-with-alk-positive",
-      "canonical": "346221178/surgical-video-of-patient-with-alk-positive",
-      "nodeId": "R_kgDOLDIakA",
-      "createdAt": "2024-01-10T13:39:50Z",
-      "stamp": "2026-12-25T15:10:44+00:00",
-      "sig": "83911ac7b32582c4",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:346221178/surgical-video-of-patient-with-alk-positive",
-    "kind": "github",
-    "date": "2026-12-25",
-    "title": "346221178/Surgical-video-of-patient-with-ALK-positive",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "fd28f811103d5726d844d52be47963558c910242d6a40660dd1fdd8ed6f3ebbb",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-25T15:10:44+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2024-01-10T13:39:50Z. Removed for lack of project content.",
-        "url": "https://github.com/346221178/surgical-video-of-patient-with-alk-positive"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "aadithyan22000618/medivision-ai-",
       "canonical": "aadithyan22000618/medivision-ai-",
       "nodeId": "R_kgDORzWuDQ",
@@ -100556,41 +99025,6 @@
   },
   {
     "emptyProof": {
-      "name": "forcescreenconceal83/rodgjq",
-      "canonical": "forcescreenconceal83/rodgjq",
-      "nodeId": "R_kgDOWfUkkg",
-      "createdAt": "2026-12-23T21:04:37Z",
-      "stamp": "2026-12-25T15:10:44+00:00",
-      "sig": "700c24fb8822171e",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:forcescreenconceal83/rodgjq",
-    "kind": "github",
-    "date": "2026-12-25",
-    "title": "forcescreenconceal83/rodgjq",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "790bc95dc84b4f1c7abded29ddaf89c117499caa99abecbd60058f658fe74664",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-25T15:10:44+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-12-23T21:04:37Z. Removed for lack of project content.",
-        "url": "https://github.com/forcescreenconceal83/rodgjq"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "fyp-3d-mri-super-resolution/mri_sr",
       "canonical": "fyp-3d-mri-super-resolution/mri_sr",
       "nodeId": "R_kgDOShxMpQ",
@@ -100941,41 +99375,6 @@
   },
   {
     "emptyProof": {
-      "name": "kingwangzzz/medical-3d-reconstruction",
-      "canonical": "kingwangzzz/medical-3d-reconstruction",
-      "nodeId": "R_kgDOQcxWTQ",
-      "createdAt": "2025-11-25T13:53:21Z",
-      "stamp": "2026-12-25T15:10:44+00:00",
-      "sig": "9c19b5e7868e5295",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:kingwangzzz/medical-3d-reconstruction",
-    "kind": "github",
-    "date": "2026-12-25",
-    "title": "kingwangzzz/Medical-3D-Reconstruction",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "7a88ded02a629e9fa2a915e022de22c7dee42e2d8ffac395ff225ee18c683a82",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-25T15:10:44+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-11-25T13:53:21Z. Removed for lack of project content.",
-        "url": "https://github.com/kingwangzzz/medical-3d-reconstruction"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "lucky1594/privacy-preserving-medical-imaging-using-federated-learning",
       "canonical": "lucky1594/privacy-preserving-medical-imaging-using-federated-learning",
       "nodeId": "R_kgDOLyuS-Q",
@@ -101286,41 +99685,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-25T15:10:44+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-10-10T07:57:15Z. Removed for lack of project content.",
         "url": "https://github.com/nightgoodl/tooth_segmentation"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "niharikabanothu/medical-image-segmentation-uncertainty",
-      "canonical": "niharikabanothu/medical-image-segmentation-uncertainty",
-      "nodeId": "R_kgDOTl6pXg",
-      "createdAt": "2026-07-28T10:08:52Z",
-      "stamp": "2026-12-25T15:10:44+00:00",
-      "sig": "02c8512764600215",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:niharikabanothu/medical-image-segmentation-uncertainty",
-    "kind": "github",
-    "date": "2026-12-25",
-    "title": "niharikabanothu/Medical-image-segmentation-uncertainty",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "c453efeab8bd5789a6849f074b88ed60879824270b51e8c6b06f64363e05a8dd",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-25T15:10:44+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-28T10:08:52Z. Removed for lack of project content.",
-        "url": "https://github.com/niharikabanothu/medical-image-segmentation-uncertainty"
       }
     ]
   },
@@ -102227,41 +100591,6 @@
   },
   {
     "emptyProof": {
-      "name": "ar10129/medicalimagesynthesis",
-      "canonical": "ar10129/medicalimagesynthesis",
-      "nodeId": "R_kgDOTqs9fQ",
-      "createdAt": "2026-08-02T05:23:20Z",
-      "stamp": "2026-12-25T20:57:15+00:00",
-      "sig": "fc23822565ac387d",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:ar10129/medicalimagesynthesis",
-    "kind": "github",
-    "date": "2026-12-25",
-    "title": "AR10129/MedicalImageSynthesis",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "785bf548c3b47ce9683ab07bd9f4063cd13f6760f5db1c30075878e7ca04eacb",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-25T20:57:15+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-08-02T05:23:20Z. Removed for lack of project content.",
-        "url": "https://github.com/ar10129/medicalimagesynthesis"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "ayushkannojia2424/ai-radiology-report-generator",
       "canonical": "ayushkannojia2424/ai-radiology-report-generator",
       "nodeId": "R_kgDOVf2IrQ",
@@ -102677,41 +101006,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-25T20:57:15+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-12-09T03:28:26Z. Removed for lack of project content.",
         "url": "https://github.com/drgiangradiologist-ai/https-github.com-project-monai-monai"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "drkiranpeddi4-code/endoscopic-procedures-in-hyderabad-",
-      "canonical": "drkiranpeddi4-code/endoscopic-procedures-in-hyderabad-",
-      "nodeId": "R_kgDOUpBtGA",
-      "createdAt": "2026-09-24T09:48:18Z",
-      "stamp": "2026-12-25T20:57:15+00:00",
-      "sig": "61cd30246934cc1b",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:drkiranpeddi4-code/endoscopic-procedures-in-hyderabad-",
-    "kind": "github",
-    "date": "2026-12-25",
-    "title": "drkiranpeddi4-code/Endoscopic-Procedures-In-Hyderabad-",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "79b488811e19a855873c75b45bfe44a8b34f074245483c71b5f212ec49ac18d6",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-25T20:57:15+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-09-24T09:48:18Z. Removed for lack of project content.",
-        "url": "https://github.com/drkiranpeddi4-code/endoscopic-procedures-in-hyderabad-"
       }
     ]
   },
@@ -104497,41 +102791,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-25T20:57:19+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-15T03:41:51Z. Removed for lack of project content.",
         "url": "https://github.com/yuanquan19829-ops/-"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "yuzhengsun/acgan-medical-images",
-      "canonical": "yuzhengsun/acgan-medical-images",
-      "nodeId": "MDEwOlJlcG9zaXRvcnkxNzI0MTk1MTQ=",
-      "createdAt": "2019-02-25T02:23:49Z",
-      "stamp": "2026-12-25T20:57:19+00:00",
-      "sig": "ee5d9c1024f0a660",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:yuzhengsun/acgan-medical-images",
-    "kind": "github",
-    "date": "2026-12-25",
-    "title": "YuzhengSun/ACGAN-medical-images",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "1962b88206331997e5e580d48268ce12d39ff0f51f1b78b368e703a4a26fecfc",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-25T20:57:19+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-02-25T02:23:49Z. Removed for lack of project content.",
-        "url": "https://github.com/yuzhengsun/acgan-medical-images"
       }
     ]
   },
@@ -106916,76 +105175,6 @@
   },
   {
     "emptyProof": {
-      "name": "adithyasnr/cae-edge-feature-and-self-attention-based-cycle-gan-synthesis-for-mri-to-ct-scans-modalities",
-      "canonical": "adithyasnr/cae-edge-feature-and-self-attention-based-cycle-gan-synthesis-for-mri-to-ct-scans-modalities",
-      "nodeId": "R_kgDOPNcK1w",
-      "createdAt": "2025-07-16T09:52:14Z",
-      "stamp": "2026-12-26T09:05:06+00:00",
-      "sig": "8f89384a2dd84818",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:adithyasnr/cae-edge-feature-and-self-attention-based-cycle-gan-synthesis-for-mri-to-ct-scans-modalities",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "Adithyasnr/CAE-Edge-feature-and-Self-Attention-based-Cycle-Gan-synthesis-for-MRI-to-CT-Scans-modalities",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "f02e725966818ff061ca4402b04f3df8c2a564c93d39cd8150d018c813633f14",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-07-16T09:52:14Z. Removed for lack of project content.",
-        "url": "https://github.com/adithyasnr/cae-edge-feature-and-self-attention-based-cycle-gan-synthesis-for-mri-to-ct-scans-modalities"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "adityapandey0456/breast-cancer-detection-deep-learning",
-      "canonical": "adityapandey0456/breast-cancer-detection-deep-learning",
-      "nodeId": "R_kgDORplm5w",
-      "createdAt": "2026-03-17T15:54:34Z",
-      "stamp": "2026-12-26T09:05:06+00:00",
-      "sig": "4e8e45af56d2c16d",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:adityapandey0456/breast-cancer-detection-deep-learning",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "adityapandey0456/breast-cancer-detection-deep-learning",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "f8d97500d9d70a8670132f0be1c1112c1ddedb04cecbd6842f9ea87c4e7399e3",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-03-17T15:54:34Z. Removed for lack of project content.",
-        "url": "https://github.com/adityapandey0456/breast-cancer-detection-deep-learning"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "aerospace-prog/medscope-ai",
       "canonical": "aerospace-prog/medscope-ai",
       "nodeId": "R_kgDOUTti7A",
@@ -107331,41 +105520,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-09-11T11:56:10Z. Removed for lack of project content.",
         "url": "https://github.com/anushadalal25/conceptscope-2"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "bhuvantejakomera/latent_space_navigation",
-      "canonical": "bhuvantejakomera/latent_space_navigation",
-      "nodeId": "R_kgDOVVDEtA",
-      "createdAt": "2026-10-23T17:34:46Z",
-      "stamp": "2026-12-26T09:05:06+00:00",
-      "sig": "4918794ea49c8dfc",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:bhuvantejakomera/latent_space_navigation",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "Bhuvantejakomera/Latent_Space_navigation",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "90619d80ae864d3562285bb916be2c8463c9320eb927a7e7e050f71491680e8a",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-10-23T17:34:46Z. Removed for lack of project content.",
-        "url": "https://github.com/bhuvantejakomera/latent_space_navigation"
       }
     ]
   },
@@ -107931,76 +106085,6 @@
   },
   {
     "emptyProof": {
-      "name": "dennis-papenfuss/wavelet-latent-diffusion-models",
-      "canonical": "dennis-papenfuss/wavelet-latent-diffusion-models",
-      "nodeId": "R_kgDOWalKXQ",
-      "createdAt": "2026-12-20T11:05:19Z",
-      "stamp": "2026-12-26T09:05:06+00:00",
-      "sig": "b2ed70ab24855a59",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:dennis-papenfuss/wavelet-latent-diffusion-models",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "dennis-papenfuss/wavelet-latent-diffusion-models",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "b10ca7410a3dbf0fabb233bb09e48b7c97a5d3c77a23176d6523f0665f03a7ed",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-12-20T11:05:19Z. Removed for lack of project content.",
-        "url": "https://github.com/dennis-papenfuss/wavelet-latent-diffusion-models"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "dharanijagarlamudi07/retinal-ai",
-      "canonical": "dharanijagarlamudi07/retinal-ai",
-      "nodeId": "R_kgDOTuwVrA",
-      "createdAt": "2026-08-05T13:40:49Z",
-      "stamp": "2026-12-26T09:05:06+00:00",
-      "sig": "1edb9114cbbd951b",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:dharanijagarlamudi07/retinal-ai",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "Dharanijagarlamudi07/RETINAL-AI",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "cff25ed2a9ac7a9116b79c6c0ece198451092c53d54dceec1a1d3d0c93bd7831",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-08-05T13:40:49Z. Removed for lack of project content.",
-        "url": "https://github.com/dharanijagarlamudi07/retinal-ai"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "ehvholqajkac43723/simpleitk-registration-bspline-91536",
       "canonical": "ehvholqajkac43723/simpleitk-registration-bspline-91536",
       "nodeId": "R_kgDOVv2_sw",
@@ -108421,41 +106505,6 @@
   },
   {
     "emptyProof": {
-      "name": "git-bandit/mri-to-ct-gan",
-      "canonical": "git-bandit/mri-to-ct-gan",
-      "nodeId": "R_kgDOVfBSwA",
-      "createdAt": "2026-11-01T12:49:20Z",
-      "stamp": "2026-12-26T09:05:06+00:00",
-      "sig": "3727a76d0b596d0e",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:git-bandit/mri-to-ct-gan",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "git-bandit/mri-to-ct-gan",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "c86daca666696c2e972f6665c003d5924a5bb52dafe751ef90b472f4564a8462",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-01T12:49:20Z. Removed for lack of project content.",
-        "url": "https://github.com/git-bandit/mri-to-ct-gan"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "glowworm-shine/zzw_unet",
       "canonical": "glowworm-shine/zzw_unet",
       "nodeId": "R_kgDOOdpkQA",
@@ -108491,76 +106540,6 @@
   },
   {
     "emptyProof": {
-      "name": "houjinfei8844/medical-image-segmentation-uterine-",
-      "canonical": "houjinfei8844/medical-image-segmentation-uterine-",
-      "nodeId": "R_kgDOQC0RiA",
-      "createdAt": "2025-10-15T08:11:46Z",
-      "stamp": "2026-12-26T09:05:06+00:00",
-      "sig": "92c8f1771707959a",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:houjinfei8844/medical-image-segmentation-uterine-",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "houjinfei8844/medical-image-segmentation-uterine-",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "b647802e09cc6d6cc9a75adb4b5b063a140b0e08b8445922fe163830bc7fbf8d",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-10-15T08:11:46Z. Removed for lack of project content.",
-        "url": "https://github.com/houjinfei8844/medical-image-segmentation-uterine-"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "iris-designlab/a-tree",
-      "canonical": "iris-designlab/a-tree",
-      "nodeId": "R_kgDOUAjjHg",
-      "createdAt": "2026-08-22T11:51:04Z",
-      "stamp": "2026-12-26T09:05:06+00:00",
-      "sig": "bd27276588b8edfa",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:iris-designlab/a-tree",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "iris-designlab/A-TREE",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "4cb5ad8281899a199e2111b0362f73afedfbe08ed7755ec9f03e197b0335f1cc",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-08-22T11:51:04Z. Removed for lack of project content.",
-        "url": "https://github.com/iris-designlab/a-tree"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "ivonnerubio/neuroimaging-data-analysis-portal",
       "canonical": "ivonnerubio/neuroimaging-data-analysis-portal",
       "nodeId": "R_kgDOKpRV0Q",
@@ -108591,76 +106570,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-11-04T17:30:52Z. Removed for lack of project content.",
         "url": "https://github.com/ivonnerubio/neuroimaging-data-analysis-portal"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "j002259/myradiomics",
-      "canonical": "j002259/myradiomics",
-      "nodeId": "R_kgDOOTHXfQ",
-      "createdAt": "2025-04-03T01:59:26Z",
-      "stamp": "2026-12-26T09:05:06+00:00",
-      "sig": "a29fa3f2f1c40b59",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:j002259/myradiomics",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "j002259/MyRadiomics",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "a1a369ded95910dc54817a11b529bb31ae25b5473f9e042ed530a2a688fe33af",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-04-03T01:59:26Z. Removed for lack of project content.",
-        "url": "https://github.com/j002259/myradiomics"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "jennyannphan/trembleandtem",
-      "canonical": "jennyannphan/trembleandtem",
-      "nodeId": "MDEwOlJlcG9zaXRvcnkxNzMxODczNzQ=",
-      "createdAt": "2019-02-28T21:06:03Z",
-      "stamp": "2026-12-26T09:05:06+00:00",
-      "sig": "b1b46b8b4e70b858",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:jennyannphan/trembleandtem",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "jennyannphan/TREMBLEandTEM",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "8c9ead0d1b3d93a34a85b0e6bb95467c91afb47e97a1ab8c7270a3a2e059c161",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-02-28T21:06:03Z. Removed for lack of project content.",
-        "url": "https://github.com/jennyannphan/trembleandtem"
       }
     ]
   },
@@ -108766,41 +106675,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-04-05T09:08:54Z. Removed for lack of project content.",
         "url": "https://github.com/karimkhan171271-cpu/breastcancerprediction"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "kavinda-senarathne/neural-netowrk-approach-to-lung-cancer-nodule-detection",
-      "canonical": "kavinda-senarathne/neural-netowrk-approach-to-lung-cancer-nodule-detection",
-      "nodeId": "MDEwOlJlcG9zaXRvcnkyMDc5NTE2NzU=",
-      "createdAt": "2019-09-12T02:54:20Z",
-      "stamp": "2026-12-26T09:05:06+00:00",
-      "sig": "ea4d738cdea09ebf",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:kavinda-senarathne/neural-netowrk-approach-to-lung-cancer-nodule-detection",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "Kavinda-Senarathne/Neural-Netowrk-Approach-to-Lung-Cancer-Nodule-Detection",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "97292a1d1e94c3a2ec0147f801885d84a1d869f8689f029aeeb2a4bdf7c93119",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:06+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-09-12T02:54:20Z. Removed for lack of project content.",
-        "url": "https://github.com/kavinda-senarathne/neural-netowrk-approach-to-lung-cancer-nodule-detection"
       }
     ]
   },
@@ -109576,41 +107450,6 @@
   },
   {
     "emptyProof": {
-      "name": "peng-guoqing/dicom",
-      "canonical": "peng-guoqing/dicom",
-      "nodeId": "MDEwOlJlcG9zaXRvcnkyNjMzNjQxMTU=",
-      "createdAt": "2020-05-12T14:41:36Z",
-      "stamp": "2026-12-26T09:05:09+00:00",
-      "sig": "dbcc1ebaed8da51a",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:peng-guoqing/dicom",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "peng-guoqing/dicom",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "19befdff7cec16c4da774ff4021302a8b5c7a11695770d1f37371ad0c1800725",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2020-05-12T14:41:36Z. Removed for lack of project content.",
-        "url": "https://github.com/peng-guoqing/dicom"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "pradeeptadas/endoscopy_isbi16",
       "canonical": "pradeeptadas/endoscopy_isbi16",
       "nodeId": "MDEwOlJlcG9zaXRvcnk1Mjc4OTg1OQ==",
@@ -109821,41 +107660,6 @@
   },
   {
     "emptyProof": {
-      "name": "rishi2508/explainable-ai-musculoskeletal-x-ray-detection",
-      "canonical": "rishi2508/explainable-ai-musculoskeletal-x-ray-detection",
-      "nodeId": "R_kgDOU_ByeQ",
-      "createdAt": "2026-10-07T04:59:27Z",
-      "stamp": "2026-12-26T09:05:09+00:00",
-      "sig": "ae261915c96c1f93",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:rishi2508/explainable-ai-musculoskeletal-x-ray-detection",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "Rishi2508/Explainable-AI-Musculoskeletal-X-Ray-Detection",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "b282c7444e380ac3db647a120edd49f8be7bee6ec796255da4985fb72b682235",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-10-07T04:59:27Z. Removed for lack of project content.",
-        "url": "https://github.com/rishi2508/explainable-ai-musculoskeletal-x-ray-detection"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "ronokhasan8781/ronokhasan8781",
       "canonical": "ronokhasan8781/ronokhasan8781",
       "nodeId": "R_kgDOT2jM1g",
@@ -109926,41 +107730,6 @@
   },
   {
     "emptyProof": {
-      "name": "scifox-kouko/ade-",
-      "canonical": "scifox-kouko/ade-",
-      "nodeId": "R_kgDOHOzpHg",
-      "createdAt": "2022-04-25T08:38:13Z",
-      "stamp": "2026-12-26T09:05:09+00:00",
-      "sig": "e8d19cde045a3204",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:scifox-kouko/ade-",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "scifox-kouko/ADE-",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "3c91d54e345bd6f0b181c6a6a68b5fb426b8078a3304e177d9fd59484280465a",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2022-04-25T08:38:13Z. Removed for lack of project content.",
-        "url": "https://github.com/scifox-kouko/ade-"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "sebdbi/dbi-infra-iacf",
       "canonical": "sebdbi/dbi-infra-iacf",
       "nodeId": "R_kgDOI_IRWg",
@@ -109991,41 +107760,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-02-17T14:50:48Z. Removed for lack of project content.",
         "url": "https://github.com/sebdbi/dbi-infra-iacf"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "shangguocan/mitk",
-      "canonical": "shangguocan/mitk",
-      "nodeId": "MDEwOlJlcG9zaXRvcnk4ODgwMTIzMQ==",
-      "createdAt": "2017-04-19T23:52:06Z",
-      "stamp": "2026-12-26T09:05:09+00:00",
-      "sig": "ae46bfc437e6466b",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:shangguocan/mitk",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "shangguocan/MITK",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "cb8e78c271d3c0ea925c69acf7db46839794938b51e63a5aa4ae98259e5a4af0",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2017-04-19T23:52:06Z. Removed for lack of project content.",
-        "url": "https://github.com/shangguocan/mitk"
       }
     ]
   },
@@ -110101,41 +107835,6 @@
   },
   {
     "emptyProof": {
-      "name": "sneha-west/radiant-dicom-viewer",
-      "canonical": "sneha-west/radiant-dicom-viewer",
-      "nodeId": "R_kgDOWSLgaw",
-      "createdAt": "2026-12-13T20:17:30Z",
-      "stamp": "2026-12-26T09:05:09+00:00",
-      "sig": "623b1896b1625dd9",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:sneha-west/radiant-dicom-viewer",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "sneha-west/radiant-dicom-viewer",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "82fd036b6bca4065b1644fd5d01b7bf92b0327494a7320bd151e0d381b4bbf63",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-12-13T20:17:30Z. Removed for lack of project content.",
-        "url": "https://github.com/sneha-west/radiant-dicom-viewer"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "srija-renganayaki/deep-learning-based-multi-cancer-classification-using-medical-imaging",
       "canonical": "srija-renganayaki/deep-learning-based-multi-cancer-classification-using-medical-imaging",
       "nodeId": "R_kgDOPbYxIw",
@@ -110201,41 +107900,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2024-02-26T11:18:07Z. Removed for lack of project content.",
         "url": "https://github.com/subhodeepmoitra/covid-19_radiography_dataset"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "szu-advtech-2024-test/332-segment-anything-in-medical-images-and-videos-benchmark-and-deployment",
-      "canonical": "szu-advtech-2024-test/332-segment-anything-in-medical-images-and-videos-benchmark-and-deployment",
-      "nodeId": "R_kgDONkg6mg",
-      "createdAt": "2025-01-01T06:01:44Z",
-      "stamp": "2026-12-26T09:05:09+00:00",
-      "sig": "6b90f4cb59f5e41b",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:szu-advtech-2024-test/332-segment-anything-in-medical-images-and-videos-benchmark-and-deployment",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "SZU-AdvTech-2024-Test/332-Segment-Anything-in-Medical-Images-and-Videos-Benchmark-and-Deployment",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "349c4a68a2ed8dd6dabb62a20499855b4d98c7290c53e76e27544d867b62af60",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-01-01T06:01:44Z. Removed for lack of project content.",
-        "url": "https://github.com/szu-advtech-2024-test/332-segment-anything-in-medical-images-and-videos-benchmark-and-deployment"
       }
     ]
   },
@@ -110486,41 +108150,6 @@
   },
   {
     "emptyProof": {
-      "name": "wenxuanma610/cardio_fno_datatwin",
-      "canonical": "wenxuanma610/cardio_fno_datatwin",
-      "nodeId": "R_kgDOTkD6SA",
-      "createdAt": "2026-07-26T14:42:46Z",
-      "stamp": "2026-12-26T09:05:09+00:00",
-      "sig": "34f8e5bdaa81ec8e",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:wenxuanma610/cardio_fno_datatwin",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "WenxuanMa610/Cardio_FNO_Datatwin",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "c44e4e78869494ec9b50c712f02370ece767afca4132345caf8df3757f769ce6",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-26T14:42:46Z. Removed for lack of project content.",
-        "url": "https://github.com/wenxuanma610/cardio_fno_datatwin"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
       "name": "williamsnancy07815/itk-simpleitk-registration-73605",
       "canonical": "williamsnancy07815/itk-simpleitk-registration-73605",
       "nodeId": "R_kgDOV2UZwA",
@@ -110551,41 +108180,6 @@
         "points": 0,
         "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-21T06:12:05Z. Removed for lack of project content.",
         "url": "https://github.com/williamsnancy07815/itk-simpleitk-registration-73605"
-      }
-    ]
-  },
-  {
-    "emptyProof": {
-      "name": "willmatava/petsim",
-      "canonical": "willmatava/petsim",
-      "nodeId": "MDEwOlJlcG9zaXRvcnkzMjg4NjgzMDE=",
-      "createdAt": "2021-01-12T04:08:26Z",
-      "stamp": "2026-12-26T09:05:09+00:00",
-      "sig": "f3238e99a536afe5",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:willmatava/petsim",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "WillMatava/PETSim",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "9afffc07e3d1960f0f3e8da112cf2a76a489dc00e77e775134b796a760ff38b6",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2021-01-12T04:08:26Z. Removed for lack of project content.",
-        "url": "https://github.com/willmatava/petsim"
       }
     ]
   },
@@ -110695,41 +108289,6 @@
     ]
   },
   {
-    "emptyProof": {
-      "name": "yuhongzhang0083/segmentanything_medicalimage",
-      "canonical": "yuhongzhang0083/segmentanything_medicalimage",
-      "nodeId": "R_kgDOJdKVJA",
-      "createdAt": "2023-04-30T14:22:31Z",
-      "stamp": "2026-12-26T09:05:09+00:00",
-      "sig": "4dff0a57bd3c6017",
-      "status": "empty",
-      "isEmpty": true,
-      "head": null,
-      "defaultBranch": null,
-      "release": false,
-      "branches": 0,
-      "tags": 0,
-      "releases": 0
-    },
-    "id": "github:yuhongzhang0083/segmentanything_medicalimage",
-    "kind": "github",
-    "date": "2026-12-26",
-    "title": "YuhongZhang0083/SegmentAnything_MedicalImage",
-    "reason": "empty-repository",
-    "doi": "",
-    "pmid": "",
-    "score": 0,
-    "fingerprint": "366fd9a62f9d0ccd7087144249c93a6d9b2cf3da06865aff150d603f5d2a8003",
-    "evidence": [
-      {
-        "family": "repro",
-        "points": 0,
-        "detail": "GitHub confirmed an empty history at 2026-12-26T09:05:09+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-04-30T14:22:31Z. Removed for lack of project content.",
-        "url": "https://github.com/yuhongzhang0083/segmentanything_medicalimage"
-      }
-    ]
-  },
-  {
     "sourceSha": "5c39422a233216a4cfa1a5ded17b1e8058645155f185e3f1a45d526c31310813",
     "id": "github:nkyventidis/intraoral-radiograph-classifier",
     "kind": "github",
@@ -110804,6 +108363,2508 @@
         "points": 0,
         "detail": "Complete tree at ea69386c28e8f9e49f6a6f89974daccf481444a9. Repository creation time matches. A separate GitHub check at 2026-12-26T09:05:00+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
         "url": "https://github.com/woaierxu/clear/releases"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "346221178/surgical-video-of-patient-with-alk-positive",
+      "canonical": "346221178/surgical-video-of-patient-with-alk-positive",
+      "nodeId": "R_kgDOLDIakA",
+      "createdAt": "2024-01-10T13:39:50Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "83911ac7b32582c4",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:346221178/surgical-video-of-patient-with-alk-positive",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "346221178/Surgical-video-of-patient-with-ALK-positive",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "fd28f811103d5726d844d52be47963558c910242d6a40660dd1fdd8ed6f3ebbb",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2024-01-10T13:39:50Z. Removed for lack of project content.",
+        "url": "https://github.com/346221178/surgical-video-of-patient-with-alk-positive"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "adithyasnr/cae-edge-feature-and-self-attention-based-cycle-gan-synthesis-for-mri-to-ct-scans-modalities",
+      "canonical": "adithyasnr/cae-edge-feature-and-self-attention-based-cycle-gan-synthesis-for-mri-to-ct-scans-modalities",
+      "nodeId": "R_kgDOPNcK1w",
+      "createdAt": "2025-07-16T09:52:14Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "8f89384a2dd84818",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:adithyasnr/cae-edge-feature-and-self-attention-based-cycle-gan-synthesis-for-mri-to-ct-scans-modalities",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Adithyasnr/CAE-Edge-feature-and-Self-Attention-based-Cycle-Gan-synthesis-for-MRI-to-CT-Scans-modalities",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "f02e725966818ff061ca4402b04f3df8c2a564c93d39cd8150d018c813633f14",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-07-16T09:52:14Z. Removed for lack of project content.",
+        "url": "https://github.com/adithyasnr/cae-edge-feature-and-self-attention-based-cycle-gan-synthesis-for-mri-to-ct-scans-modalities"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "adityapandey0456/breast-cancer-detection-deep-learning",
+      "canonical": "adityapandey0456/breast-cancer-detection-deep-learning",
+      "nodeId": "R_kgDORplm5w",
+      "createdAt": "2026-03-17T15:54:34Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "4e8e45af56d2c16d",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:adityapandey0456/breast-cancer-detection-deep-learning",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "adityapandey0456/breast-cancer-detection-deep-learning",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "f8d97500d9d70a8670132f0be1c1112c1ddedb04cecbd6842f9ea87c4e7399e3",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-03-17T15:54:34Z. Removed for lack of project content.",
+        "url": "https://github.com/adityapandey0456/breast-cancer-detection-deep-learning"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "ahishkh/brain_mri_segmentation",
+      "canonical": "ahishkh/brain_mri_segmentation",
+      "nodeId": "R_kgDORJjoug",
+      "createdAt": "2026-02-05T19:40:10Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "09c3de043e1ab9ca",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:ahishkh/brain_mri_segmentation",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "ahishkh/Brain_MRI_Segmentation",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "55684d0f581cd571a5403667e48745145baff98fb60661f9d3ad444268c217a7",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-02-05T19:40:10Z. Removed for lack of project content.",
+        "url": "https://github.com/ahishkh/brain_mri_segmentation"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "ahmed-end/dental_x_ray",
+      "canonical": "ahmed-end/dental_x_ray",
+      "nodeId": "R_kgDOQKRH8w",
+      "createdAt": "2025-10-27T19:19:58Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "d1dc853e7b1056a7",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:ahmed-end/dental_x_ray",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Ahmed-end/dental_x_ray",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "97cae717406ad0cdcc098c5ef69ea775604ee87233dc81c36458297157a586ed",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-10-27T19:19:58Z. Removed for lack of project content.",
+        "url": "https://github.com/ahmed-end/dental_x_ray"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "akankxh/vesselsegmentationrossadataset",
+      "canonical": "akankxh/vesselsegmentationrossadataset",
+      "nodeId": "R_kgDOOI3BIQ",
+      "createdAt": "2025-03-15T02:41:50Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "922116d03ff04a24",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:akankxh/vesselsegmentationrossadataset",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Akankxh/VesselSegmentationROSSADataset",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "1cda39f39a78548439a375d94460a8f10992be73c44cd3216e291455aace90dd",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-03-15T02:41:50Z. Removed for lack of project content.",
+        "url": "https://github.com/akankxh/vesselsegmentationrossadataset"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "anila-ali/deep-learning-project-fall-2026",
+      "canonical": "anila-ali/deep-learning-project-fall-2026",
+      "nodeId": "R_kgDOUvv6rA",
+      "createdAt": "2026-09-28T08:44:27Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "bc00290f82328325",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:anila-ali/deep-learning-project-fall-2026",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Anila-Ali/Deep-Learning-Project-Fall-2026",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "840ef4e8f2b3dee3f3e8f367592060f7a122f21c562748257ba2a905d718df8b",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-09-28T08:44:27Z. Removed for lack of project content.",
+        "url": "https://github.com/anila-ali/deep-learning-project-fall-2026"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "anu-kap/bloodvessels",
+      "canonical": "anu-kap/bloodvessels",
+      "nodeId": "R_kgDONmrlwg",
+      "createdAt": "2025-01-06T19:21:33Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "d91f8b7940d621ae",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:anu-kap/bloodvessels",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "anu-kap/bloodVessels",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "e32cc011a1e1c5dcc2173e6c78a03cce5293e61ee6dd6aebe9dedd9a20a58c29",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-01-06T19:21:33Z. Removed for lack of project content.",
+        "url": "https://github.com/anu-kap/bloodvessels"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "ar10129/medicalimagesynthesis",
+      "canonical": "ar10129/medicalimagesynthesis",
+      "nodeId": "R_kgDOTqs9fQ",
+      "createdAt": "2026-08-02T05:23:20Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "fc23822565ac387d",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:ar10129/medicalimagesynthesis",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "AR10129/MedicalImageSynthesis",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "785bf548c3b47ce9683ab07bd9f4063cd13f6760f5db1c30075878e7ca04eacb",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-08-02T05:23:20Z. Removed for lack of project content.",
+        "url": "https://github.com/ar10129/medicalimagesynthesis"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "asfiya30/kidney_stone_prediction",
+      "canonical": "asfiya30/kidney_stone_prediction",
+      "nodeId": "R_kgDOURFsUQ",
+      "createdAt": "2026-09-07T10:37:39Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "76ac31fb105cf189",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:asfiya30/kidney_stone_prediction",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Asfiya30/Kidney_Stone_Prediction",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "11c9a11d624a4480a42588df732f67ad891ad3613385d9ffc430331d9b53b0a6",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-09-07T10:37:39Z. Removed for lack of project content.",
+        "url": "https://github.com/asfiya30/kidney_stone_prediction"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "bhuvantejakomera/latent_space_navigation",
+      "canonical": "bhuvantejakomera/latent_space_navigation",
+      "nodeId": "R_kgDOVVDEtA",
+      "createdAt": "2026-10-23T17:34:46Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "4918794ea49c8dfc",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:bhuvantejakomera/latent_space_navigation",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Bhuvantejakomera/Latent_Space_navigation",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "90619d80ae864d3562285bb916be2c8463c9320eb927a7e7e050f71491680e8a",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-10-23T17:34:46Z. Removed for lack of project content.",
+        "url": "https://github.com/bhuvantejakomera/latent_space_navigation"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "bioarray123/radiotherapy-related-disease-models",
+      "canonical": "bioarray123/radiotherapy-related-disease-models",
+      "nodeId": "R_kgDOV7PIQA",
+      "createdAt": "2026-11-25T07:05:33Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "2628f1615f188d89",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:bioarray123/radiotherapy-related-disease-models",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "bioarray123/Radiotherapy-Related-Disease-Models",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "1f311bd1c1ac1ffa7a4602d39294004f4077f3ed3f1cc6c8b8d33457ec01e88b",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-25T07:05:33Z. Removed for lack of project content.",
+        "url": "https://github.com/bioarray123/radiotherapy-related-disease-models"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "chenzhongchengcode-cmyk/uploaddicom",
+      "canonical": "chenzhongchengcode-cmyk/uploaddicom",
+      "nodeId": "R_kgDOR2x8Mw",
+      "createdAt": "2026-04-01T09:35:15Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "eaa3e26e59814e67",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:chenzhongchengcode-cmyk/uploaddicom",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "chenzhongchengcode-cmyk/UploadDicom",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "6dad7e152061b70f909bc5e5fa3d6343703e8b2e2a21fc6a8073f6d331a1cc5f",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-04-01T09:35:15Z. Removed for lack of project content.",
+        "url": "https://github.com/chenzhongchengcode-cmyk/uploaddicom"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "chintusharma5157/breast-cancer-detection",
+      "canonical": "chintusharma5157/breast-cancer-detection",
+      "nodeId": "R_kgDOSi3TmQ",
+      "createdAt": "2026-05-20T10:41:39Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "e987fa59b8330a5a",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:chintusharma5157/breast-cancer-detection",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "chintusharma5157/breast-cancer-detection",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "1a317da368e4a17d5261e3e996ecfbbc42ea0a683ce0f44ced87033a251eb65e",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-05-20T10:41:39Z. Removed for lack of project content.",
+        "url": "https://github.com/chintusharma5157/breast-cancer-detection"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "crt412/lung-nodule-segmentation",
+      "canonical": "crt412/lung-nodule-segmentation",
+      "nodeId": "R_kgDOS3iUGg",
+      "createdAt": "2026-06-11T11:57:56Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "fd25976a36d20c28",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:crt412/lung-nodule-segmentation",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "crt412/Lung-nodule-segmentation",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "cfb2386dadcf13f8af6dea5e7b3e20b1382124354d6ba55e8aa18294976fd72c",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-06-11T11:57:56Z. Removed for lack of project content.",
+        "url": "https://github.com/crt412/lung-nodule-segmentation"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "deepbagul/machine_learning_project",
+      "canonical": "deepbagul/machine_learning_project",
+      "nodeId": "R_kgDOLHnv8g",
+      "createdAt": "2024-01-21T10:39:34Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "9554b470b17c603d",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:deepbagul/machine_learning_project",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "deepbagul/Machine_learning_project",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "9ef7ca9f6efda5d8a8d228c6e7af9dae5fd16e9658a023dea754974777a21335",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2024-01-21T10:39:34Z. Removed for lack of project content.",
+        "url": "https://github.com/deepbagul/machine_learning_project"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "dennis-papenfuss/wavelet-latent-diffusion-models",
+      "canonical": "dennis-papenfuss/wavelet-latent-diffusion-models",
+      "nodeId": "R_kgDOWalKXQ",
+      "createdAt": "2026-12-20T11:05:19Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "b2ed70ab24855a59",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:dennis-papenfuss/wavelet-latent-diffusion-models",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "dennis-papenfuss/wavelet-latent-diffusion-models",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "b10ca7410a3dbf0fabb233bb09e48b7c97a5d3c77a23176d6523f0665f03a7ed",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-12-20T11:05:19Z. Removed for lack of project content.",
+        "url": "https://github.com/dennis-papenfuss/wavelet-latent-diffusion-models"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "dhafer-ml/pre-traind-model",
+      "canonical": "dhafer-ml/pre-traind-model",
+      "nodeId": "R_kgDOL2TmXw",
+      "createdAt": "2024-05-02T17:02:18Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "f1d64a5eb38197d4",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:dhafer-ml/pre-traind-model",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Dhafer-ML/Pre-traind-Model",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "8dbd19fb4ba6e816f0cd4045f546b04c32a44c16c9a9f605d9b7efccca13afd9",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2024-05-02T17:02:18Z. Removed for lack of project content.",
+        "url": "https://github.com/dhafer-ml/pre-traind-model"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "dharanijagarlamudi07/retinal-ai",
+      "canonical": "dharanijagarlamudi07/retinal-ai",
+      "nodeId": "R_kgDOTuwVrA",
+      "createdAt": "2026-08-05T13:40:49Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "1edb9114cbbd951b",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:dharanijagarlamudi07/retinal-ai",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Dharanijagarlamudi07/RETINAL-AI",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "cff25ed2a9ac7a9116b79c6c0ece198451092c53d54dceec1a1d3d0c93bd7831",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-08-05T13:40:49Z. Removed for lack of project content.",
+        "url": "https://github.com/dharanijagarlamudi07/retinal-ai"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "drkiranpeddi4-code/endoscopic-procedures-in-hyderabad-",
+      "canonical": "drkiranpeddi4-code/endoscopic-procedures-in-hyderabad-",
+      "nodeId": "R_kgDOUpBtGA",
+      "createdAt": "2026-09-24T09:48:18Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "61cd30246934cc1b",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:drkiranpeddi4-code/endoscopic-procedures-in-hyderabad-",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "drkiranpeddi4-code/Endoscopic-Procedures-In-Hyderabad-",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "79b488811e19a855873c75b45bfe44a8b34f074245483c71b5f212ec49ac18d6",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-09-24T09:48:18Z. Removed for lack of project content.",
+        "url": "https://github.com/drkiranpeddi4-code/endoscopic-procedures-in-hyderabad-"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "faaraan1997/lung-cancer-segmentation",
+      "canonical": "faaraan1997/lung-cancer-segmentation",
+      "nodeId": "R_kgDOK0PEwQ",
+      "createdAt": "2023-12-01T02:46:53Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "9db61e250f89613b",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:faaraan1997/lung-cancer-segmentation",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "faaraan1997/Lung-Cancer-Segmentation",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "a9efad9e041222573e38bc6b3adc7cb26b664e51fac524d8ab268f7179250644",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-12-01T02:46:53Z. Removed for lack of project content.",
+        "url": "https://github.com/faaraan1997/lung-cancer-segmentation"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "fahad7983/breast-cancer-prediction",
+      "canonical": "fahad7983/breast-cancer-prediction",
+      "nodeId": "R_kgDON8wI3A",
+      "createdAt": "2025-02-20T15:00:36Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "a84ad1288f4a6001",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:fahad7983/breast-cancer-prediction",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Fahad7983/Breast-cancer-prediction",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "4a3e8c998b625cd9f98effbb25ebf17862add348b533bca5ee5fcbc783139f6d",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-02-20T15:00:36Z. Removed for lack of project content.",
+        "url": "https://github.com/fahad7983/breast-cancer-prediction"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "forcescreenconceal83/rodgjq",
+      "canonical": "forcescreenconceal83/rodgjq",
+      "nodeId": "R_kgDOWfUkkg",
+      "createdAt": "2026-12-23T21:04:37Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "700c24fb8822171e",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:forcescreenconceal83/rodgjq",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "forcescreenconceal83/rodgjq",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "790bc95dc84b4f1c7abded29ddaf89c117499caa99abecbd60058f658fe74664",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-12-23T21:04:37Z. Removed for lack of project content.",
+        "url": "https://github.com/forcescreenconceal83/rodgjq"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "gdz123321/dicom-3d-view-web",
+      "canonical": "gdz123321/dicom-3d-view-web",
+      "nodeId": "R_kgDOVu2wlA",
+      "createdAt": "2026-11-15T03:47:28Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "fa15136ab1dcb1c8",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:gdz123321/dicom-3d-view-web",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "GDZ123321/DICOM-3D-View-Web",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "02c9116d07754268f4f74169c3bed465043a5e045e72bb7da418a845971922ba",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-15T03:47:28Z. Removed for lack of project content.",
+        "url": "https://github.com/gdz123321/dicom-3d-view-web"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "git-bandit/mri-to-ct-gan",
+      "canonical": "git-bandit/mri-to-ct-gan",
+      "nodeId": "R_kgDOVfBSwA",
+      "createdAt": "2026-11-01T12:49:20Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "3727a76d0b596d0e",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:git-bandit/mri-to-ct-gan",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "git-bandit/mri-to-ct-gan",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "c86daca666696c2e972f6665c003d5924a5bb52dafe751ef90b472f4564a8462",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-01T12:49:20Z. Removed for lack of project content.",
+        "url": "https://github.com/git-bandit/mri-to-ct-gan"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "hiliex1/medical-displays",
+      "canonical": "hiliex1/medical-displays",
+      "nodeId": "MDEwOlJlcG9zaXRvcnkxNTU5MDcwNzM=",
+      "createdAt": "2018-11-02T18:33:06Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "68c58a35429f2e57",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:hiliex1/medical-displays",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "hiliex1/Medical-Displays",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "fc7e3eca2dba2d7129645d4451336cb459971ec63e98a82ffe9c31311250ee9f",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2018-11-02T18:33:06Z. Removed for lack of project content.",
+        "url": "https://github.com/hiliex1/medical-displays"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "houjinfei8844/medical-image-segmentation-uterine-",
+      "canonical": "houjinfei8844/medical-image-segmentation-uterine-",
+      "nodeId": "R_kgDOQC0RiA",
+      "createdAt": "2025-10-15T08:11:46Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "92c8f1771707959a",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:houjinfei8844/medical-image-segmentation-uterine-",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "houjinfei8844/medical-image-segmentation-uterine-",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "b647802e09cc6d6cc9a75adb4b5b063a140b0e08b8445922fe163830bc7fbf8d",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-10-15T08:11:46Z. Removed for lack of project content.",
+        "url": "https://github.com/houjinfei8844/medical-image-segmentation-uterine-"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "iris-designlab/a-tree",
+      "canonical": "iris-designlab/a-tree",
+      "nodeId": "R_kgDOUAjjHg",
+      "createdAt": "2026-08-22T11:51:04Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "bd27276588b8edfa",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:iris-designlab/a-tree",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "iris-designlab/A-TREE",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "4cb5ad8281899a199e2111b0362f73afedfbe08ed7755ec9f03e197b0335f1cc",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-08-22T11:51:04Z. Removed for lack of project content.",
+        "url": "https://github.com/iris-designlab/a-tree"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "ismiletao/lung-segmentation-with-unet-",
+      "canonical": "ismiletao/lung-segmentation-with-unet-",
+      "nodeId": "MDEwOlJlcG9zaXRvcnkyMDg0NTEyNDk=",
+      "createdAt": "2019-09-14T14:22:58Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "ee9efe28903d7a09",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:ismiletao/lung-segmentation-with-unet-",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "ISmileTao/Lung-Segmentation-With-Unet-",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "759ef9467584d00639f95f6bdb30cd63e3f203d27a2fa7a89192dd2209436747",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-09-14T14:22:58Z. Removed for lack of project content.",
+        "url": "https://github.com/ismiletao/lung-segmentation-with-unet-"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "j002259/myradiomics",
+      "canonical": "j002259/myradiomics",
+      "nodeId": "R_kgDOOTHXfQ",
+      "createdAt": "2025-04-03T01:59:26Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "a29fa3f2f1c40b59",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:j002259/myradiomics",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "j002259/MyRadiomics",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "a1a369ded95910dc54817a11b529bb31ae25b5473f9e042ed530a2a688fe33af",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-04-03T01:59:26Z. Removed for lack of project content.",
+        "url": "https://github.com/j002259/myradiomics"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "jennyannphan/trembleandtem",
+      "canonical": "jennyannphan/trembleandtem",
+      "nodeId": "MDEwOlJlcG9zaXRvcnkxNzMxODczNzQ=",
+      "createdAt": "2019-02-28T21:06:03Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "b1b46b8b4e70b858",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:jennyannphan/trembleandtem",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "jennyannphan/TREMBLEandTEM",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "8c9ead0d1b3d93a34a85b0e6bb95467c91afb47e97a1ab8c7270a3a2e059c161",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-02-28T21:06:03Z. Removed for lack of project content.",
+        "url": "https://github.com/jennyannphan/trembleandtem"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "joannarenedo/cardiac-atlas",
+      "canonical": "joannarenedo/cardiac-atlas",
+      "nodeId": "R_kgDOPDAZzA",
+      "createdAt": "2025-06-27T17:53:10Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "877611379edf8946",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:joannarenedo/cardiac-atlas",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "JoannaRenedo/Cardiac-Atlas",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "6a77b90c5d92466bc6a30277efff12896b1fe75964f27774e0a57e9d6f2dbe19",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-06-27T17:53:10Z. Removed for lack of project content.",
+        "url": "https://github.com/joannarenedo/cardiac-atlas"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "kaplymurali9018/kidneyproject",
+      "canonical": "kaplymurali9018/kidneyproject",
+      "nodeId": "R_kgDOV4viSA",
+      "createdAt": "2026-11-23T13:13:03Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "c55c6d3d4952f00b",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:kaplymurali9018/kidneyproject",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "kaplymurali9018/Kidneyproject",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "10bb0217ea111e64fb9f13f2770fd0708ccb8d42e315b140ea80aa2c70dbc510",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-23T13:13:03Z. Removed for lack of project content.",
+        "url": "https://github.com/kaplymurali9018/kidneyproject"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "kavinda-senarathne/neural-netowrk-approach-to-lung-cancer-nodule-detection",
+      "canonical": "kavinda-senarathne/neural-netowrk-approach-to-lung-cancer-nodule-detection",
+      "nodeId": "MDEwOlJlcG9zaXRvcnkyMDc5NTE2NzU=",
+      "createdAt": "2019-09-12T02:54:20Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "ea4d738cdea09ebf",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:kavinda-senarathne/neural-netowrk-approach-to-lung-cancer-nodule-detection",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Kavinda-Senarathne/Neural-Netowrk-Approach-to-Lung-Cancer-Nodule-Detection",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "97292a1d1e94c3a2ec0147f801885d84a1d869f8689f029aeeb2a4bdf7c93119",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-09-12T02:54:20Z. Removed for lack of project content.",
+        "url": "https://github.com/kavinda-senarathne/neural-netowrk-approach-to-lung-cancer-nodule-detection"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "kingwangzzz/medical-3d-reconstruction",
+      "canonical": "kingwangzzz/medical-3d-reconstruction",
+      "nodeId": "R_kgDOQcxWTQ",
+      "createdAt": "2025-11-25T13:53:21Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "9c19b5e7868e5295",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:kingwangzzz/medical-3d-reconstruction",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "kingwangzzz/Medical-3D-Reconstruction",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "7a88ded02a629e9fa2a915e022de22c7dee42e2d8ffac395ff225ee18c683a82",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-11-25T13:53:21Z. Removed for lack of project content.",
+        "url": "https://github.com/kingwangzzz/medical-3d-reconstruction"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "kunikhil/med-imaging",
+      "canonical": "kunikhil/med-imaging",
+      "nodeId": "MDEwOlJlcG9zaXRvcnkyMzA1ODIxNjc=",
+      "createdAt": "2019-12-28T08:33:11Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "524c5ffcab69c704",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:kunikhil/med-imaging",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "kunikhil/Med-Imaging",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "0619f73e95a4ff81d240ede213436ed44a7ac5244e62effe089546448a6c9cb7",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-12-28T08:33:11Z. Removed for lack of project content.",
+        "url": "https://github.com/kunikhil/med-imaging"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "matt3o/sliding-window-based-interactive-segmentation-of-volumetric-medical-images",
+      "canonical": "matt3o/sliding-window-based-interactive-segmentation-of-volumetric-medical-images",
+      "nodeId": "R_kgDOKQiTSw",
+      "createdAt": "2023-09-07T10:26:16Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "11b7d461c3c88418",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:matt3o/sliding-window-based-interactive-segmentation-of-volumetric-medical-images",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "matt3o/Sliding-Window-Based-Interactive-Segmentation-of-Volumetric-Medical-Images",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "71e688e8631e8a509c24cc798d59a1183919cc140452b7df17f64ea0cefb267e",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-09-07T10:26:16Z. Removed for lack of project content.",
+        "url": "https://github.com/matt3o/sliding-window-based-interactive-segmentation-of-volumetric-medical-images"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "meatharvagosavi/text-conditioned-3d-medical-image-synthesis",
+      "canonical": "meatharvagosavi/text-conditioned-3d-medical-image-synthesis",
+      "nodeId": "R_kgDOV7sRlQ",
+      "createdAt": "2026-11-25T14:15:56Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "b63bb7b8c8a538c7",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:meatharvagosavi/text-conditioned-3d-medical-image-synthesis",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "meatharvagosavi/Text-Conditioned-3D-Medical-Image-Synthesis",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "d906993e6cab97522edcbf5e041a64a686c9adcb0951b55d1304d438f5211f00",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-25T14:15:56Z. Removed for lack of project content.",
+        "url": "https://github.com/meatharvagosavi/text-conditioned-3d-medical-image-synthesis"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "mia-laboratory/surgicalvideoanalysis",
+      "canonical": "mia-laboratory/surgicalvideoanalysis",
+      "nodeId": "R_kgDOOA1BDA",
+      "createdAt": "2025-02-28T05:07:08Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "b6c6e145775f18eb",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:mia-laboratory/surgicalvideoanalysis",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "MIA-laboratory/SurgicalVideoAnalysis",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "a90c2a0306dc4fec0949079a6c19250eabcc717fabd18e86320654c20aa1afaf",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-02-28T05:07:08Z. Removed for lack of project content.",
+        "url": "https://github.com/mia-laboratory/surgicalvideoanalysis"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "mohammadmahdigiahi/busi-resnet18-breast-ultrasound-classification",
+      "canonical": "mohammadmahdigiahi/busi-resnet18-breast-ultrasound-classification",
+      "nodeId": "R_kgDOT3x_5A",
+      "createdAt": "2026-08-13T21:41:06Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "15e2c10705401e7a",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:mohammadmahdigiahi/busi-resnet18-breast-ultrasound-classification",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "MohammadMahdiGiahi/BUSI-ResNet18-Breast-Ultrasound-Classification",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "8689755e9c6ca90427ab98113bafcd8bbf535577ddb03d3753be6e70a4bad145",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-08-13T21:41:06Z. Removed for lack of project content.",
+        "url": "https://github.com/mohammadmahdigiahi/busi-resnet18-breast-ultrasound-classification"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "namrathamurugan/colonsight-ai",
+      "canonical": "namrathamurugan/colonsight-ai",
+      "nodeId": "R_kgDOVekQMw",
+      "createdAt": "2026-10-31T23:32:14Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "dea5ab06991305b7",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:namrathamurugan/colonsight-ai",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "NAMRATHAMURUGAN/ColonSight-AI",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "a14a55f742da9dd613e69349d0e28965fecefdae798ef395089d3d2a2c3a402f",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-10-31T23:32:14Z. Removed for lack of project content.",
+        "url": "https://github.com/namrathamurugan/colonsight-ai"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "niharikabanothu/medical-image-segmentation-uncertainty",
+      "canonical": "niharikabanothu/medical-image-segmentation-uncertainty",
+      "nodeId": "R_kgDOTl6pXg",
+      "createdAt": "2026-07-28T10:08:52Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "02c8512764600215",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:niharikabanothu/medical-image-segmentation-uncertainty",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "niharikabanothu/Medical-image-segmentation-uncertainty",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "c453efeab8bd5789a6849f074b88ed60879824270b51e8c6b06f64363e05a8dd",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-28T10:08:52Z. Removed for lack of project content.",
+        "url": "https://github.com/niharikabanothu/medical-image-segmentation-uncertainty"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "oussemachahed/pneumny-and-rethinopathy-detection",
+      "canonical": "oussemachahed/pneumny-and-rethinopathy-detection",
+      "nodeId": "R_kgDOI7Q1iQ",
+      "createdAt": "2023-02-08T09:15:01Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "740300db047834b7",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:oussemachahed/pneumny-and-rethinopathy-detection",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "oussemachahed/pneumny-and-rethinopathy-detection",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "dc8daec41e840ac6e28b542a1124d8e34525508af876b59e46b4ce2b755c84c9",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-02-08T09:15:01Z. Removed for lack of project content.",
+        "url": "https://github.com/oussemachahed/pneumny-and-rethinopathy-detection"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "peng-guoqing/dicom",
+      "canonical": "peng-guoqing/dicom",
+      "nodeId": "MDEwOlJlcG9zaXRvcnkyNjMzNjQxMTU=",
+      "createdAt": "2020-05-12T14:41:36Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "dbcc1ebaed8da51a",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:peng-guoqing/dicom",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "peng-guoqing/dicom",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "19befdff7cec16c4da774ff4021302a8b5c7a11695770d1f37371ad0c1800725",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2020-05-12T14:41:36Z. Removed for lack of project content.",
+        "url": "https://github.com/peng-guoqing/dicom"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "priyanka26012004/cardiac-attack-prediction-using-retinal-image-machine-learning-",
+      "canonical": "priyanka26012004/cardiac-attack-prediction-using-retinal-image-machine-learning-",
+      "nodeId": "R_kgDON1VO_Q",
+      "createdAt": "2025-02-06T13:24:25Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "fe1831093e2a508b",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:priyanka26012004/cardiac-attack-prediction-using-retinal-image-machine-learning-",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "priyanka26012004/Cardiac-attack-prediction-using-retinal-image-machine-learning-",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "a1ca42508fe24a05aac4da72b7e9a8cde08157a645ca7e89d3b46e4325012bed",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-02-06T13:24:25Z. Removed for lack of project content.",
+        "url": "https://github.com/priyanka26012004/cardiac-attack-prediction-using-retinal-image-machine-learning-"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "priyanka26012004/cardiac-attack-risk-prediction-using-retinal-image",
+      "canonical": "priyanka26012004/cardiac-attack-risk-prediction-using-retinal-image",
+      "nodeId": "R_kgDON1WL7Q",
+      "createdAt": "2025-02-06T13:53:36Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "7829cd67698f2cfd",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:priyanka26012004/cardiac-attack-risk-prediction-using-retinal-image",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "priyanka26012004/cardiac-attack-risk-prediction-using-retinal-image",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "5acfc07f6ebd2d5918f42d058cb011118861eb5a7166dba1001a5c1e2e1d564d",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-02-06T13:53:36Z. Removed for lack of project content.",
+        "url": "https://github.com/priyanka26012004/cardiac-attack-risk-prediction-using-retinal-image"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "qunaa0101/fyp-relabel140",
+      "canonical": "qunaa0101/fyp-relabel140",
+      "nodeId": "R_kgDOQBNLPg",
+      "createdAt": "2025-10-12T22:05:11Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "8892af5eab25b508",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:qunaa0101/fyp-relabel140",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "qunaa0101/FYP-Relabel140",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "5afbe9df736dcf410f576849f0163cfbad99137055f50e3bf469fbf9b6132e35",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-10-12T22:05:11Z. Removed for lack of project content.",
+        "url": "https://github.com/qunaa0101/fyp-relabel140"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "quzichun785-byte/-ai-",
+      "canonical": "quzichun785-byte/-ai-",
+      "nodeId": "R_kgDOSqB_JQ",
+      "createdAt": "2026-05-28T06:07:06Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "29a4c34840399f62",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:quzichun785-byte/-ai-",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "quzichun785-byte/-ai-",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "aa371636dabb28b357b5b5b0a1e6d91cd7730ba96ba9a5158d01cf872e94f919",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-05-28T06:07:06Z. Removed for lack of project content.",
+        "url": "https://github.com/quzichun785-byte/-ai-"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "rishi2508/explainable-ai-musculoskeletal-x-ray-detection",
+      "canonical": "rishi2508/explainable-ai-musculoskeletal-x-ray-detection",
+      "nodeId": "R_kgDOU_ByeQ",
+      "createdAt": "2026-10-07T04:59:27Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "ae261915c96c1f93",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:rishi2508/explainable-ai-musculoskeletal-x-ray-detection",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Rishi2508/Explainable-AI-Musculoskeletal-X-Ray-Detection",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "b282c7444e380ac3db647a120edd49f8be7bee6ec796255da4985fb72b682235",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-10-07T04:59:27Z. Removed for lack of project content.",
+        "url": "https://github.com/rishi2508/explainable-ai-musculoskeletal-x-ray-detection"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "roopit13/breast-cancer-prediction",
+      "canonical": "roopit13/breast-cancer-prediction",
+      "nodeId": "R_kgDOPz_lgg",
+      "createdAt": "2025-09-21T10:55:11Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "f6c6d23020a9de48",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:roopit13/breast-cancer-prediction",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Roopit13/Breast-Cancer-Prediction",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "7bd7bb2082d45edf64288a4635cd94dd38ec0227f7c04ee46dad5eb1b4186327",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-09-21T10:55:11Z. Removed for lack of project content.",
+        "url": "https://github.com/roopit13/breast-cancer-prediction"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "sanskrutitayade/game_theory",
+      "canonical": "sanskrutitayade/game_theory",
+      "nodeId": "R_kgDOManopg",
+      "createdAt": "2024-07-24T15:31:28Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "be32dd671729f9cd",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:sanskrutitayade/game_theory",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Sanskrutitayade/game_theory",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "b5dcf4b2086c40ac461f50ca5de808b5d01231ec4b288de1affdc90dd1d92897",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2024-07-24T15:31:28Z. Removed for lack of project content.",
+        "url": "https://github.com/sanskrutitayade/game_theory"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "sathwikanibbaragandla/breast-cancer-classification",
+      "canonical": "sathwikanibbaragandla/breast-cancer-classification",
+      "nodeId": "R_kgDOTfxIGg",
+      "createdAt": "2026-07-22T04:32:19Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "201d85cc4a3ad5ca",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:sathwikanibbaragandla/breast-cancer-classification",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "sathwikanibbaragandla/Breast-Cancer-Classification",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "91d58e68267794dee614e86f12bf08f13daa321ae8cf1f690d5ed3d81a1a3243",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-22T04:32:19Z. Removed for lack of project content.",
+        "url": "https://github.com/sathwikanibbaragandla/breast-cancer-classification"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "scifox-kouko/ade-",
+      "canonical": "scifox-kouko/ade-",
+      "nodeId": "R_kgDOHOzpHg",
+      "createdAt": "2022-04-25T08:38:13Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "e8d19cde045a3204",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:scifox-kouko/ade-",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "scifox-kouko/ADE-",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "3c91d54e345bd6f0b181c6a6a68b5fb426b8078a3304e177d9fd59484280465a",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2022-04-25T08:38:13Z. Removed for lack of project content.",
+        "url": "https://github.com/scifox-kouko/ade-"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "shangguocan/mitk",
+      "canonical": "shangguocan/mitk",
+      "nodeId": "MDEwOlJlcG9zaXRvcnk4ODgwMTIzMQ==",
+      "createdAt": "2017-04-19T23:52:06Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "ae46bfc437e6466b",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:shangguocan/mitk",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "shangguocan/MITK",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "cb8e78c271d3c0ea925c69acf7db46839794938b51e63a5aa4ae98259e5a4af0",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2017-04-19T23:52:06Z. Removed for lack of project content.",
+        "url": "https://github.com/shangguocan/mitk"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "shashidvdg/breast_cancer_detection",
+      "canonical": "shashidvdg/breast_cancer_detection",
+      "nodeId": "R_kgDOQ3R5tQ",
+      "createdAt": "2026-01-10T14:42:31Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "8e2b98fbc42ded71",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:shashidvdg/breast_cancer_detection",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Shashidvdg/Breast_cancer_detection",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "9ad14eea47a5b34fe658e0732abafae2b926cd06588415d5554b0313f6b30677",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-01-10T14:42:31Z. Removed for lack of project content.",
+        "url": "https://github.com/shashidvdg/breast_cancer_detection"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "sneha-west/radiant-dicom-viewer",
+      "canonical": "sneha-west/radiant-dicom-viewer",
+      "nodeId": "R_kgDOWSLgaw",
+      "createdAt": "2026-12-13T20:17:30Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "623b1896b1625dd9",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:sneha-west/radiant-dicom-viewer",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "sneha-west/radiant-dicom-viewer",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "82fd036b6bca4065b1644fd5d01b7bf92b0327494a7320bd151e0d381b4bbf63",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-12-13T20:17:30Z. Removed for lack of project content.",
+        "url": "https://github.com/sneha-west/radiant-dicom-viewer"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "souparnikaus/kidney-stone-detection-using-matlab",
+      "canonical": "souparnikaus/kidney-stone-detection-using-matlab",
+      "nodeId": "R_kgDOJ-NrKg",
+      "createdAt": "2023-07-21T16:17:07Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "ea0858a92aaeafb0",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:souparnikaus/kidney-stone-detection-using-matlab",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "SouparnikaUS/Kidney-Stone-Detection-using-Matlab",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "a5f8d7d2618b992037a19d733946e2054918a428d5a360777a836b5c6e193cb3",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-07-21T16:17:07Z. Removed for lack of project content.",
+        "url": "https://github.com/souparnikaus/kidney-stone-detection-using-matlab"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "sreesnigdha1217/lung-segmentation",
+      "canonical": "sreesnigdha1217/lung-segmentation",
+      "nodeId": "R_kgDOKiyjLA",
+      "createdAt": "2023-10-20T07:28:43Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "8b199c7a656e2880",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:sreesnigdha1217/lung-segmentation",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "SreeSnigdha1217/Lung-Segmentation",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "936d5a2de6c1287d2d92033d484830e5effebcdc894229724dc186f13866d8e0",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-10-20T07:28:43Z. Removed for lack of project content.",
+        "url": "https://github.com/sreesnigdha1217/lung-segmentation"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "szu-advtech-2024-test/001-nnformer-volumetric-medical-image-segmentation-via-a-3d-transformer",
+      "canonical": "szu-advtech-2024-test/001-nnformer-volumetric-medical-image-segmentation-via-a-3d-transformer",
+      "nodeId": "R_kgDONkhFGA",
+      "createdAt": "2025-01-01T06:14:58Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "813b2f0df2d148fb",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:szu-advtech-2024-test/001-nnformer-volumetric-medical-image-segmentation-via-a-3d-transformer",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "SZU-AdvTech-2024-Test/001-nnFormer-Volumetric-Medical-Image-Segmentation-via-a-3D-Transformer",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "41f7a268bfdfa7642c24042b976c9d4733bcef88d1111763d2c5e110336f0144",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-01-01T06:14:58Z. Removed for lack of project content.",
+        "url": "https://github.com/szu-advtech-2024-test/001-nnformer-volumetric-medical-image-segmentation-via-a-3d-transformer"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "szu-advtech-2024-test/332-segment-anything-in-medical-images-and-videos-benchmark-and-deployment",
+      "canonical": "szu-advtech-2024-test/332-segment-anything-in-medical-images-and-videos-benchmark-and-deployment",
+      "nodeId": "R_kgDONkg6mg",
+      "createdAt": "2025-01-01T06:01:44Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "6b90f4cb59f5e41b",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:szu-advtech-2024-test/332-segment-anything-in-medical-images-and-videos-benchmark-and-deployment",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "SZU-AdvTech-2024-Test/332-Segment-Anything-in-Medical-Images-and-Videos-Benchmark-and-Deployment",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "349c4a68a2ed8dd6dabb62a20499855b4d98c7290c53e76e27544d867b62af60",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2025-01-01T06:01:44Z. Removed for lack of project content.",
+        "url": "https://github.com/szu-advtech-2024-test/332-segment-anything-in-medical-images-and-videos-benchmark-and-deployment"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "tervoert/project-orthanc-postgresql-docker",
+      "canonical": "tervoert/project-orthanc-postgresql-docker",
+      "nodeId": "R_kgDOWC1pMQ",
+      "createdAt": "2026-12-01T13:44:10Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "68406f75488b1bdd",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:tervoert/project-orthanc-postgresql-docker",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "tervoert/Project-Orthanc-PostgreSQL-Docker",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "931c4618acf164cfec9e7f7ac77fcea38f8d39d80bab5fe5473969b7cd519dc8",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-12-01T13:44:10Z. Removed for lack of project content.",
+        "url": "https://github.com/tervoert/project-orthanc-postgresql-docker"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "uv2903/mlc--qa-software-for-picket-fence-and-garden-fence-tests",
+      "canonical": "uv2903/mlc--qa-software-for-picket-fence-and-garden-fence-tests",
+      "nodeId": "R_kgDOV80wcw",
+      "createdAt": "2026-11-26T11:25:22Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "9ae1cb3901071c75",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:uv2903/mlc--qa-software-for-picket-fence-and-garden-fence-tests",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "uv2903/MLC--QA-software-for-Picket-Fence-and-Garden-Fence-tests",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "cd62ee77d1336a4bec0bd51472f0ae4d52a76b55ab4cffb72bf4bb1bce5cda2c",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-11-26T11:25:22Z. Removed for lack of project content.",
+        "url": "https://github.com/uv2903/mlc--qa-software-for-picket-fence-and-garden-fence-tests"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "vincenzopositano/miot_ai",
+      "canonical": "vincenzopositano/miot_ai",
+      "nodeId": "R_kgDOUlYsxQ",
+      "createdAt": "2026-09-22T11:36:01Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "c23c0393a7387712",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:vincenzopositano/miot_ai",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "vincenzopositano/MIOT_AI",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "77aa8a6bc275e5d82a35b3daf5e50c9bfbb644c9af8b44a1a39396a8822a1ad3",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-09-22T11:36:01Z. Removed for lack of project content.",
+        "url": "https://github.com/vincenzopositano/miot_ai"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "vs2026-git/ficient-global-local-learning-for-lung-infection-segmentation-and-severity-assessment-in-ct-imaging",
+      "canonical": "vs2026-git/ficient-global-local-learning-for-lung-infection-segmentation-and-severity-assessment-in-ct-imaging",
+      "nodeId": "R_kgDOTh8ebA",
+      "createdAt": "2026-07-24T05:27:03Z",
+      "stamp": "2026-12-26T16:00:28+00:00",
+      "sig": "86b8e03af6b82cfe",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:vs2026-git/ficient-global-local-learning-for-lung-infection-segmentation-and-severity-assessment-in-ct-imaging",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "VS2026-git/ficient-Global-Local-Learning-for-Lung-Infection-Segmentation-and-Severity-Assessment-in-CT-Imaging",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "bbc7af130624eee4a419e350f7c061f329623bd3b1a8dc7bb54afab823a519c4",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:28+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-24T05:27:03Z. Removed for lack of project content.",
+        "url": "https://github.com/vs2026-git/ficient-global-local-learning-for-lung-infection-segmentation-and-severity-assessment-in-ct-imaging"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "wenxuanma610/cardio_fno_datatwin",
+      "canonical": "wenxuanma610/cardio_fno_datatwin",
+      "nodeId": "R_kgDOTkD6SA",
+      "createdAt": "2026-07-26T14:42:46Z",
+      "stamp": "2026-12-26T16:00:32+00:00",
+      "sig": "34f8e5bdaa81ec8e",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:wenxuanma610/cardio_fno_datatwin",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "WenxuanMa610/Cardio_FNO_Datatwin",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "c44e4e78869494ec9b50c712f02370ece767afca4132345caf8df3757f769ce6",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:32+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-26T14:42:46Z. Removed for lack of project content.",
+        "url": "https://github.com/wenxuanma610/cardio_fno_datatwin"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "willmatava/petsim",
+      "canonical": "willmatava/petsim",
+      "nodeId": "MDEwOlJlcG9zaXRvcnkzMjg4NjgzMDE=",
+      "createdAt": "2021-01-12T04:08:26Z",
+      "stamp": "2026-12-26T16:00:32+00:00",
+      "sig": "f3238e99a536afe5",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:willmatava/petsim",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "WillMatava/PETSim",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "9afffc07e3d1960f0f3e8da112cf2a76a489dc00e77e775134b796a760ff38b6",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:32+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2021-01-12T04:08:26Z. Removed for lack of project content.",
+        "url": "https://github.com/willmatava/petsim"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "xiaogounaix/lungsegmentsegmentation",
+      "canonical": "xiaogounaix/lungsegmentsegmentation",
+      "nodeId": "R_kgDOToFVwQ",
+      "createdAt": "2026-07-30T09:39:37Z",
+      "stamp": "2026-12-26T16:00:32+00:00",
+      "sig": "d305c615ba030804",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:xiaogounaix/lungsegmentsegmentation",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "XiaogouNaix/LungSegmentSegmentation",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "a665fe34d6ec7eae99d1d2e7ac1d16e32794649cd814982c8e35607d80567876",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:32+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-07-30T09:39:37Z. Removed for lack of project content.",
+        "url": "https://github.com/xiaogounaix/lungsegmentsegmentation"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "yuhongzhang0083/segmentanything_medicalimage",
+      "canonical": "yuhongzhang0083/segmentanything_medicalimage",
+      "nodeId": "R_kgDOJdKVJA",
+      "createdAt": "2023-04-30T14:22:31Z",
+      "stamp": "2026-12-26T16:00:32+00:00",
+      "sig": "4dff0a57bd3c6017",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:yuhongzhang0083/segmentanything_medicalimage",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "YuhongZhang0083/SegmentAnything_MedicalImage",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "366fd9a62f9d0ccd7087144249c93a6d9b2cf3da06865aff150d603f5d2a8003",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:32+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2023-04-30T14:22:31Z. Removed for lack of project content.",
+        "url": "https://github.com/yuhongzhang0083/segmentanything_medicalimage"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "yuzhengsun/acgan-medical-images",
+      "canonical": "yuzhengsun/acgan-medical-images",
+      "nodeId": "MDEwOlJlcG9zaXRvcnkxNzI0MTk1MTQ=",
+      "createdAt": "2019-02-25T02:23:49Z",
+      "stamp": "2026-12-26T16:00:32+00:00",
+      "sig": "ee5d9c1024f0a660",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:yuzhengsun/acgan-medical-images",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "YuzhengSun/ACGAN-medical-images",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "1962b88206331997e5e580d48268ce12d39ff0f51f1b78b368e703a4a26fecfc",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:32+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2019-02-25T02:23:49Z. Removed for lack of project content.",
+        "url": "https://github.com/yuzhengsun/acgan-medical-images"
+      }
+    ]
+  },
+  {
+    "emptyProof": {
+      "name": "zzy245328021/dctmir",
+      "canonical": "zzy245328021/dctmir",
+      "nodeId": "R_kgDOQ_iDEg",
+      "createdAt": "2026-01-23T07:03:32Z",
+      "stamp": "2026-12-26T16:00:32+00:00",
+      "sig": "1bfd9f2dcf2a77be",
+      "status": "empty",
+      "isEmpty": true,
+      "head": null,
+      "defaultBranch": null,
+      "release": false,
+      "branches": 0,
+      "tags": 0,
+      "releases": 0
+    },
+    "id": "github:zzy245328021/dctmir",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "zzy245328021/DCTMIR",
+    "reason": "empty-repository",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "8eb79c795f7b6278e9af540664d74e319176579a4d04130a95ff115757861b4b",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "GitHub confirmed an empty history at 2026-12-26T16:00:32+00:00. No default branch, zero branches, tags and releases. Catalog creation time matches 2026-01-23T07:03:32Z. Removed for lack of project content.",
+        "url": "https://github.com/zzy245328021/dctmir"
+      }
+    ]
+  },
+  {
+    "sourceSha": "561a6f04a48822680dd12b61a3675359955f8e4c2b512fd07dfb10af08e603ff",
+    "id": "github:jainparyul21/video-frame-analysis-in-medicinal-surgeries",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "jainparyul21/video-frame-analysis-in-medicinal-surgeries",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "d3c7008c506b2c625d80b9354343bde2742260b115b1901a82be4b8a3b258653",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The project describes software. Its complete tree contains only documentation, placeholder or empty source files. No implementation is present on the sole branch, in tags or in public releases.",
+        "url": "https://github.com/jainparyul21/video-frame-analysis-in-medicinal-surgeries/blob/cf20e8961f6f069207e64b37acca1cd3fc06a65c/src/main.py"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at cf20e8961f6f069207e64b37acca1cd3fc06a65c. Repository creation time matches. A separate GitHub check at 2026-12-26T15:59:50+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/jainparyul21/video-frame-analysis-in-medicinal-surgeries/releases"
+      }
+    ]
+  },
+  {
+    "sourceSha": "2e6fea72c382a2781ee9a7d51d0ab461f2436863ece92121ede5fdf70fb1595d",
+    "id": "github:eliftwosix/codes-for-mttsnet",
+    "kind": "github",
+    "date": "2026-12-26",
+    "title": "Eliftwosix/Codes-for-MTTSNet",
+    "reason": "no-implementation",
+    "doi": "",
+    "pmid": "",
+    "score": 0,
+    "fingerprint": "f223b55f6d714c27c5b0469202435c313c1c73d7176669bcdbaba5a8f152f4c2",
+    "evidence": [
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "The project describes software. Its complete tree contains only documentation, placeholder or empty source files. No implementation is present on the sole branch, in tags or in public releases.",
+        "url": "https://github.com/eliftwosix/codes-for-mttsnet/blob/c4d31e3ed4d4ea8b2ff88c0c95f390f028b7c66d/models/models.txt"
+      },
+      {
+        "family": "repro",
+        "points": 0,
+        "detail": "Complete tree at c4d31e3ed4d4ea8b2ff88c0c95f390f028b7c66d. Repository creation time matches. A separate GitHub check at 2026-12-26T15:59:47+00:00 confirmed one branch, no tags and no releases. Excluded for missing implementation only.",
+        "url": "https://github.com/eliftwosix/codes-for-mttsnet/releases"
       }
     ]
   }
