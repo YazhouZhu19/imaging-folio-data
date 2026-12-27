@@ -2,3 +2,6 @@ source/
 next/
 __pycache__/
 *.pyc
+
+# Generated at publication time; keep the primary snapshots only.
+/published/topic-index/

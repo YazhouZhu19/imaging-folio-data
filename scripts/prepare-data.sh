@@ -265,6 +265,10 @@ fi
 mkdir next
 cp -a "$monitor/dist/data" next/data
 cp "$monitor/dist/deployment.json" index.html next/
+# Derive the read-only search index from the exact verified release. Its
+# manifest pins deployment.json. No credentials or private searches enter it.
+stage 'Build the verified topic search index'
+(cd "$monitor" && python3 -m private_analysis.cloud_catalog --published ../../next --output ../../next/topic-index)
 touch next/.nojekyll
 echo "Source revision: $MONITOR_SOURCE_REVISION" >> "$GITHUB_STEP_SUMMARY"
 du -sb next >> "$GITHUB_STEP_SUMMARY"
